@@ -1,0 +1,8 @@
+{
+  "include": ["code"],
+  "venvPath": ".",
+  "venv": ".venv",
+  "pythonVersion": "3.14",
+  "typeCheckingMode": "basic",
+  "reportMissingModuleSource": "none"
+}

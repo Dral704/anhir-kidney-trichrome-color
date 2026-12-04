@@ -1,0 +1,40 @@
+# Third-party data: downloaded from its own source, never versioned.
+ANHIR/
+kpmp_svs/
+*.svs
+
+# Manuscript: not distributed with the code.
+manuscript/
+
+# Local environment
+.venv/
+
+# ---------------------------------------------------------------------------
+# EXCEPTIONS. These ARE versioned, despite the rules above or what their
+# extension suggests. In the original repository a global `*.csv` rule swallowed
+# the anchor registry, and there was no copy in git when it got corrupted.
+# Here the exceptions are explicit.
+# ---------------------------------------------------------------------------
+!data/
+!data/**
+!figures/
+!figures/**
+!evidence/
+!evidence/**
+
+# Patches come from ANHIR images, which cannot be redistributed;
+# 01_patch_anhir.py rebuilds them from ANHIR deterministically. The folder
+# tree is versioned (one .gitkeep per folder), its contents are not.
+patches/**
+!patches/**/
+!patches/**/.gitkeep
+
+# KPMP cohort/download scripts are not distributed.
+code/kpmp_cohort/
+
+# KPMP metadata files: not redistributed for now.
+data/kpmp/KPMP_TIV_Descriptor_Scores_*.xlsx
+
+# Regenerable outputs (last, so the exceptions above do not re-include them)
+__pycache__/
+*.pyc

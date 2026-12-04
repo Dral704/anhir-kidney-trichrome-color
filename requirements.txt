@@ -1,0 +1,8 @@
+# Environment for the ANHIR chromatic-rendition article.
+# Tested with Python 3.14.
+numpy
+opencv-python-headless
+matplotlib
+scipy
+pillow
+openslide-python

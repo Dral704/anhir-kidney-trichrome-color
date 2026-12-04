@@ -1,0 +1,270 @@
+THE 60 KPMP WHOLE-SLIDE IMAGES USED AS THE CHROMATIC REFERENCE
+======================================================================
+
+30 participants from the Kidney Precision Medicine Project, one Masson
+trichrome (TRI) and one hematoxylin and eosin (HE) section each. They
+are open access and need no application. Total download: 31.3 GB.
+
+To fetch one: go to https://atlas.kpmp.org/repository , search the
+Participant ID, and download the file whose name matches exactly. The
+name begins with the file's own identifier, so it is unambiguous. The
+package id is shown there as Internal Package ID and is given as a
+second check.
+
+The same list in machine-readable form, with the pathologist
+descriptors used for the stratification, is reference_slides.csv in
+this folder.
+
+Listed by increasing interstitial cortical fibrosis.
+
+----------------------------------------------------------------------
+ 1. PARTICIPANT 936-10217        site 936        fibrosis 0 %  (band 0-4)
+      Masson trichrome   0.55 GB
+        file    0b1bce51-8db1-416d-8452-40162fa89c30_S-2310-016568_TRI_2of2.svs
+        package 5c8e33ef-9dac-4bfd-99c4-8af638816a57
+      H and E            0.54 GB
+        file    1764dad1-046c-482c-a85d-dd50cdd11817_S-2310-016550_HE_1of2.svs
+        package 5c8e33ef-9dac-4bfd-99c4-8af638816a57
+----------------------------------------------------------------------
+ 2. PARTICIPANT 27-10438        site 27        fibrosis 2.5 %  (band 0-4)
+      Masson trichrome   0.73 GB
+        file    dc3a5049-cab6-4001-8572-d7dede2b7848_S-2406-008609_TRI_1of2.svs
+        package b513be47-1d88-401b-be8e-496d62036525
+      H and E            0.89 GB
+        file    96d3652d-4bdd-4a56-b293-f5be48134d69_S-2406-008590_HE_1of2.svs
+        package b513be47-1d88-401b-be8e-496d62036525
+----------------------------------------------------------------------
+ 3. PARTICIPANT 27-10524        site 27        fibrosis 2.5 %  (band 0-4)
+      Masson trichrome   0.38 GB
+        file    c0983e6e-21fa-405e-a520-8471412de3c7_S-2406-008561_TRI_2of2.svs
+        package 4edc3a29-b98e-40f0-9969-4cb932ee97f3
+      H and E            0.37 GB
+        file    4108a92f-b8d0-4f9c-8684-b790531d4244_S-2406-008544_HE_2of2.svs
+        package 4edc3a29-b98e-40f0-9969-4cb932ee97f3
+----------------------------------------------------------------------
+ 4. PARTICIPANT 935-10061        site 935        fibrosis 2.5 %  (band 0-4)
+      Masson trichrome   0.32 GB
+        file    acac9197-b111-4416-939b-396f810cd957_S-2303-006480_TRI_2of2.svs
+        package d98615e6-0572-4067-89e3-b03ab0743a94
+      H and E            0.57 GB
+        file    595cb551-bc16-493f-8d98-a3bcbf3c8cad_S-2303-006462_HE_1of2.svs
+        package d98615e6-0572-4067-89e3-b03ab0743a94
+----------------------------------------------------------------------
+ 5. PARTICIPANT 27-10377        site 27        fibrosis 3 %  (band 0-4)
+      Masson trichrome   0.13 GB
+        file    672c29c6-2bce-4d4b-b097-bd840282012a_S-2311-013510_TRI_1of1.svs
+        package 1cd422df-caba-400c-aed8-4c4a40a43ec3
+      H and E            0.21 GB
+        file    16c72cca-e3df-481e-a530-bfecef4ec02b_S-2311-013492_HE_2of2.svs
+        package 1cd422df-caba-400c-aed8-4c4a40a43ec3
+----------------------------------------------------------------------
+ 6. PARTICIPANT 28-12619        site 28        fibrosis 5 %  (band 5-9)
+      Masson trichrome   0.13 GB
+        file    ec4d33e3-41a1-4566-baf9-e4a4917994d4_S-2007-002761_TRI_1of2.svs
+        package 263c3809-4dd6-42cb-a3b0-4188dccb0134
+      H and E            0.15 GB
+        file    bfaf68c0-2ce9-42a8-8cc4-b04b5bd85ca7_S-2007-002743_HE_2of2.svs
+        package 263c3809-4dd6-42cb-a3b0-4188dccb0134
+----------------------------------------------------------------------
+ 7. PARTICIPANT 29-10283        site 29        fibrosis 5 %  (band 5-9)
+      Masson trichrome   0.40 GB
+        file    7e7a471a-275f-4544-9b44-ac826eb9896b_S-1905-017789_TRI_1of2.svs
+        package f4bc77ac-302e-4f86-9558-311899b82f8b
+      H and E            0.18 GB
+        file    71b23442-6309-4add-9e25-a8012118ea0a_S-1905-017771_HE_2of2.svs
+        package f4bc77ac-302e-4f86-9558-311899b82f8b
+----------------------------------------------------------------------
+ 8. PARTICIPANT 31-10726        site 31        fibrosis 5 %  (band 5-9)
+      Masson trichrome   0.34 GB
+        file    ae3b75ec-5b86-450b-a12e-034b718695e8_S-2203-000673_TRI_1of2.svs
+        package 82e6e4db-c70a-4179-8944-f99f4d2ced19
+      H and E            0.42 GB
+        file    2f6c7657-2b79-4608-9bef-15acadea43ff_S-2203-000655_HE_2of2.svs
+        package 82e6e4db-c70a-4179-8944-f99f4d2ced19
+----------------------------------------------------------------------
+ 9. PARTICIPANT 934-10101        site 934        fibrosis 5 %  (band 5-9)
+      Masson trichrome   0.83 GB
+        file    8a7ad113-6907-4551-9871-1ee821cb3d5a_S-2406-001481_TRI_2of2.svs
+        package a8243dae-0eb2-44dc-8db4-f3f32fc46fe9
+      H and E            0.23 GB
+        file    e753fcb1-1eb4-4b7f-bbdd-5f8bf97923ff_S-2406-001464_HE_2of2.svs
+        package a8243dae-0eb2-44dc-8db4-f3f32fc46fe9
+----------------------------------------------------------------------
+10. PARTICIPANT 934-10137        site 934        fibrosis 5 %  (band 5-9)
+      Masson trichrome   1.50 GB
+        file    2e2ae10c-b263-430e-b9ec-45e003fad0a9_S-2412-004808_TRI_1of2.svs
+        package c4d1d5fb-60e1-453f-9ba5-5203ebc1f0af
+      H and E            0.72 GB
+        file    263b8242-41ae-4be7-a087-2b423b9b667b_S-2412-004790_HE_2of2.svs
+        package c4d1d5fb-60e1-453f-9ba5-5203ebc1f0af
+----------------------------------------------------------------------
+11. PARTICIPANT 30-11072        site 30        fibrosis 10 %  (band 10-24)
+      Masson trichrome   0.13 GB
+        file    b9869b3c-d301-4f15-adda-94134d66ba53_S-2006-001805_TRI_2of2.svs
+        package b4566b5e-52e2-4a8a-a9f4-98d94b4a97d8
+      H and E            0.13 GB
+        file    adbca450-302a-4115-8468-ffffe9a5595a_S-2006-001788_HE_2of2.svs
+        package b4566b5e-52e2-4a8a-a9f4-98d94b4a97d8
+----------------------------------------------------------------------
+12. PARTICIPANT 33-10376        site 33        fibrosis 10 %  (band 10-24)
+      Masson trichrome   0.43 GB
+        file    1955d5ce-dc10-42ef-80d4-7406ed54656e_S-2006-002394_TRI_2of2.svs
+        package 0cac726b-c797-43f7-9913-d0d1e96b2115
+      H and E            1.43 GB
+        file    503007b5-c827-4c90-9eb3-d68dd1fa7666_S-2006-002377_HE_2of3.svs
+        package 0cac726b-c797-43f7-9913-d0d1e96b2115
+        note    not the largest section of this stain for this participant
+----------------------------------------------------------------------
+13. PARTICIPANT 34-11025        site 34        fibrosis 10 %  (band 10-24)
+      Masson trichrome   0.14 GB
+        file    297c24d9-c49f-4ae4-ac7f-1206dfb5f3cc_S-2304-011639_TRI_1of2.svs
+        package 60d8cd89-607f-4326-83dc-d9de759bde25
+      H and E            0.13 GB
+        file    9d70a70c-a74e-41ba-afd9-f78d3778f547_S-2304-011621_HE_2of2.svs
+        package 60d8cd89-607f-4326-83dc-d9de759bde25
+----------------------------------------------------------------------
+14. PARTICIPANT 31-10536        site 31        fibrosis 20 %  (band 10-24)
+      Masson trichrome   0.15 GB
+        file    40b363aa-8d0b-4b6e-8e3f-db3b587ae646_S-2308-001972_TRI_1of2.svs
+        package 07239d9c-ea95-4400-af5c-a9a3dc602bb9
+      H and E            0.13 GB
+        file    df7c82f7-f980-4b27-b3ac-d9c8f2551ab3_S-2308-001953_HE_1of2.svs
+        package 07239d9c-ea95-4400-af5c-a9a3dc602bb9
+----------------------------------------------------------------------
+15. PARTICIPANT 31-10943        site 31        fibrosis 20 %  (band 10-24)
+      Masson trichrome   0.74 GB
+        file    54832ef3-4ad3-4fdc-940f-2b5617711e9c_S-2407-010712_TRI_2of2.svs
+        package b0e7631c-c92c-4949-8509-8d5892e40109
+      H and E            0.96 GB
+        file    fe47db0c-8f1b-440c-839e-e876d395d9e2_S-2407-010695_HE_2of2.svs
+        package b0e7631c-c92c-4949-8509-8d5892e40109
+----------------------------------------------------------------------
+16. PARTICIPANT 934-10144        site 934        fibrosis 25 %  (band 25-49)
+      Masson trichrome   1.27 GB
+        file    2563bb99-63fb-4983-917f-4443b85bdca8_S-2502-008804_TRI_1of2.svs
+        package e6f05f3f-3473-4888-a147-ab849f6562cb
+      H and E            0.69 GB
+        file    ac21ca07-80b5-40ed-9a24-3defa01dfe8a_S-2502-008785_HE_1of2.svs
+        package e6f05f3f-3473-4888-a147-ab849f6562cb
+----------------------------------------------------------------------
+17. PARTICIPANT 30-11168        site 30        fibrosis 30 %  (band 25-49)
+      Masson trichrome   0.50 GB
+        file    1be29ed7-4804-4366-9313-f6f5402b9d2b_S-2312-004195_TRI_1of1.svs
+        package f9912e8a-b72a-43a7-b5db-f7023ed12841
+      H and E            0.51 GB
+        file    4772c712-3dc7-4ed8-aa75-c0a90160a8d5_S-2312-004189_HE_1of4.svs
+        package f9912e8a-b72a-43a7-b5db-f7023ed12841
+----------------------------------------------------------------------
+18. PARTICIPANT 34-10209        site 34        fibrosis 35 %  (band 25-49)
+      Masson trichrome   0.46 GB
+        file    bf9c7958-73aa-4e7e-b9e9-e71a68ffcc45_S-2006-004486_TRI_1of2.svs
+        package ac9a1bab-033f-47e4-88c6-bae7cd343def
+      H and E            0.47 GB
+        file    00ddcb16-7651-4a4e-94ff-db8d9b766472_S-2006-004467_HE_1of2.svs
+        package ac9a1bab-033f-47e4-88c6-bae7cd343def
+----------------------------------------------------------------------
+19. PARTICIPANT 29-10405        site 29        fibrosis 40 %  (band 25-49)
+      Masson trichrome   0.20 GB
+        file    c6370ba9-e009-4e56-af40-9e38b6cc3b50_S-2102-006721_TRI_1of2.svs
+        package 5f1e181e-9b1f-46a2-a942-a54189e9c176
+      H and E            0.14 GB
+        file    bb516cfd-e716-4f0c-8b73-0626ebe791b5_S-2102-006703_HE_2of2.svs
+        package 5f1e181e-9b1f-46a2-a942-a54189e9c176
+----------------------------------------------------------------------
+20. PARTICIPANT 29-10500        site 29        fibrosis 40 %  (band 25-49)
+      Masson trichrome   0.33 GB
+        file    2374690a-70a9-43bb-b4de-c6e79cb44394_S-2305-012698_TRI_1of2.svs
+        package ee63ff56-f4b5-436e-b51d-c05d6bf9d2be
+      H and E            0.14 GB
+        file    95713d79-cf32-41d8-b83e-f463078a1f2d_S-2305-012680_HE_2of2.svs
+        package ee63ff56-f4b5-436e-b51d-c05d6bf9d2be
+----------------------------------------------------------------------
+21. PARTICIPANT 29-11310        site 29        fibrosis 60 %  (band 50-74)
+      Masson trichrome   1.03 GB
+        file    ad279137-7bd0-4732-9d2c-fd42d4ab1c3b_S-2410-011859_TRI_1of2.svs
+        package af9bc4b8-cfdd-4c75-bd65-3d8b2c790d86
+      H and E            1.36 GB
+        file    1e5940a4-bce9-47b6-b58a-82ebfd73a4e5_S-2410-011841_HE_2of2.svs
+        package af9bc4b8-cfdd-4c75-bd65-3d8b2c790d86
+----------------------------------------------------------------------
+22. PARTICIPANT 30-11080        site 30        fibrosis 60 %  (band 50-74)
+      Masson trichrome   0.30 GB
+        file    2923381b-7607-495d-a371-f5c5ed2295aa_S-2002-014521_TRI_1of2.svs
+        package 9b125af9-6563-4d0f-9a0e-01af9aa6e996
+      H and E            0.14 GB
+        file    a19c0d4b-7c1c-40ca-be1a-c11e437cf1bf_S-2002-014503_HE_2of2.svs
+        package 9b125af9-6563-4d0f-9a0e-01af9aa6e996
+----------------------------------------------------------------------
+23. PARTICIPANT 28-12510        site 28        fibrosis 70 %  (band 50-74)
+      Masson trichrome   0.91 GB
+        file    df18e0aa-ff73-407d-b9b0-74da582edb63_S-2102-006462_TRI_1of2.svs
+        package 5b508892-4494-449c-9d82-42daeb98f6d8
+      H and E            0.92 GB
+        file    54e82093-f28c-4f38-a44e-ff3b1c3138bf_S-2102-006443_HE_1of2.svs
+        package 5b508892-4494-449c-9d82-42daeb98f6d8
+----------------------------------------------------------------------
+24. PARTICIPANT 30-10929        site 30        fibrosis 70 %  (band 50-74)
+      Masson trichrome   0.77 GB
+        file    0942ee56-0cec-4327-811b-a9d3025c6231_S-2002-007793_TRI_2of2.svs
+        package d086648a-1666-4e71-b9b6-6e201b50e02e
+      H and E            0.88 GB
+        file    e86d7e2a-1cb0-4f74-941b-2fdac07c2220_S-2002-007776_HE_2of2.svs
+        package d086648a-1666-4e71-b9b6-6e201b50e02e
+----------------------------------------------------------------------
+25. PARTICIPANT 31-10822        site 31        fibrosis 70 %  (band 50-74)
+      Masson trichrome   0.41 GB
+        file    1737e9e0-9c56-410b-b02d-f1fc6d5c4bc2_S-2308-001925_TRI_1of2.svs
+        package 57bc035b-f4c6-4895-8465-42b5cfed1c41
+      H and E            0.45 GB
+        file    9dbb6bfd-cbf1-4cc8-ac94-c867a76b237d_S-2308-001906_HE_1of2.svs
+        package 57bc035b-f4c6-4895-8465-42b5cfed1c41
+----------------------------------------------------------------------
+26. PARTICIPANT 27-10365        site 27        fibrosis 75 %  (band 75-100)
+      Masson trichrome   0.12 GB
+        file    af3a6eb0-8bce-4fa9-949b-b19bf47b533e_S-2308-007468_TRI_2of2.svs
+        package 2e919522-daf7-421f-940b-4f29255859af
+      H and E            0.22 GB
+        file    b7080975-210e-418a-9754-5571fc062f5b_S-2308-007451_HE_2of2.svs
+        package 2e919522-daf7-421f-940b-4f29255859af
+----------------------------------------------------------------------
+27. PARTICIPANT 29-10407        site 29        fibrosis 75 %  (band 75-100)
+      Masson trichrome   1.17 GB
+        file    696a84c9-18bf-422d-b9a8-87116fd311cd_S-2104-001093_TRI_2of2.svs
+        package c2c54d0e-40ec-4524-9690-28ef9fa9f9bf
+        note    not the largest section of this stain for this participant
+      H and E            1.40 GB
+        file    5fc21f00-f3c0-436f-ac9c-56ae8520599b_S-2104-001075_HE_1of2.svs
+        package c2c54d0e-40ec-4524-9690-28ef9fa9f9bf
+        note    not the largest section of this stain for this participant
+----------------------------------------------------------------------
+28. PARTICIPANT 30-11163        site 30        fibrosis 75 %  (band 75-100)
+      Masson trichrome   0.23 GB
+        file    ece310b3-b613-4228-94b5-1682b5d09912_S-2312-004489_TRI_2of2.svs
+        package 243ab295-9dcd-4688-914a-79e6194bab15
+      H and E            0.23 GB
+        file    c4655f76-6608-48dc-816a-140b7bbf3fd9_S-2312-004472_HE_2of2.svs
+        package 243ab295-9dcd-4688-914a-79e6194bab15
+----------------------------------------------------------------------
+29. PARTICIPANT 934-10122        site 934        fibrosis 90 %  (band 75-100)
+      Masson trichrome   0.64 GB
+        file    015bf4cb-e235-4484-9fe8-e5236c3a325f_S-2410-013408_TRI_2of2.svs
+        package 8ef70d2f-e48d-48f9-b304-d373363bedee
+      H and E            0.24 GB
+        file    03eafaf1-5d5d-47f1-8cd9-122c51d2680f_S-2410-013391_HE_2of2.svs
+        package 8ef70d2f-e48d-48f9-b304-d373363bedee
+----------------------------------------------------------------------
+30. PARTICIPANT 934-10141        site 934        fibrosis 90 %  (band 75-100)
+      Masson trichrome   0.69 GB
+        file    83425461-cc47-4b7a-97aa-6dd0969c04c6_S-2503-003187_TRI_1of2.svs
+        package f4518dec-b91f-4e6f-92d8-eec1b65a283f
+      H and E            0.50 GB
+        file    8f3441b2-3d50-4c90-9cb0-2751b4eb3140_S-2503-003168_HE_1of2.svs
+        package f4518dec-b91f-4e6f-92d8-eec1b65a283f
+----------------------------------------------------------------------
+
+60 files, 31.3 GB, generated 2026-12-03.
+
+Anyone reusing these slides should include the acknowledgement that
+KPMP asks for, at https://www.kpmp.org/help-docs/citing-kpmp-data ,
+with their own access date. The wording this article uses is in its
+own section before the references.

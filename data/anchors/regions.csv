@@ -1,0 +1,75 @@
+patient,label,y,x,h,w
+# label: colageno (pared vascular, capsula de Bowman, intersticio) o citoplasma (tubulos)
+# coordenadas en pixeles de RESOLUCION COMPLETA; esquina superior izquierda; h,w = tamano
+#
+# colageno: localizados por morfologia (anillo peri-estructura), no por color,
+#           para no volver circular el test. Verificados a ojo en anclas/ctx_colageno.png
+kidney_5,colageno,4597,1684,9,9
+kidney_5,colageno,5142,966,9,9
+kidney_5,colageno,3273,1219,9,9
+# citoplasma: referencia negativa, epitelio tubular. Ver anclas/ctx_citoplasma.png
+# la segunda se movio 8 px en diagonal para salir de un nucleo (V_std 35.6 -> 24.7)
+kidney_5,citoplasma,1203,1371,9,9
+kidney_5,citoplasma,7243,1210,9,9
+kidney_5,citoplasma,3254,1197,9,9
+
+# ---- ampliacion: candidatos localizados por morfologia (transformada de
+# distancia sobre tabiques intersticiales anchos), verificados en
+# anclas/anclas_candidatas.png. Los falsos positivos magenta se descartaron.
+#
+# kidney_1 (la mejor tenida del lote: su colageno se ve pardo franco)
+kidney_1,colageno,8348,2828,9,9
+kidney_1,colageno,11021,1761,9,9
+kidney_1,colageno,10297,2284,9,9
+kidney_1,colageno,11389,1965,9,9
+kidney_1,citoplasma,3707,5920,9,9
+kidney_1,citoplasma,10163,2312,9,9
+kidney_1,citoplasma,6585,5918,9,9
+kidney_1,citoplasma,1663,4620,9,9
+#
+# kidney_3
+kidney_3,colageno,12010,1505,9,9
+kidney_3,colageno,8135,2146,9,9
+kidney_3,colageno,6999,1845,9,9
+kidney_3,citoplasma,10733,1887,9,9
+kidney_3,citoplasma,9217,2013,9,9
+kidney_3,citoplasma,11523,2018,9,9
+#
+# kidney_5: mas anclas, repartidas por la mitad inferior de la tira
+kidney_5,colageno,10935,1550,9,9
+kidney_5,colageno,10039,1804,9,9
+kidney_5,colageno,11778,2426,9,9
+kidney_5,citoplasma,2514,1601,9,9
+kidney_5,citoplasma,8577,998,9,9
+
+# ---- anclas de la MASA DE COLAGENO DENSO (capsula / perirrenal) ----
+# Tejido conectivo arrastrado por la aguja de biopsia: colageno maduro, sin
+# arquitectura tubular. Es la mejor ancla del conjunto porque admite ventanas
+# de 20x20 sin contaminarse. OJO: es colageno NORMAL, sirve para identificar el
+# canal, NUNCA como referencia de fibrosis.
+kidney_1,colageno,11120,2340,20,20
+kidney_1,colageno,10600,2060,20,20
+kidney_1,colageno,9440,2180,20,20
+kidney_1,colageno,11440,1900,20,20
+kidney_1,colageno,8800,2660,20,20
+kidney_2,colageno,2112,900,20,20
+kidney_2,colageno,2176,1100,20,20
+kidney_2,colageno,2240,800,20,20
+kidney_2,colageno,1600,700,20,20
+# citoplasma de kidney_2, tomado por debajo de la masa capsular (y>4000)
+kidney_2,citoplasma,10960,4980,9,9
+kidney_2,citoplasma,9280,3180,9,9
+kidney_2,citoplasma,6400,4440,9,9
+kidney_2,citoplasma,8440,3120,9,9
+# kidney_4: la masa capsular mas extensa del dataset (85% pardo en la punta del
+# cuerpo inferior). Colageno normal: ancla, NO medida de fibrosis.
+kidney_4,colageno,9920,2720,20,20
+kidney_4,colageno,10360,3160,20,20
+kidney_4,colageno,10520,2360,20,20
+kidney_4,colageno,11000,2840,20,20
+kidney_4,colageno,840,2700,20,20
+# citoplasma de kidney_4, tomado entre las dos masas (y 1500-9000)
+kidney_4,citoplasma,6480,2040,9,9
+kidney_4,citoplasma,4860,1320,9,9
+kidney_4,citoplasma,7860,2400,9,9
+

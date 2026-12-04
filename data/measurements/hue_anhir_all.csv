@@ -1,0 +1,246 @@
+tejido,tincion,proveedor,escala,archivo,matiz_tejido,sat_tejido,val_tejido,fondo_R,fondo_G,fondo_B,frac_tejido,otsu
+COAD_01,HE,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_01/scale-25pc/HE.jpg,152.0,107.0,218.0,255,255,255,0.254,210
+COAD_01,S1,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_01/scale-25pc/S1.jpg,146.3,20.0,204.0,255,255,255,0.172,220
+COAD_01,S3,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_01/scale-25pc/S3.jpg,135.8,40.0,170.0,255,255,255,0.211,200
+COAD_01,S4,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_01/scale-25pc/S4.jpg,127.4,45.0,187.0,255,255,255,0.235,205
+COAD_01,S6,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_01/scale-25pc/S6.jpg,151.6,20.0,192.0,255,255,255,0.137,213
+COAD_01,S7,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_01/scale-25pc/S7.jpg,162.2,42.0,188.0,255,255,255,0.185,209
+COAD_02,HE,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_02/scale-25pc/HE.jpg,150.4,103.0,223.0,255,255,255,0.252,210
+COAD_02,S2,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_02/scale-25pc/S2.jpg,141.3,18.0,200.0,255,255,255,0.306,222
+COAD_02,S3,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_02/scale-25pc/S3.jpg,113.0,59.0,174.0,255,255,255,0.308,199
+COAD_02,S5,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_02/scale-25pc/S5.jpg,155.1,23.0,209.0,255,255,255,0.291,224
+COAD_02,S6,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_02/scale-25pc/S6.jpg,172.1,17.0,225.0,255,255,255,0.243,233
+COAD_02,S7,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_02/scale-25pc/S7.jpg,172.9,16.0,229.0,255,255,255,0.213,236
+COAD_03,HE,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_03/scale-25pc/HE.jpg,149.9,116.0,220.0,255,255,255,0.207,209
+COAD_03,S2,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_03/scale-25pc/S2.jpg,162.7,25.0,222.0,255,255,255,0.186,229
+COAD_03,S5,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_03/scale-25pc/S5.jpg,155.7,18.0,222.0,255,255,255,0.208,232
+COAD_04,HE,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_04/scale-25pc/HE.jpg,148.9,116.0,214.0,255,255,255,0.238,205
+COAD_04,S2,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_04/scale-25pc/S2.jpg,164.8,34.0,214.0,255,255,255,0.24,223
+COAD_04,S5,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_04/scale-25pc/S5.jpg,151.0,23.0,207.0,255,255,255,0.239,222
+COAD_05,HE,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_05/scale-25pc/HE.jpg,151.9,149.0,189.0,255,255,255,0.293,193
+COAD_05,S2,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_05/scale-25pc/S2.jpg,164.3,36.0,207.0,255,255,255,0.307,221
+COAD_05,v1,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_05/scale-25pc/S5-v1.jpg,148.1,33.0,179.0,255,255,255,0.277,209
+COAD_05,S5,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_05/scale-25pc/S5.jpg,135.2,16.0,209.0,255,255,255,0.275,227
+COAD_05,S6,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_05/scale-25pc/S6.jpg,140.1,14.0,213.0,255,255,255,0.287,230
+COAD_05,S7,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_05/scale-25pc/S7.jpg,175.3,24.0,224.0,255,255,255,0.243,232
+COAD_06,HE,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_06/scale-25pc/HE.jpg,150.5,132.0,210.0,255,255,255,0.359,199
+COAD_06,S2,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_06/scale-25pc/S2.jpg,163.3,35.0,206.0,255,255,255,0.394,219
+COAD_06,S5,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_06/scale-25pc/S5.jpg,147.5,18.0,207.0,255,255,255,0.348,224
+COAD_06,S6,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_06/scale-25pc/S6.jpg,147.0,16.0,215.0,255,255,255,0.324,229
+COAD_06,S7,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_06/scale-25pc/S7.jpg,173.0,21.0,224.0,255,255,255,0.301,233
+COAD_07,HE,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_07/scale-25pc/HE.jpg,150.5,122.0,217.0,255,255,255,0.328,205
+COAD_07,S2,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_07/scale-25pc/S2.jpg,163.5,32.0,211.0,255,255,255,0.359,222
+COAD_07,S5,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_07/scale-25pc/S5.jpg,156.6,25.0,208.0,255,255,255,0.362,223
+COAD_07,S6,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_07/scale-25pc/S6.jpg,173.2,24.0,222.0,255,255,255,0.298,229
+COAD_07,S7,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_07/scale-25pc/S7.jpg,174.7,14.0,234.0,255,255,255,0.342,239
+COAD_08,HE,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_08/scale-25pc/HE.jpg,151.1,114.0,215.0,255,255,255,0.28,206
+COAD_08,S1,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_08/scale-25pc/S1.jpg,141.0,18.0,205.0,255,255,255,0.178,219
+COAD_08,S3,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_08/scale-25pc/S3.jpg,174.7,34.0,213.0,255,255,255,0.25,222
+COAD_08,S5,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_08/scale-25pc/S5.jpg,151.8,19.0,204.0,255,255,255,0.303,223
+COAD_08,S6,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_08/scale-25pc/S6.jpg,151.2,18.0,207.0,255,255,255,0.232,224
+COAD_08,S7,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_08/scale-25pc/S7.jpg,167.1,53.0,191.0,255,255,255,0.322,208
+COAD_09,HE,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_09/scale-25pc/HE.jpg,148.6,137.0,183.0,255,255,255,0.304,190
+COAD_09,S1,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_09/scale-25pc/S1.jpg,150.6,25.0,209.0,255,255,255,0.26,225
+COAD_09,S2,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_09/scale-25pc/S2.jpg,144.7,21.0,187.0,255,255,255,0.268,216
+COAD_09,S3,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_09/scale-25pc/S3.jpg,166.7,45.0,196.0,255,255,255,0.256,214
+COAD_09,S5,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_09/scale-25pc/S5.jpg,163.1,24.0,212.0,255,255,255,0.235,226
+COAD_09,S6,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_09/scale-25pc/S6.jpg,167.0,32.0,206.0,255,255,255,0.179,222
+COAD_09,S7,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_09/scale-25pc/S7.jpg,171.3,32.0,213.0,255,255,255,0.237,225
+COAD_10,HE,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_10/scale-25pc/HE.jpg,147.6,99.0,205.0,255,255,255,0.272,204
+COAD_10,S1,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_10/scale-25pc/S1.jpg,158.4,20.0,217.0,255,255,255,0.245,228
+COAD_10,S4,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_10/scale-25pc/S4.jpg,142.6,25.0,193.0,255,255,255,0.259,215
+COAD_10,S5,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_10/scale-25pc/S5.jpg,162.3,22.0,217.0,255,255,255,0.233,227
+COAD_10,S6,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_10/scale-25pc/S6.jpg,165.4,15.0,226.0,255,255,255,0.269,234
+COAD_10,S7,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_10/scale-25pc/S7.jpg,172.6,29.0,215.0,255,255,255,0.272,223
+COAD_10,S8,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_10/scale-25pc/S8.jpg,174.9,35.0,219.0,255,255,255,0.295,223
+COAD_11,HE,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_11/scale-25pc/HE.jpg,148.7,116.0,202.0,255,255,255,0.359,201
+COAD_11,S1,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_11/scale-25pc/S1.jpg,168.9,35.0,208.0,255,255,255,0.293,222
+COAD_11,S2,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_11/scale-25pc/S2.jpg,144.3,18.0,199.0,255,255,255,0.31,220
+COAD_11,S3,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_11/scale-25pc/S3.jpg,162.3,35.0,201.0,255,255,255,0.293,217
+COAD_11,S5,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_11/scale-25pc/S5.jpg,155.0,21.0,210.0,255,255,255,0.289,225
+COAD_11,S6,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_11/scale-25pc/S6.jpg,166.0,26.0,212.0,255,255,255,0.276,225
+COAD_11,S7,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_11/scale-25pc/S7.jpg,169.3,21.0,224.0,255,255,255,0.288,233
+COAD_12,HE,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_12/scale-25pc/HE.jpg,148.7,94.0,217.0,255,255,255,0.314,210
+COAD_12,S1,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_12/scale-25pc/S1.jpg,160.9,20.0,216.0,255,255,255,0.29,228
+COAD_12,S2,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_12/scale-25pc/S2.jpg,151.4,19.0,196.0,255,255,255,0.303,219
+COAD_12,S3,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_12/scale-25pc/S3.jpg,165.0,20.0,222.0,255,255,255,0.274,230
+COAD_12,S5,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_12/scale-25pc/S5.jpg,163.9,14.0,226.0,255,255,255,0.291,235
+COAD_12,S6,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_12/scale-25pc/S6.jpg,164.0,19.0,215.0,255,255,255,0.285,228
+COAD_12,S7,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_12/scale-25pc/S7.jpg,167.3,15.0,227.0,255,255,255,0.292,235
+COAD_13,HE,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_13/scale-25pc/HE.jpg,151.7,108.0,215.0,255,255,255,0.353,209
+COAD_13,S2,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_13/scale-25pc/S2.jpg,164.5,29.0,220.0,255,255,255,0.331,228
+COAD_13,S5,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_13/scale-25pc/S5.jpg,160.0,29.0,209.0,255,255,255,0.378,222
+COAD_13,S6,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_13/scale-25pc/S6.jpg,150.6,14.0,216.0,255,255,255,0.274,231
+COAD_13,S7,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_13/scale-25pc/S7.jpg,174.0,12.0,235.0,255,255,255,0.305,240
+COAD_14,HE,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_14/scale-25pc/HE.jpg,152.1,110.0,213.0,255,255,255,0.335,207
+COAD_14,S3,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_14/scale-25pc/S3.jpg,160.9,36.0,170.0,255,255,255,0.258,204
+COAD_14,S5,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_14/scale-25pc/S5.jpg,149.3,14.0,213.0,255,255,255,0.39,228
+COAD_14,S7,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_14/scale-25pc/S7.jpg,164.1,31.0,216.0,255,255,255,0.305,223
+COAD_15,HE,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_15/scale-25pc/HE.jpg,151.6,112.0,213.0,255,255,255,0.323,205
+COAD_15,S2,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_15/scale-25pc/S2.jpg,166.6,39.0,212.0,255,255,255,0.317,219
+COAD_15,S5,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_15/scale-25pc/S5.jpg,144.4,11.0,221.0,255,255,255,0.363,233
+COAD_15,S6,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_15/scale-25pc/S6.jpg,145.3,11.0,224.0,255,255,255,0.313,235
+COAD_16,HE,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_16/scale-25pc/HE.jpg,147.8,97.0,216.0,255,255,255,0.265,211
+COAD_16,S5,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_16/scale-25pc/S5.jpg,162.6,29.0,212.0,255,255,255,0.355,223
+COAD_16,S6,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_16/scale-25pc/S6.jpg,140.6,10.0,224.0,255,255,255,0.326,235
+COAD_16,S7,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_16/scale-25pc/S7.jpg,173.4,14.0,230.0,255,255,255,0.356,237
+COAD_17,HE,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_17/scale-25pc/HE.jpg,148.4,108.0,207.0,255,255,255,0.25,204
+COAD_17,S1,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_17/scale-25pc/S1.jpg,163.9,22.0,214.0,255,255,255,0.212,227
+COAD_17,S2,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_17/scale-25pc/S2.jpg,155.4,16.0,208.0,255,255,255,0.221,226
+COAD_17,S3,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_17/scale-25pc/S3.jpg,167.0,28.0,213.0,255,255,255,0.209,224
+COAD_17,S5,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_17/scale-25pc/S5.jpg,164.2,19.0,218.0,255,255,255,0.275,229
+COAD_17,S6,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_17/scale-25pc/S6.jpg,163.6,16.0,223.0,255,255,255,0.224,233
+COAD_17,S7,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_17/scale-25pc/S7.jpg,167.8,17.0,228.0,255,255,255,0.196,235
+COAD_18,HE,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_18/scale-25pc/HE.jpg,152.4,112.0,212.0,255,255,255,0.297,206
+COAD_18,S2,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_18/scale-25pc/S2.jpg,165.7,38.0,209.0,255,255,255,0.338,220
+COAD_18,S5,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_18/scale-25pc/S5.jpg,150.3,9.0,228.0,255,255,255,0.307,237
+COAD_18,S6,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_18/scale-25pc/S6.jpg,152.3,10.0,227.0,255,255,255,0.351,237
+COAD_18,S7,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_18/scale-25pc/S7.jpg,175.9,19.0,230.0,255,255,255,0.296,236
+COAD_19,HE,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_19/scale-25pc/HE.jpg,150.9,119.0,215.0,255,255,255,0.332,205
+COAD_19,S1,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_19/scale-25pc/S1.jpg,158.3,11.0,230.0,255,255,255,0.376,237
+COAD_19,S3,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_19/scale-25pc/S3.jpg,154.5,39.0,162.0,255,255,255,0.272,196
+COAD_19,S4,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_19/scale-25pc/S4.jpg,174.4,33.0,210.0,255,255,255,0.316,219
+COAD_19,S5,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_19/scale-25pc/S5.jpg,140.8,12.0,217.0,255,255,255,0.349,230
+COAD_19,S6,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_19/scale-25pc/S6.jpg,136.0,14.0,210.0,255,255,255,0.365,225
+COAD_19,S7,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_19/scale-25pc/S7.jpg,167.1,37.0,209.0,255,255,255,0.369,218
+COAD_19,S8,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_19/scale-25pc/S8.jpg,171.4,34.0,226.0,255,255,255,0.317,227
+COAD_20,HE,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_20/scale-25pc/HE.jpg,152.7,88.0,223.0,255,255,255,0.271,215
+COAD_20,S2,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_20/scale-25pc/S2.jpg,164.3,28.0,218.0,255,255,255,0.307,227
+COAD_20,S5,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_20/scale-25pc/S5.jpg,152.2,12.0,225.0,255,255,255,0.26,235
+COAD_20,S6,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_20/scale-25pc/S6.jpg,152.3,10.0,228.0,255,255,255,0.318,237
+COAD_20,S7,Nenutil / Budinska / Popovici,scale-25pc,ANHIR/dataset_medium/COAD_20/scale-25pc/S7.jpg,175.0,15.0,233.0,255,255,255,0.303,238
+breast_1,ER,"VISILAB, UCLM",scale-20pc,ANHIR/dataset_medium/breast_1/scale-20pc/ER.jpg,103.1,7.0,217.0,241,243,240,0.093,227
+breast_1,HE,"VISILAB, UCLM",scale-20pc,ANHIR/dataset_medium/breast_1/scale-20pc/HE.jpg,165.1,64.0,206.0,241,243,240,0.151,207
+breast_1,HER2,"VISILAB, UCLM",scale-20pc,ANHIR/dataset_medium/breast_1/scale-20pc/HER2.jpg,102.6,8.0,225.0,241,243,240,0.092,232
+breast_1,PR,"VISILAB, UCLM",scale-20pc,ANHIR/dataset_medium/breast_1/scale-20pc/PR.jpg,7.2,17.0,193.0,241,243,240,0.061,213
+breast_2,ER,"VISILAB, UCLM",scale-20pc,ANHIR/dataset_medium/breast_2/scale-20pc/ER.jpg,112.5,16.0,204.0,241,243,240,0.153,217
+breast_2,HE,"VISILAB, UCLM",scale-20pc,ANHIR/dataset_medium/breast_2/scale-20pc/HE.jpg,165.7,84.0,199.0,241,243,239,0.202,197
+breast_2,HER2,"VISILAB, UCLM",scale-20pc,ANHIR/dataset_medium/breast_2/scale-20pc/HER2.jpg,113.5,19.0,212.0,241,243,240,0.106,222
+breast_2,PR,"VISILAB, UCLM",scale-20pc,ANHIR/dataset_medium/breast_2/scale-20pc/PR.jpg,111.4,9.0,215.0,240,241,237,0.153,224
+breast_3,ER,"VISILAB, UCLM",scale-20pc,ANHIR/dataset_medium/breast_3/scale-20pc/ER.jpg,105.9,7.0,223.0,241,243,240,0.234,230
+breast_3,HE,"VISILAB, UCLM",scale-20pc,ANHIR/dataset_medium/breast_3/scale-20pc/HE.jpg,165.8,90.0,199.0,242,244,241,0.254,196
+breast_3,HER2,"VISILAB, UCLM",scale-20pc,ANHIR/dataset_medium/breast_3/scale-20pc/HER2.jpg,88.0,6.0,228.0,240,242,239,0.202,233
+breast_3,PR,"VISILAB, UCLM",scale-20pc,ANHIR/dataset_medium/breast_3/scale-20pc/PR.jpg,106.1,7.0,224.0,240,243,239,0.267,231
+breast_4,ER,"VISILAB, UCLM",scale-20pc,ANHIR/dataset_medium/breast_4/scale-20pc/ER.jpg,12.8,22.0,200.0,240,243,240,0.109,217
+breast_4,HE,"VISILAB, UCLM",scale-20pc,ANHIR/dataset_medium/breast_4/scale-20pc/HE.jpg,162.4,81.0,191.0,241,243,240,0.326,195
+breast_4,HER2,"VISILAB, UCLM",scale-20pc,ANHIR/dataset_medium/breast_4/scale-20pc/HER2.jpg,105.6,9.0,222.0,241,243,240,0.174,230
+breast_4,PR,"VISILAB, UCLM",scale-20pc,ANHIR/dataset_medium/breast_4/scale-20pc/PR.jpg,13.4,80.0,169.0,242,244,241,0.106,199
+breast_5,ER,"VISILAB, UCLM",scale-20pc,ANHIR/dataset_medium/breast_5/scale-20pc/ER.jpg,10.9,36.0,172.0,241,243,240,0.032,198
+breast_5,HE,"VISILAB, UCLM",scale-20pc,ANHIR/dataset_medium/breast_5/scale-20pc/HE.jpg,166.1,82.0,202.0,241,243,240,0.148,201
+breast_5,HER2,"VISILAB, UCLM",scale-20pc,ANHIR/dataset_medium/breast_5/scale-20pc/HER2.jpg,27.0,61.0,29.0,241,243,240,0.007,136
+breast_5,PR,"VISILAB, UCLM",scale-20pc,ANHIR/dataset_medium/breast_5/scale-20pc/PR.jpg,27.9,59.0,32.0,241,244,240,0.004,136
+gastric_1,CD1a,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_1/scale-15pc/CD1a.jpg,152.4,8.0,216.0,243,243,243,0.281,227
+gastric_1,CD4,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_1/scale-15pc/CD4.jpg,146.5,6.0,219.0,243,243,243,0.283,229
+gastric_1,CD68,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_1/scale-15pc/CD68.jpg,125.4,10.0,210.0,242,243,242,0.225,221
+gastric_1,CD8,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_1/scale-15pc/CD8.jpg,117.1,16.0,209.0,243,243,243,0.199,220
+gastric_2,CD1a,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_2/scale-15pc/CD1a.jpg,175.1,4.0,225.0,243,243,243,0.176,232
+gastric_2,CD4,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_2/scale-15pc/CD4.jpg,170.0,3.0,227.0,243,244,243,0.196,234
+gastric_2,CD68,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_2/scale-15pc/CD68.jpg,138.3,6.0,220.0,243,243,243,0.207,230
+gastric_2,CD8,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_2/scale-15pc/CD8.jpg,173.4,3.0,228.0,242,243,242,0.18,234
+gastric_3,CD1a,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_3/scale-15pc/CD1a.jpg,123.9,8.0,221.0,242,242,242,0.338,228
+gastric_3,CD4,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_3/scale-15pc/CD4.jpg,150.1,6.0,220.0,241,241,241,0.352,228
+gastric_3,CD68,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_3/scale-15pc/CD68.jpg,136.2,10.0,218.0,246,246,246,0.188,227
+gastric_3,CD8,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_3/scale-15pc/CD8.jpg,125.8,8.0,217.0,243,243,243,0.234,225
+gastric_4,CD1a,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_4/scale-15pc/CD1a.jpg,140.3,26.0,45.0,238,237,237,0.007,153
+gastric_4,CD4,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_4/scale-15pc/CD4.jpg,169.7,5.0,222.0,242,243,242,0.291,230
+gastric_4,CD68,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_4/scale-15pc/CD68.jpg,128.6,7.0,217.0,242,242,242,0.252,227
+gastric_4,CD8,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_4/scale-15pc/CD8.jpg,153.6,4.0,224.0,242,242,242,0.285,231
+gastric_5,CD1a,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_5/scale-15pc/CD1a.jpg,168.9,8.0,221.0,242,242,242,0.382,229
+gastric_5,CD4,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_5/scale-15pc/CD4.jpg,166.7,8.0,220.0,243,243,243,0.395,229
+gastric_5,CD68,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_5/scale-15pc/CD68.jpg,139.1,10.0,215.0,242,242,242,0.392,226
+gastric_5,CD8,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_5/scale-15pc/CD8.jpg,165.6,8.0,222.0,242,242,242,0.39,230
+gastric_5,EBV,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_5/scale-15pc/EBV.jpg,125.2,10.0,211.0,243,244,243,0.342,225
+gastric_6,CD1a,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_6/scale-15pc/CD1a.jpg,126.5,5.0,230.0,243,244,243,0.339,235
+gastric_6,CD4,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_6/scale-15pc/CD4.jpg,165.0,3.0,228.0,243,243,242,0.305,234
+gastric_6,CD68,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_6/scale-15pc/CD68.jpg,144.3,3.0,228.0,242,243,242,0.306,234
+gastric_6,CD8,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_6/scale-15pc/CD8.jpg,148.0,8.0,222.0,245,246,245,0.103,229
+gastric_6,EBV,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_6/scale-15pc/EBV.jpg,141.6,4.0,225.0,241,242,242,0.307,231
+gastric_7,CD1a,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_7/scale-15pc/CD1a.jpg,111.3,33.0,35.0,241,241,241,0.003,141
+gastric_7,CD4,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_7/scale-15pc/CD4.jpg,174.3,3.0,231.0,246,246,246,0.242,238
+gastric_7,CD68,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_7/scale-15pc/CD68.jpg,120.3,6.0,222.0,244,244,244,0.206,231
+gastric_7,CD8,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_7/scale-15pc/CD8.jpg,111.8,33.0,35.0,241,241,241,0.004,139
+gastric_8,CD1a,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_8/scale-15pc/CD1a.jpg,138.0,6.0,224.0,241,241,241,0.317,230
+gastric_8,CD4,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_8/scale-15pc/CD4.jpg,164.4,5.0,224.0,241,241,241,0.349,231
+gastric_8,CD8,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_8/scale-15pc/CD8.jpg,144.8,4.0,224.0,241,241,241,0.325,231
+gastric_8,EBV,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_8/scale-15pc/EBV.jpg,175.9,5.0,224.0,244,244,244,0.261,232
+gastric_9,CD1a,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_9/scale-15pc/CD1a.jpg,132.4,5.0,227.0,241,241,241,0.304,232
+gastric_9,CD4,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_9/scale-15pc/CD4.jpg,178.7,3.0,230.0,242,242,241,0.304,234
+gastric_9,CD68,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_9/scale-15pc/CD68.jpg,147.0,3.0,228.0,243,243,243,0.34,234
+gastric_9,CD8,Lomonosov Moscow State U.,scale-15pc,ANHIR/dataset_medium/gastric_9/scale-15pc/CD8.jpg,147.2,3.0,228.0,241,241,241,0.318,233
+kidney_1,HE,"VISILAB, UCLM",scale-25pc,ANHIR/dataset_medium/kidney_1/scale-25pc/HE.jpg,165.8,97.0,193.0,240,242,239,0.154,195
+kidney_1,MAS,"VISILAB, UCLM",scale-25pc,ANHIR/dataset_medium/kidney_1/scale-25pc/MAS.jpg,146.6,136.0,138.0,239,243,240,0.153,171
+kidney_1,PAS,"VISILAB, UCLM",scale-25pc,ANHIR/dataset_medium/kidney_1/scale-25pc/PAS.jpg,152.0,47.0,197.0,241,244,241,0.138,210
+kidney_1,PASM,"VISILAB, UCLM",scale-25pc,ANHIR/dataset_medium/kidney_1/scale-25pc/PASM.jpg,134.1,74.0,82.0,133,132,125,0.099,108
+kidney_2,HE,"VISILAB, UCLM",scale-25pc,ANHIR/dataset_medium/kidney_2/scale-25pc/HE.jpg,133.4,99.0,196.0,240,243,240,0.158,192
+kidney_2,MAS,"VISILAB, UCLM",scale-25pc,ANHIR/dataset_medium/kidney_2/scale-25pc/MAS.jpg,146.3,107.0,155.0,240,243,240,0.178,182
+kidney_2,PAS,"VISILAB, UCLM",scale-25pc,ANHIR/dataset_medium/kidney_2/scale-25pc/PAS.jpg,152.6,49.0,198.0,240,244,241,0.166,210
+kidney_2,PASM,"VISILAB, UCLM",scale-25pc,ANHIR/dataset_medium/kidney_2/scale-25pc/PASM.jpg,159.0,51.0,141.0,189,185,181,0.239,150
+kidney_3,HE,"VISILAB, UCLM",scale-25pc,ANHIR/dataset_medium/kidney_3/scale-25pc/HE.jpg,133.6,103.0,195.0,240,243,241,0.188,191
+kidney_3,MAS,"VISILAB, UCLM",scale-25pc,ANHIR/dataset_medium/kidney_3/scale-25pc/MAS.jpg,144.6,127.0,141.0,240,243,240,0.16,173
+kidney_3,PAS,"VISILAB, UCLM",scale-25pc,ANHIR/dataset_medium/kidney_3/scale-25pc/PAS.jpg,151.5,54.0,198.0,240,243,240,0.163,207
+kidney_3,PASM,"VISILAB, UCLM",scale-25pc,ANHIR/dataset_medium/kidney_3/scale-25pc/PASM.jpg,131.3,82.0,132.0,219,219,215,0.124,163
+kidney_4,HE,"VISILAB, UCLM",scale-25pc,ANHIR/dataset_medium/kidney_4/scale-25pc/HE.jpg,133.1,107.0,192.0,239,242,240,0.123,189
+kidney_4,MAS,"VISILAB, UCLM",scale-25pc,ANHIR/dataset_medium/kidney_4/scale-25pc/MAS.jpg,151.4,115.0,142.0,241,244,241,0.133,179
+kidney_4,PAS,"VISILAB, UCLM",scale-25pc,ANHIR/dataset_medium/kidney_4/scale-25pc/PAS.jpg,149.2,52.0,200.0,240,243,240,0.106,209
+kidney_4,PASM,"VISILAB, UCLM",scale-25pc,ANHIR/dataset_medium/kidney_4/scale-25pc/PASM.jpg,133.3,87.0,93.0,162,163,155,0.089,133
+kidney_5,HE,"VISILAB, UCLM",scale-25pc,ANHIR/dataset_medium/kidney_5/scale-25pc/HE.jpg,134.4,101.0,197.0,240,243,241,0.16,190
+kidney_5,MAS,"VISILAB, UCLM",scale-25pc,ANHIR/dataset_medium/kidney_5/scale-25pc/MAS.jpg,147.4,151.0,116.0,239,242,240,0.188,161
+kidney_5,PAS,"VISILAB, UCLM",scale-25pc,ANHIR/dataset_medium/kidney_5/scale-25pc/PAS.jpg,153.6,57.0,190.0,239,241,238,0.159,202
+kidney_5,PASM,"VISILAB, UCLM",scale-25pc,ANHIR/dataset_medium/kidney_5/scale-25pc/PASM.jpg,132.4,88.0,112.0,161,159,153,0.152,129
+lung-lesion_1,les1,"CIMA, U. de Navarra",scale-50pc,ANHIR/dataset_medium/lung-lesion_1/scale-50pc/29-041-Izd2-w35-CD31-3-les1.jpg,126.8,40.0,182.0,234,227,226,0.501,190
+lung-lesion_1,les1,"CIMA, U. de Navarra",scale-50pc,ANHIR/dataset_medium/lung-lesion_1/scale-50pc/29-041-Izd2-w35-Cc10-5-les1.jpg,128.5,19.0,220.0,236,234,237,0.519,219
+lung-lesion_1,les1,"CIMA, U. de Navarra",scale-50pc,ANHIR/dataset_medium/lung-lesion_1/scale-50pc/29-041-Izd2-w35-He-les1.jpg,140.8,109.0,163.0,246,240,243,0.471,172
+lung-lesion_1,les1,"CIMA, U. de Navarra",scale-50pc,ANHIR/dataset_medium/lung-lesion_1/scale-50pc/29-041-Izd2-w35-Ki67-7-les1.jpg,125.4,53.0,192.0,238,238,241,0.554,194
+lung-lesion_1,les1,"CIMA, U. de Navarra",scale-50pc,ANHIR/dataset_medium/lung-lesion_1/scale-50pc/29-041-Izd2-w35-proSPC-4-les1.jpg,145.7,26.0,183.0,237,233,231,0.487,197
+lung-lesion_2,les2,"CIMA, U. de Navarra",scale-25pc,ANHIR/dataset_medium/lung-lesion_2/scale-25pc/29-041-Izd2-w35-CD31-3-les2.jpg,126.1,39.0,197.0,249,245,243,0.372,207
+lung-lesion_2,les2,"CIMA, U. de Navarra",scale-25pc,ANHIR/dataset_medium/lung-lesion_2/scale-25pc/29-041-Izd2-w35-Cc10-5-les2.jpg,130.2,17.0,219.0,236,234,236,0.386,220
+lung-lesion_2,les2,"CIMA, U. de Navarra",scale-25pc,ANHIR/dataset_medium/lung-lesion_2/scale-25pc/29-041-Izd2-w35-He-les2.jpg,142.1,81.0,187.0,253,249,248,0.357,196
+lung-lesion_2,les2,"CIMA, U. de Navarra",scale-25pc,ANHIR/dataset_medium/lung-lesion_2/scale-25pc/29-041-Izd2-w35-Ki67-7-les2.jpg,126.0,42.0,192.0,234,232,233,0.389,198
+lung-lesion_2,les2,"CIMA, U. de Navarra",scale-25pc,ANHIR/dataset_medium/lung-lesion_2/scale-25pc/29-041-Izd2-w35-proSPC-4-les2.jpg,138.7,23.0,212.0,255,251,248,0.368,223
+lung-lesion_3,les3,"CIMA, U. de Navarra",scale-50pc,ANHIR/dataset_medium/lung-lesion_3/scale-50pc/29-041-Izd2-w35-CD31-3-les3.jpg,128.7,45.0,178.0,235,229,236,0.277,192
+lung-lesion_3,les3,"CIMA, U. de Navarra",scale-50pc,ANHIR/dataset_medium/lung-lesion_3/scale-50pc/29-041-Izd2-w35-Cc10-5-les3.jpg,131.8,17.0,218.0,237,236,237,0.27,221
+lung-lesion_3,les3,"CIMA, U. de Navarra",scale-50pc,ANHIR/dataset_medium/lung-lesion_3/scale-50pc/29-041-Izd2-w35-He-les3.jpg,142.3,82.0,180.0,247,242,242,0.235,190
+lung-lesion_3,les3,"CIMA, U. de Navarra",scale-50pc,ANHIR/dataset_medium/lung-lesion_3/scale-50pc/29-041-Izd2-w35-Ki67-7-les3.jpg,124.8,55.0,198.0,248,250,249,0.316,205
+lung-lesion_3,les3,"CIMA, U. de Navarra",scale-50pc,ANHIR/dataset_medium/lung-lesion_3/scale-50pc/29-041-Izd2-w35-proSPC-4-les3.jpg,133.5,24.0,204.0,242,239,237,0.273,214
+lung-lobes_1,HE,"CIMA, U. de Navarra",scale-100pc,ANHIR/dataset_medium/lung-lobes_1/scale-100pc/29-039-U-35W-Izd1-1-HE.png,147.5,54.0,198.0,250,246,243,0.137,210
+lung-lobes_1,cd31,"CIMA, U. de Navarra",scale-100pc,ANHIR/dataset_medium/lung-lobes_1/scale-100pc/29-039-U-35W-Izd1-2-cd31.png,126.6,31.0,177.0,219,216,216,0.19,196
+lung-lobes_1,SPC,"CIMA, U. de Navarra",scale-100pc,ANHIR/dataset_medium/lung-lobes_1/scale-100pc/29-039-U-35W-Izd1-3-Pro-SPC.png,142.0,17.0,192.0,219,215,214,0.159,202
+lung-lobes_1,cc10,"CIMA, U. de Navarra",scale-100pc,ANHIR/dataset_medium/lung-lobes_1/scale-100pc/29-039-U-35W-Izd1-4-cc10.png,150.2,10.0,199.0,218,214,212,0.161,207
+lung-lobes_1,ki67,"CIMA, U. de Navarra",scale-100pc,ANHIR/dataset_medium/lung-lobes_1/scale-100pc/29-039-U-35W-Izd1-6-ki67.png,128.2,58.0,156.0,211,207,205,0.212,178
+lung-lobes_2,HE,"CIMA, U. de Navarra",scale-100pc,ANHIR/dataset_medium/lung-lobes_2/scale-100pc/29-039-U-35W-Izd2-1-HE.png,146.1,53.0,173.0,215,211,210,0.115,180
+lung-lobes_2,cd31,"CIMA, U. de Navarra",scale-100pc,ANHIR/dataset_medium/lung-lobes_2/scale-100pc/29-039-U-35W-Izd2-2-cd31.png,129.1,27.0,172.0,212,208,206,0.169,190
+lung-lobes_2,SPC,"CIMA, U. de Navarra",scale-100pc,ANHIR/dataset_medium/lung-lobes_2/scale-100pc/29-039-U-35W-Izd2-3-Pro-SPC.png,139.5,16.0,194.0,219,215,214,0.161,204
+lung-lobes_2,cc10,"CIMA, U. de Navarra",scale-100pc,ANHIR/dataset_medium/lung-lobes_2/scale-100pc/29-039-U-35W-Izd2-4-cc10.png,143.4,12.0,200.0,219,216,214,0.18,208
+lung-lobes_2,ki67,"CIMA, U. de Navarra",scale-100pc,ANHIR/dataset_medium/lung-lobes_2/scale-100pc/29-039-U-35W-Izd2-6-ki67.png,128.2,49.0,167.0,214,210,208,0.189,185
+lung-lobes_3,HE,"CIMA, U. de Navarra",scale-100pc,ANHIR/dataset_medium/lung-lobes_3/scale-100pc/29-040-U-35W-Izd1-1-HE.png,148.3,47.0,183.0,219,215,213,0.183,191
+lung-lobes_3,cd31,"CIMA, U. de Navarra",scale-100pc,ANHIR/dataset_medium/lung-lobes_3/scale-100pc/29-040-U-35W-Izd1-2-cd31.png,123.6,27.0,177.0,213,214,212,0.199,196
+lung-lobes_3,SPC,"CIMA, U. de Navarra",scale-100pc,ANHIR/dataset_medium/lung-lobes_3/scale-100pc/29-040-U-35W-Izd1-3-Pro-SPC.png,128.9,13.0,194.0,213,214,212,0.198,203
+lung-lobes_3,cc10,"CIMA, U. de Navarra",scale-100pc,ANHIR/dataset_medium/lung-lobes_3/scale-100pc/29-040-U-35W-Izd1-4-cc10.png,133.1,8.0,201.0,216,217,214,0.193,209
+lung-lobes_3,ki67,"CIMA, U. de Navarra",scale-100pc,ANHIR/dataset_medium/lung-lobes_3/scale-100pc/29-040-U-35W-Izd1-6-ki67.png,124.5,39.0,177.0,216,216,215,0.223,194
+lung-lobes_4,HE,"CIMA, U. de Navarra",scale-100pc,ANHIR/dataset_medium/lung-lobes_4/scale-100pc/29-040-U-35W-Izd2-1-HE.png,146.9,38.0,179.0,211,211,207,0.143,192
+lung-lobes_4,cd31,"CIMA, U. de Navarra",scale-100pc,ANHIR/dataset_medium/lung-lobes_4/scale-100pc/29-040-U-35W-Izd2-2-cd31.png,123.4,25.0,179.0,214,215,212,0.15,199
+lung-lobes_4,SPC,"CIMA, U. de Navarra",scale-100pc,ANHIR/dataset_medium/lung-lobes_4/scale-100pc/29-040-U-35W-Izd2-3-Pro-SPC.png,127.1,14.0,194.0,214,214,212,0.151,204
+lung-lobes_4,cc10,"CIMA, U. de Navarra",scale-100pc,ANHIR/dataset_medium/lung-lobes_4/scale-100pc/29-040-U-35W-Izd2-4-cc10.png,130.9,8.0,202.0,216,217,215,0.148,210
+lung-lobes_4,ki67,"CIMA, U. de Navarra",scale-100pc,ANHIR/dataset_medium/lung-lobes_4/scale-100pc/29-040-U-35W-Izd2-6-ki67.png,124.5,35.0,180.0,217,218,216,0.177,198
+mammary-gland_1,4L,"CIMA, U. de Navarra",scale-25pc,ANHIR/dataset_medium/mammary-gland_1/scale-25pc/s1-39-HE_A4926-4L.jpg,159.5,92.0,206.0,236,233,244,0.132,195
+mammary-gland_1,4L,"CIMA, U. de Navarra",scale-25pc,ANHIR/dataset_medium/mammary-gland_1/scale-25pc/s1_36-CNEU_A4926-4L.jpg,4.9,44.0,155.0,215,205,195,0.158,177
+mammary-gland_1,4L,"CIMA, U. de Navarra",scale-25pc,ANHIR/dataset_medium/mammary-gland_1/scale-25pc/s1_37-HE_A4926-4L.jpg,165.1,104.0,201.0,230,222,220,0.144,185
+mammary-gland_1,4L,"CIMA, U. de Navarra",scale-25pc,ANHIR/dataset_medium/mammary-gland_1/scale-25pc/s1_38-ER-A4962-4L.jpg,12.0,48.0,205.0,223,212,206,0.347,199
+mammary-gland_1,4L,"CIMA, U. de Navarra",scale-25pc,ANHIR/dataset_medium/mammary-gland_1/scale-25pc/s1_40-PR_A4926-4L.jpg,151.7,12.0,199.0,226,218,217,0.147,205
+mammary-gland_2,4L,"CIMA, U. de Navarra",scale-25pc,ANHIR/dataset_medium/mammary-gland_2/scale-25pc/s2_61-HE_A4926-4L.jpg,164.8,97.0,196.0,229,220,220,0.189,184
+mammary-gland_2,4L,"CIMA, U. de Navarra",scale-25pc,ANHIR/dataset_medium/mammary-gland_2/scale-25pc/s2_62-ER_A4926-4L.jpg,13.4,66.0,197.0,219,204,191,0.285,189
+mammary-gland_2,4L,"CIMA, U. de Navarra",scale-25pc,ANHIR/dataset_medium/mammary-gland_2/scale-25pc/s2_63-HE_A4926-4L.jpg,165.5,81.0,218.0,249,249,242,0.215,207
+mammary-gland_2,4L,"CIMA, U. de Navarra",scale-25pc,ANHIR/dataset_medium/mammary-gland_2/scale-25pc/s2_64-PR_A4926-4L.jpg,69.5,12.0,212.0,228,236,222,0.162,219
+mammary-gland_2,4L,"CIMA, U. de Navarra",scale-25pc,ANHIR/dataset_medium/mammary-gland_2/scale-25pc/s2_66-CNEU_A4926-4L.jpg,7.7,49.0,163.0,222,218,211,0.211,185
+mammary-gland_2,4L,"CIMA, U. de Navarra",scale-25pc,ANHIR/dataset_medium/mammary-gland_2/scale-25pc/s2_67-HE_A4926-4L.jpg,163.9,94.0,202.0,234,227,229,0.202,189
+mammary-gland_2,4L,"CIMA, U. de Navarra",scale-25pc,ANHIR/dataset_medium/mammary-gland_2/scale-25pc/s2_68-ER-A4962-4L.jpg,13.6,53.0,220.0,244,232,221,0.289,216
+mammary-gland_2,4L,"CIMA, U. de Navarra",scale-25pc,ANHIR/dataset_medium/mammary-gland_2/scale-25pc/s2_70-PR_A4926-4L.jpg,114.2,28.0,243.0,252,253,249,0.135,236
+mice-kidney_1,1_PAS,"Inst. of Pathology, RWTH Aachen",scale-25pc,ANHIR/dataset_medium/mice-kidney_1/scale-25pc/1_PAS.jpg,155.4,30.0,187.0,215,219,220,0.406,195
+mice-kidney_1,2_aSMA,"Inst. of Pathology, RWTH Aachen",scale-25pc,ANHIR/dataset_medium/mice-kidney_1/scale-25pc/2_aSMA.jpg,42.2,6.0,204.0,213,217,217,0.33,210
+mice-kidney_1,3_PAS,"Inst. of Pathology, RWTH Aachen",scale-25pc,ANHIR/dataset_medium/mice-kidney_1/scale-25pc/3_PAS.jpg,148.1,15.0,199.0,215,219,220,0.403,204
+mice-kidney_1,4_aSMA,"Inst. of Pathology, RWTH Aachen",scale-25pc,ANHIR/dataset_medium/mice-kidney_1/scale-25pc/4_aSMA.jpg,41.9,6.0,206.0,213,217,216,0.305,210
+mice-kidney_1,5_PAS,"Inst. of Pathology, RWTH Aachen",scale-25pc,ANHIR/dataset_medium/mice-kidney_1/scale-25pc/5_PAS.jpg,153.1,28.0,187.0,212,216,218,0.276,194
+mice-kidney_1,6_CD31,"Inst. of Pathology, RWTH Aachen",scale-25pc,ANHIR/dataset_medium/mice-kidney_1/scale-25pc/6_CD31.jpg,44.6,5.0,207.0,213,217,216,0.313,211
+mice-kidney_1,7_PAS,"Inst. of Pathology, RWTH Aachen",scale-25pc,ANHIR/dataset_medium/mice-kidney_1/scale-25pc/7_PAS.jpg,152.0,22.0,195.0,215,219,220,0.407,201
+mice-kidney_1,8_CD31,"Inst. of Pathology, RWTH Aachen",scale-25pc,ANHIR/dataset_medium/mice-kidney_1/scale-25pc/8_CD31.jpg,36.4,9.0,199.0,210,213,212,0.229,205
+mice-kidney_1,9_PAS,"Inst. of Pathology, RWTH Aachen",scale-25pc,ANHIR/dataset_medium/mice-kidney_1/scale-25pc/9_PAS.jpg,155.4,29.0,190.0,216,219,221,0.385,197

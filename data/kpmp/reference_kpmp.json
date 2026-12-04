@@ -1,0 +1,102 @@
+{
+  "procedencia": "KPMP (Kidney Precision Medicine Project), biopsias renales a 40x",
+  "medido": "2026-11-04",
+  "metodo": "Macenko alpha=1.0 beta=0.15 sobre nivel ~4.0x (~1 um/px), mosaicos de 512px con >=50% de tejido; promedio de direcciones unitarias, una lámina un voto",
+  "orden": "RGB, densidad óptica, norma 1",
+  "referencia": {
+    "TRI": {
+      "n_laminas": 30,
+      "n_laminas_medidas": 30,
+      "n_laminas_excluidas": 0,
+      "colageno": {
+        "od": [
+          0.7516,
+          0.5965,
+          0.2816
+        ],
+        "desv_media_grados": 4.04,
+        "desv_max_grados": 9.64
+      },
+      "citoplasma": {
+        "od": [
+          0.2947,
+          0.7132,
+          0.636
+        ],
+        "desv_media_grados": 3.98,
+        "desv_max_grados": 10.0
+      },
+      "separacion_grados": 34.31,
+      "cond": 3.24,
+      "nucleos": {
+        "od": [
+          0.3858,
+          0.7081,
+          0.5914
+        ],
+        "definicion": "percentil 88 de concentración del canal rojo, la misma regla que aplica recolorear_MAS.py",
+        "desv_media_grados": 3.56,
+        "desv_max_grados": 9.79,
+        "vs_rojo_grados": 5.82
+      },
+      "diagnostico_mas_densos": {
+        "od": [
+          0.4596,
+          0.6882,
+          0.5614
+        ],
+        "nota": "percentil 98 de |OD| sin filtro de componente; sirve para comprobar que los núcleos no tienen dirección propia, NO es un color de destino",
+        "desv_media_grados": 4.41,
+        "vs_azul_grados": 23.93,
+        "vs_rojo_grados": 10.48
+      }
+    },
+    "HE": {
+      "n_laminas": 26,
+      "n_laminas_medidas": 27,
+      "n_laminas_excluidas": 1,
+      "hematoxilina": {
+        "od": [
+          0.5678,
+          0.6938,
+          0.4429
+        ],
+        "desv_media_grados": 2.39,
+        "desv_max_grados": 5.25
+      },
+      "eosina": {
+        "od": [
+          0.25,
+          0.8338,
+          0.4922
+        ],
+        "desv_media_grados": 4.03,
+        "desv_max_grados": 7.59
+      },
+      "separacion_grados": 20.2,
+      "cond": 5.614,
+      "nucleos": {
+        "od": [
+          0.3286,
+          0.8077,
+          0.4895
+        ],
+        "definicion": "percentil 88 de concentración del canal rojo, la misma regla que aplica recolorear_MAS.py",
+        "desv_media_grados": 3.45,
+        "desv_max_grados": 6.03,
+        "vs_rojo_grados": 4.75
+      },
+      "diagnostico_mas_densos": {
+        "od": [
+          0.5268,
+          0.719,
+          0.4532
+        ],
+        "nota": "percentil 98 de |OD| sin filtro de componente; sirve para comprobar que los núcleos no tienen dirección propia, NO es un color de destino",
+        "desv_media_grados": 2.47,
+        "vs_azul_grados": 2.82,
+        "vs_rojo_grados": 17.38
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+# Chromatic rendition of the ANHIR kidney trichrome slides
+
+Code and data for *"Chromatic rendition of the kidney trichrome slides in the
+ANHIR dataset departs from standard Masson staining: measurement, implications,
+and an enhancement."*
+
+The Masson trichrome of the kidney subset of
+[ANHIR](https://anhir.grand-challenge.org/) does not render color the way a
+correctly differentiated trichrome does. Collagen comes out brown instead of
+blue, and in optical density space its direction turns out to be the one that in a
+proper Masson belongs to cytoplasm. This repo measures that departure, using
+30 renal trichromes from [KPMP](https://atlas.kpmp.org/) as a reference measured
+with the same estimator and at the same effective resolution, and describes a
+deconvolution-based correction for it.
+
+If you arrived here without the article, the one thing worth knowing is that 
+everything here is a measurement of stain color, not a model, nothing trains and nothing
+predicts.
+
+---
+
+## Directory structure
+
+```
+code/
+  01_patch_anhir.py             ANHIR -> 256 px patches
+  02_reference_kpmp.py          60 KPMP slides -> the chromatic reference
+  02a_reference_manifest.py     declares and checks the 60 reference images
+  03_separability_macenko.py    are there two spectral directions?
+  04_collagen_anchors.py        which one is collagen?
+  05_hue_by_provider.py         the cross-provider control
+  06_correct_mas.py             the correction, and the measurement
+  07_normalize_he.py            the eosin diagnosis
+  08_article_tables.py          data tables
+  09_figures.py                 the article's seven figures
+
+data/anchors/       the 46 hand-marked anchors, the capsule masks, and the two
+                    scripts that proposed the candidate regions
+data/kpmp/          the sampling frame, the 60-slide manifest, the same list
+                    written out for a person to download by hand, and the
+                    measured reference (see data/kpmp/README.md)
+data/measurements/  concentrations, vectors and hues already computed
+figures/            the paper's figures
+evidence/           the Macenko separability report and its channel images
+patches/            ANHIR's patches: original, corrected and normalized.
+                    Empty here; 01_patch_anhir.py fills it
+```
+
+Each script does **one** thing, runs on its own, and names in its header the
+section of the paper it feeds.
+
+```bash
+python code/08_article_tables.py --table nuclei      # one table
+python code/01_patch_anhir.py --src /where/ANHIR/is --dry-run
+```
+
+Every script takes its paths as flags, prints what it is about to read before
+reading it, and answers `--help`. The defaults are the layout of this
+repository, resolved from where each script sits, so a clone runs wherever it
+is put.
+
+## Source images not included
+
+ANHIR is 12 GB and the 60 KPMP slides are 31 GB. Both are public, each from its
+own source, and whoever runs a script says where they are with `--src`,
+`--svs` or `--anhir`.
+
+- **ANHIR**, medium-size release: https://anhir.grand-challenge.org/ —
+  expects `kidney_1..5/scale-25pc/{HE,MAS}.jpg`.
+- **KPMP**, open-access tier, no application needed: https://atlas.kpmp.org/ —
+  the 60 slides listed in `data/kpmp/reference_slides.csv`.
+
+The one datum that cannot be regenerated from anything is
+`data/anchors/regions.csv`: 46 regions of known anatomical identity marked by
+hand over the five slides. The collagen and cytoplasm directions come from
+there, and with them every concentration in the article.
+
+## Environment
+
+Python 3.14 with `numpy`, `opencv-python-headless`, `matplotlib`, `scipy` and
+`pillow`. See `requirements.txt`. ANHIR's images exceed Pillow's limit, and the
+scripts already set `Image.MAX_IMAGE_PIXELS = None`.
+
+Reading KPMP's `.svs` slides additionally needs `openslide-python`, and that
+wheel is a binding to the OpenSlide C library, which pip does not install
+(`apt-get install openslide-tools`, or `brew install openslide`). Only
+`02_reference_kpmp.py` and the KPMP rows of `08_article_tables.py` use it.
+Without it they say so and skip those rows, and everything that runs on the
+data committed here keeps working.
+
+## License
+
+Code is MIT, in `LICENSE`. The data files produced by this work, the
+measurements, the manifests, the hand-marked anchors and the figures, are
+CC BY 4.0. Neither covers ANHIR's or KPMP's own images, which are not
+redistributed here and stay under their own terms.
+
+## Citing this work
+
+Please cite the article. Until it has a DOI, cite this repository and the
+commit you used.
+
+---
+
