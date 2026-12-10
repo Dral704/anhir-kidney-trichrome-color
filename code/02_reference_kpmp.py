@@ -43,8 +43,8 @@ try:
 except ImportError:
     # Only the paths that open a whole-slide image need it, and those also
     # need the slides, which are not in this repository. The colorimetric
-    # functions here are imported by 08_article_tables.py and run on the data
-    # that is. See requirements.txt: this wheel is a binding to the OpenSlide
+    # functions here are imported by 08_article_tables.py and run on the data.
+    # See requirements.txt: this wheel is a binding to the OpenSlide
     # C library, which pip does not install.
     openslide = None
 
@@ -419,8 +419,7 @@ def main():
             cond = float(np.linalg.cond(np.stack([v_blue, v_red], axis=1)))
 
             # Does it enter the average? A slide whose OD cloud is nearly a
-            # line has no two stains to estimate: what the percentiles return
-            # is dispersion, and averaging that drags the reference with it.
+            # line has no two stains to estimate.
             admitted = sep >= ANG_MIN and diag["sigma2_sigma1"] >= RATIO_MIN
             # Second criterion, H&E only: the nuclei must load on
             # hematoxylin, or the components cannot be labeled with

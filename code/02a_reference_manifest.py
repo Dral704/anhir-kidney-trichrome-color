@@ -21,8 +21,7 @@ The checks that need the frame:
     five participants in each of the bands 0-4, 5-9, 10-24, 25-49, 50-74 and
     75-100 %
   - which sections are not the one the cohort's largest-file rule selects for
-    that participant (three of the 60). It reports them; it does not change
-    them.
+    that participant (three of the 60).
 
 Usage
 -----
@@ -36,9 +35,6 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 # --- default paths: this repository's own layout -------------------------
-# Resolved from where this file sits, so a clone works wherever it is put
-# and nothing outside the repository is searched for. Every one of them is
-# also a flag: point the script anywhere else without editing it.
 _ROOT = Path(__file__).resolve().parents[1]
 REFERENCE_SLIDES_CSV = _ROOT / "data" / "kpmp" / "reference_slides.csv"
 COHORT_417_CSV = _ROOT / "data" / "kpmp" / "kpmp_cohort.csv"
@@ -51,9 +47,7 @@ BANDS = [(0, 4), (5, 9), (10, 24), (25, 49), (50, 74), (75, 100)]
 # apart unnoticed: the check below compares this against the manifest.
 MEDIAN_IN_ARTICLE = 22.5
 
-# Columns of the manifest this script writes. Deliberately minimal: enough to
-# re-download every slide from the KPMP atlas and to audit the stratification,
-# and nothing that is not needed for that.
+# Columns of the manifest this script writes.
 HEADER = [
     "participant_id",
     "recruitment_site",
@@ -64,7 +58,7 @@ HEADER = [
     "focality",
     "consensus_needed",
     "stain",                 # TRI or HE
-    "package_id",            # the atlas "Internal Package ID": needed for the URL
+    "package_id",            # the atlas "Internal Package ID".
     "filename",
     "size_gb",
     "is_largest_section",    # whether it is the section the cohort rule picks
@@ -81,10 +75,7 @@ def band_of(pct):
 def read_subsample():
     """The 30 chosen participants, from the wide CSV produced at selection time.
 
-    Wide format: one row per participant, with both stains in columns. It is
-    the file that recorded the draw, so it is the source of truth for *which*
-    participants and *which* sections were used, even where the cohort's
-    largest-file rule would now pick a different section.
+    Wide format: one row per participant, with both stains in columns.
     """
     if not REFERENCE_SLIDES_CSV.exists():
         sys.exit(f"Cannot find the subsample CSV at {REFERENCE_SLIDES_CSV}\n"
@@ -104,9 +95,7 @@ def read_cohort():
 
     Returns (None, None) when the frame is not present instead of exiting.
     The frame is derived from two KPMP files that this repository does not
-    redistribute, so a clone will not usually have it, and refusing to run
-    would make the manifest unverifiable for exactly the people most likely
-    to want to check it.
+    redistribute.
     """
     if not COHORT_417_CSV.exists():
         return None, None
@@ -151,11 +140,9 @@ def to_long(wide, cohort_by_participant):
 
 
 def verify(long_rows, cohort_rows, cohort_by_participant):
-    """Check every claim the article makes about the subsample.
+    """
 
-    Returns the number of failed checks, so the caller can exit non-zero. A
-    manifest that is not checked is just a list; the point is that the
-    statements in Methods are testable.
+    Returns the number of failed checks, so the caller can exit non-zero.
     """
     fails = 0
 
