@@ -200,15 +200,16 @@ def _nivel_para(slide, downsample):
     return int(np.argmin([abs(d - downsample) for d in ds]))
 
 
-def angles_kpmp(stain, n, seed, manifest, only_reference=False):
+def angles_kpmp(stain, n, seed, manifest, all_slides=False):
     """Per-patch separation over KPMP's whole-slide images.
 
     One patch per random position inside the tissue, spread evenly across the
     slides, so no large slide dominates the distribution.
 
-    only_reference drops the slides that did not supply a reference direction,
-    which is 4 of the 30 H&E ones. They are listed by a non-ok estado in
-    data/kpmp/reference_kpmp_per_slide.csv.
+    Slides that supplied no reference direction are dropped, which is 4 of the
+    30 H&E ones and none of the trichrome. They carry a non-ok state in
+    data/kpmp/reference_kpmp_per_slide.csv. all_slides keeps them, as a
+    sensitivity check.
     """
     try:
         import openslide
@@ -219,14 +220,15 @@ def angles_kpmp(stain, n, seed, manifest, only_reference=False):
         sys.exit("openslide-python is not installed (see requirements.txt)")
 
     allowed = _read_manifest(manifest)
-    fuera = _sin_referencia() if only_reference else set()
-    slides = sorted(f for f in KPMP_SVS.glob("*.svs")
-                     if f"_{stain}_" in f.name
-                     and (allowed is None or f.name in allowed)
-                     and f.name not in fuera)
+    candidatas = sorted(f for f in KPMP_SVS.glob("*.svs")
+                        if f"_{stain}_" in f.name
+                        and (allowed is None or f.name in allowed))
+    fuera = {f.name for f in candidatas} & _sin_referencia()
+    slides = candidatas if all_slides else [f for f in candidatas
+                                            if f.name not in fuera]
     if fuera:
-        print(f"  --reference-only: {len(fuera)} slide(s) without a reference "
-              f"direction are dropped")
+        print(f"  {stain}: {len(fuera)} slide(s) without a reference direction "
+              f"{'kept (--all-reference-slides)' if all_slides else 'dropped'}")
     if not slides:
         sys.exit(f"No {stain} slides in {KPMP_SVS}\n"
                  f"  download them from atlas.kpmp.org (see data/kpmp/)")
@@ -429,8 +431,8 @@ def table_fit(n, seed, no_overlap=False):
 
 
 def table_per_slide(n, seed, manifest, n_boot=5000, by_slide=True,
-                    no_overlap=False):
-    """Table 2 with the slide, rather than the patch, as the unit of analysis.
+                    no_overlap=False, all_slides=False):
+    """Table 2 with the slide as the unit of analysis.
 
     One median per slide, the collections compared through those medians, and
     the interval from resampling slides.
@@ -441,10 +443,12 @@ def table_per_slide(n, seed, manifest, n_boot=5000, by_slide=True,
           f", seed {seed}, {n_boot} bootstrap resamples.")
     print("=" * 74)
 
-    pares = (("trichrome", lambda: angles_kpmp("TRI", n, seed, manifest),
+    pares = (("trichrome", lambda: angles_kpmp("TRI", n, seed, manifest,
+                                               all_slides),
                            lambda: angles_anhir("MAS", n, seed, by_slide,
                                                 no_overlap)),
-             ("H&E",       lambda: angles_kpmp("HE", n, seed, manifest),
+             ("H&E",       lambda: angles_kpmp("HE", n, seed, manifest,
+                                               all_slides),
                            lambda: angles_anhir("HE", n, seed, by_slide,
                                                 no_overlap)))
     out = {}
@@ -475,7 +479,7 @@ def table_per_slide(n, seed, manifest, n_boot=5000, by_slide=True,
     return out
 
 
-def table_separation(n, seed, manifest, no_overlap=False, only_reference=False):
+def table_separation(n, seed, manifest, no_overlap=False, all_slides=False):
     print("\n" + "=" * 74)
     print("Table 2  Angular separation between the two principal stain")
     print(f"         directions, per {PATCH} px patch.  alpha={ALPHA}, beta={BETA}, "
@@ -484,11 +488,11 @@ def table_separation(n, seed, manifest, no_overlap=False, only_reference=False):
     rows, reparto = [], []
     for label, fn in (
             ("KPMP trichrome (reference)", lambda: angles_kpmp("TRI", n, seed, manifest,
-                                                              only_reference)),
+                                                              all_slides)),
             ("ANHIR MAS",                    lambda: angles_anhir("MAS", n, seed,
                                                                  False, no_overlap)),
             ("KPMP H&E (reference)",         lambda: angles_kpmp("HE", n, seed, manifest,
-                                                                 only_reference)),
+                                                                 all_slides)),
             ("ANHIR H&E",                    lambda: angles_anhir("HE", n, seed,
                                                                  False, no_overlap)),
     ):
@@ -996,10 +1000,10 @@ def main():
     ap.add_argument("--boot", type=int, default=5000,
                     help="bootstrap resamples for the slide-level table "
                          "(default 5000)")
-    ap.add_argument("--reference-only", action="store_true",
-                    help="drop the KPMP slides that supplied no reference "
-                         "direction, 4 of the 30 H&E ones, so the separation "
-                         "table covers the same slides as Section 3.1")
+    ap.add_argument("--all-reference-slides", action="store_true",
+                    help="keep the KPMP slides that supplied no reference "
+                         "direction, 4 of the 30 H&E ones; they are dropped by "
+                         "default so every table covers the same slides")
     ap.add_argument("--no-overlap", action="store_true",
                     help="use only ANHIR patches that cannot overlap: the "
                          "subset whose y and x are multiples of the patch size")
@@ -1020,12 +1024,13 @@ def main():
         globals()["MIN_TISSUE"] = args.min_tissue
         res["separation"] = table_separation(args.n, args.seed, args.manifest,
                                              args.no_overlap,
-                                             args.reference_only)
+                                             args.all_reference_slides)
     if args.table in ("per-slide", "all"):
         globals()["MIN_TISSUE"] = args.min_tissue
         res["per_slide"] = table_per_slide(args.n, args.seed, args.manifest,
                                            args.boot, args.by_slide,
-                                           args.no_overlap)
+                                           args.no_overlap,
+                                           args.all_reference_slides)
     if args.table in ("fit", "all"):
         res["fit"] = table_fit(args.n, args.seed, args.no_overlap)
     if args.table in ("resolution", "all"):

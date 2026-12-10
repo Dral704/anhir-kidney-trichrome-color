@@ -1,8 +1,6 @@
-# Chromatic rendition of the ANHIR kidney trichrome slides
+# Digital rendition of the ANHIR kidney trichrome slides
 
-Code and data for *"Chromatic rendition of the kidney trichrome slides in the
-ANHIR dataset departs from standard Masson staining: measurement, implications,
-and an enhancement."*
+Code and data for *"Digital color rendition of the kidney trichrome slides in the ANHIR dataset departs from standard Masson staining: measurement, implications, and a recoloring."*
 
 The Masson trichrome of the kidney subset of
 [ANHIR](https://anhir.grand-challenge.org/) does not render color the way a
