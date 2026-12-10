@@ -64,9 +64,11 @@ _ap.add_argument("--corrected", default=str(_ROOT / "patches" / "corrected"),
                       "(default: %(default)s)")
 _ap.add_argument("--out", default=str(_ROOT / "figures"),
                  help="where to write the PNGs (default: %(default)s)")
-_ap.add_argument("--scale-um", type=float, default=None,
-                 help="pixel size in micrometres of the medium-size release. "
-                      "Given, the scale bars read 50 um; omitted, 50 px")
+_ap.add_argument("--scale-um", type=float, default=1.0112,
+                 help="pixel size in micrometres of the medium-size release "
+                      "(default %(default)s: the documented 0.2528 um/px at "
+                      "40x, over the 25%% scale of the release). Pass 0 to "
+                      "label the scale bars in pixels instead")
 _args = _ap.parse_args()
 ARGS = _args
 REGIONS_CSV = _ROOT / "data" / "anchors" / "regions.csv"
@@ -530,13 +532,15 @@ def _barra_escala(panel, px_bar, etiqueta):
                 cv2.FONT_HERSHEY_SIMPLEX, 0.42, (20, 20, 20), 1, cv2.LINE_AA)
 
 
-# 50 px of the patch, or 50 um when --scale-um gives the pixel size of the
-# medium-size release. No pixel size is assumed, ANHIR does not publish one.
+# 50 um by default, from the 0.2528 um/px at 40x that the ANHIR documentation
+# states, over the 25% scale of the medium-size release. --scale-um 0 labels
+# the bars in pixels instead.
 BAR_PX = 50.0
 if ARGS.scale_um:
     BAR_PX, BAR_TXT = 50.0 / ARGS.scale_um, "50 um"
 else:
     BAR_TXT = "50 px"
+print(f"scale bar: {BAR_TXT} = {BAR_PX:.1f} px of the patch")
 
 ANCHO = COLS * VENTANA
 bloques, seleccion = [], []

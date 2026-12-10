@@ -39,7 +39,10 @@ data/anchors/       the 46 hand-marked anchors, the capsule masks, and the two
 data/kpmp/          the sampling frame, the 60-slide manifest, the same list
                     written out for a person to download by hand, and the
                     measured reference (see data/kpmp/README.md)
-data/measurements/  concentrations, vectors and hues already computed
+data/measurements/  concentrations, vectors, hues and image metadata already
+                    computed. Every file here is written by one of the scripts
+                    in code/; to save a run's tables, pass --json to
+                    08_article_tables.py
 figures/            the paper's figures
 evidence/           the Macenko separability report and its channel images
 patches/            ANHIR's patches: original, corrected and normalized.
