@@ -200,11 +200,15 @@ def _nivel_para(slide, downsample):
     return int(np.argmin([abs(d - downsample) for d in ds]))
 
 
-def angles_kpmp(stain, n, seed, manifest):
+def angles_kpmp(stain, n, seed, manifest, only_reference=False):
     """Per-patch separation over KPMP's whole-slide images.
 
     One patch per random position inside the tissue, spread evenly across the
     slides, so no large slide dominates the distribution.
+
+    only_reference drops the slides that did not supply a reference direction,
+    which is 4 of the 30 H&E ones. They are listed by a non-ok estado in
+    data/kpmp/reference_kpmp_per_slide.csv.
     """
     try:
         import openslide
@@ -215,9 +219,14 @@ def angles_kpmp(stain, n, seed, manifest):
         sys.exit("openslide-python is not installed (see requirements.txt)")
 
     allowed = _read_manifest(manifest)
+    fuera = _sin_referencia() if only_reference else set()
     slides = sorted(f for f in KPMP_SVS.glob("*.svs")
                      if f"_{stain}_" in f.name
-                     and (allowed is None or f.name in allowed))
+                     and (allowed is None or f.name in allowed)
+                     and f.name not in fuera)
+    if fuera:
+        print(f"  --reference-only: {len(fuera)} slide(s) without a reference "
+              f"direction are dropped")
     if not slides:
         sys.exit(f"No {stain} slides in {KPMP_SVS}\n"
                  f"  download them from atlas.kpmp.org (see data/kpmp/)")
@@ -272,6 +281,17 @@ def angles_kpmp(stain, n, seed, manifest):
         finally:
             s.close()
     return out
+
+
+def _sin_referencia():
+    """File names with a non-ok estado in reference_kpmp_per_slide.csv."""
+    p = _ROOT / "data" / "kpmp" / "reference_kpmp_per_slide.csv"
+    if not p.exists():
+        print(f"  note: {p.name} is missing; no slide is dropped")
+        return set()
+    with open(p, newline="", encoding="utf-8") as fh:
+        return {r["lamina"] for r in csv.DictReader(fh)
+                if r.get("estado", "ok") != "ok"}
 
 
 def _read_manifest(path):
@@ -455,7 +475,7 @@ def table_per_slide(n, seed, manifest, n_boot=5000, by_slide=True,
     return out
 
 
-def table_separation(n, seed, manifest, no_overlap=False):
+def table_separation(n, seed, manifest, no_overlap=False, only_reference=False):
     print("\n" + "=" * 74)
     print("Table 2  Angular separation between the two principal stain")
     print(f"         directions, per {PATCH} px patch.  alpha={ALPHA}, beta={BETA}, "
@@ -463,10 +483,12 @@ def table_separation(n, seed, manifest, no_overlap=False):
     print("=" * 74)
     rows, reparto = [], []
     for label, fn in (
-            ("KPMP trichrome (reference)", lambda: angles_kpmp("TRI", n, seed, manifest)),
+            ("KPMP trichrome (reference)", lambda: angles_kpmp("TRI", n, seed, manifest,
+                                                              only_reference)),
             ("ANHIR MAS",                    lambda: angles_anhir("MAS", n, seed,
                                                                  False, no_overlap)),
-            ("KPMP H&E (reference)",         lambda: angles_kpmp("HE", n, seed, manifest)),
+            ("KPMP H&E (reference)",         lambda: angles_kpmp("HE", n, seed, manifest,
+                                                                 only_reference)),
             ("ANHIR H&E",                    lambda: angles_anhir("HE", n, seed,
                                                                  False, no_overlap)),
     ):
@@ -974,6 +996,10 @@ def main():
     ap.add_argument("--boot", type=int, default=5000,
                     help="bootstrap resamples for the slide-level table "
                          "(default 5000)")
+    ap.add_argument("--reference-only", action="store_true",
+                    help="drop the KPMP slides that supplied no reference "
+                         "direction, 4 of the 30 H&E ones, so the separation "
+                         "table covers the same slides as Section 3.1")
     ap.add_argument("--no-overlap", action="store_true",
                     help="use only ANHIR patches that cannot overlap: the "
                          "subset whose y and x are multiples of the patch size")
@@ -992,8 +1018,9 @@ def main():
     res = {}
     if args.table in ("separation", "all"):
         globals()["MIN_TISSUE"] = args.min_tissue
-        res["separation"] = table_separation(args.n, args.seed,
-                                             args.manifest, args.no_overlap)
+        res["separation"] = table_separation(args.n, args.seed, args.manifest,
+                                             args.no_overlap,
+                                             args.reference_only)
     if args.table in ("per-slide", "all"):
         globals()["MIN_TISSUE"] = args.min_tissue
         res["per_slide"] = table_per_slide(args.n, args.seed, args.manifest,
