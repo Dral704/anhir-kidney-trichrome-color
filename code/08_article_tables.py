@@ -4,6 +4,11 @@ The article's tables, recomputed from the data. (Sec. 3.4, 4.1, 4.6, 4.8)
 
     --table separation    Table 2: angular separation per 256 px patch, across
                           the four collections.
+    --table per-slide     Table 2b: the same comparison with the slide, not the
+                          patch, as the unit of analysis, with a bootstrap
+                          interval clustered by slide.
+    --table fit           Table 7: negative least-squares coefficients and
+                          reconstruction residuals of the two-stain model.
     --table resolution    Sec. 3.4: one slide measured at three resolutions.
     --table quantification
                           Sec. 4.8: variance explained by slide identity before
@@ -41,6 +46,7 @@ import csv
 import zlib
 import importlib.util as ilu
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -95,28 +101,47 @@ MIN_PX = 1000          # minimum tissue pixels to estimate (macenko requires it)
 # ---------------------------------------------------------------------------
 # Table 2: separation per patch
 # ---------------------------------------------------------------------------
-def angles_anhir(stain, n, seed):
+def angles_anhir(stain, n, seed, by_slide=False, no_overlap=False):
     """Per-patch separation over the patches already extracted from ANHIR.
 
     These are the same files that feed the models which reuse this subset, so
     the measurement is literally "what the model sees". That is the article's
-    argument for reporting at patch scale rather than per slide: pooling a
+    argument for reporting at patch scale instead of per slide, pooling a
     whole slide mixes heterogeneous regions, widens the OD cloud and inflates
     the estimate.
+
+    by_slide draws the same number of patches from every slide, as
+    angles_kpmp does. The default pools the patches of all slides, which
+    weights each slide by how many it has.
     """
     # Sorted by filename, not by path. The filename carries the slide and the
     # coordinates, so the order does not depend on how the folders are laid
     # out, and the sample a given seed draws is the same whatever the layout.
-    # It did depend on it once: flattening the folders changed which 300
-    # patches were drawn and moved the medians by about two tenths of a degree.
     archivos = sorted(PATCHES.glob(f"*/{stain}/*.png"), key=lambda f: f.name)
     if not archivos:
         sys.exit(f"No {stain} patches in {PATCHES}\n"
                  f"  generate them with 01_patch_anhir.py")
+    if no_overlap:
+        antes = len(archivos)
+        archivos = _sin_traslape(archivos)
+        if not archivos:
+            sys.exit(f"No non-overlapping {stain} patches among {antes}")
+        print(f"  --no-overlap: {len(archivos):,} of {antes:,} {stain} patches")
     rng = np.random.default_rng(seed)
-    chosen = [archivos[i] for i in sorted(rng.choice(len(archivos),
-                                                  min(n, len(archivos)),
-                                                  replace=False))]
+    if by_slide:
+        por = {}
+        for f in archivos:
+            por.setdefault(_slide_anhir(f), []).append(f)
+        cada = max(1, round(n / len(por)))
+        chosen = []
+        for k in sorted(por):
+            fs = por[k]
+            idx = rng.choice(len(fs), min(cada, len(fs)), replace=False)
+            chosen += [fs[i] for i in sorted(idx)]
+    else:
+        chosen = [archivos[i] for i in sorted(rng.choice(len(archivos),
+                                                      min(n, len(archivos)),
+                                                      replace=False))]
     out = []
     for f in chosen:
         img = cv2.imread(str(f), cv2.IMREAD_COLOR)
@@ -127,8 +152,46 @@ def angles_anhir(stain, n, seed):
         if r is None:                      # patch without enough stained tissue
             continue
         v1, v2, ratio, var, _ = r
-        out.append((angle(v1, v2), ratio, var, f.name))
+        out.append((angle(v1, v2), ratio, var, f.name, _slide_anhir(f)))
     return out
+
+
+def _sin_traslape(archivos, patch=256):
+    """Keeps only patches that cannot overlap each other.
+
+    01_patch_anhir.py cuts with a 64 px stride. File names carry the
+    coordinates as patient_stain_y######_x######_label.png, so the
+    non-overlapping subset is the one whose y and x are both multiples of the
+    patch size.
+    """
+    pat = re.compile(r"_y(\d+)_x(\d+)_")
+    fuera, out = 0, []
+    for f in archivos:
+        m = pat.search(f.name)
+        if not m:
+            fuera += 1
+            continue
+        if int(m.group(1)) % patch == 0 and int(m.group(2)) % patch == 0:
+            out.append(f)
+    if fuera:
+        print(f"  note: {fuera} file names carry no coordinates and were "
+              f"dropped by --no-overlap")
+    return out
+
+
+def _slide_anhir(f):
+    """The slide a patch belongs to, from PATCHES/<slide>/<stain>/<file>.png.
+
+    Falls back to the file name up to the first underscore, so a flattened
+    layout still groups correctly.
+    """
+    try:
+        rel = f.relative_to(PATCHES)
+        if len(rel.parts) >= 3:
+            return rel.parts[0]
+    except ValueError:
+        pass
+    return f.name.split("_")[0]
 
 
 def _nivel_para(slide, downsample):
@@ -204,7 +267,7 @@ def angles_kpmp(stain, n, seed, manifest):
                     continue
                 v1, v2, ratio, var, _ = r
                 out.append((angle(v1, v2), ratio, var,
-                            f"{path.name}@{y0},{x0}"))
+                            f"{path.name}@{y0},{x0}", path.name))
                 placed += 1
         finally:
             s.close()
@@ -238,13 +301,167 @@ def _read_manifest(path):
     return names or None
 
 
+def _por_lamina(datos):
+    """Median angle and patch count for every slide in a sample."""
+    por = {}
+    for a, _ratio, _var, _tag, lam in datos:
+        por.setdefault(lam, []).append(a)
+    return {k: (float(np.median(v)), len(v)) for k, v in sorted(por.items())}
+
+
+def _boot_diff(a, b, n_boot, seed):
+    """Bootstrap of the difference between two collections, clustered by slide.
+
+    The unit resampled is the slide, not the patch. Each argument is one
+    median per slide.
+    """
+    rng = np.random.default_rng(seed)
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    d = np.empty(n_boot)
+    for i in range(n_boot):
+        d[i] = (np.median(rng.choice(b, len(b), replace=True))
+                - np.median(rng.choice(a, len(a), replace=True)))
+    return float(np.median(b) - np.median(a)), np.percentile(d, [2.5, 97.5])
+
+
+def table_fit(n, seed, no_overlap=False):
+    """Two measures of how well a two-stain model fits the measured OD.
+
+      negative coefficients - share of tissue pixels where c = pinv([v1 v2])
+        . OD returns a negative value, which no absorbing species can have.
+        The least-squares solution is unconstrained, so this can happen.
+
+      reconstruction residual - ||OD - [v1 v2] . c|| / ||OD||, the share of
+        the measured OD that no combination of the two vectors reproduces.
+
+    Both per slide and pooled.
+    """
+    print("\n" + "=" * 74)
+    print("Table 7  Fit of the two-stain model, Masson trichrome patches.")
+    print("=" * 74)
+    try:
+        m6 = _load_numbered("corr", "06_correct_mas.py")
+    except SystemExit as e:
+        print(f"  SKIPPED: {e}")
+        return None
+    v_col = np.asarray(m6.V_COLLAGEN, float)
+    v_cyt = np.asarray(m6.V_CYTO, float)
+    V = np.column_stack([v_col / np.linalg.norm(v_col),
+                         v_cyt / np.linalg.norm(v_cyt)])
+    P = np.linalg.pinv(V)
+
+    archivos = sorted(PATCHES.glob("*/MAS/*.png"), key=lambda f: f.name)
+    if not archivos:
+        print(f"  SKIPPED: no MAS patches in {PATCHES}")
+        return None
+    if no_overlap:
+        archivos = _sin_traslape(archivos)
+    rng = np.random.default_rng(seed)
+    idx = rng.choice(len(archivos), min(n, len(archivos)), replace=False)
+
+    por = {}
+    for i in sorted(idx):
+        f = archivos[i]
+        img = cv2.imread(str(f), cv2.IMREAD_COLOR)
+        if img is None:
+            continue
+        od = to_od(cv2.cvtColor(img, cv2.COLOR_BGR2RGB).reshape(-1, 3))
+        tej = od.sum(axis=1) > m6.TISSUE_OD
+        od = od[tej]
+        if od.size == 0:
+            continue
+        c = od @ P.T                       # (px, 2)
+        rec = c @ V.T
+        nrm = np.linalg.norm(od, axis=1)
+        res = np.linalg.norm(od - rec, axis=1) / np.maximum(nrm, 1e-9)
+        d = por.setdefault(_slide_anhir(f), {"neg_col": 0, "neg_cyt": 0,
+                                             "px": 0, "res": []})
+        d["neg_col"] += int((c[:, 0] < 0).sum())
+        d["neg_cyt"] += int((c[:, 1] < 0).sum())
+        d["px"] += int(len(od))
+        d["res"].append(res)
+
+    if not por:
+        print("  SKIPPED: no tissue pixels")
+        return None
+    print(f"\n  {'slide':12}{'tissue px':>12}{'neg. collagen':>15}"
+          f"{'neg. cytoplasm':>16}{'residual (med/p95)':>22}")
+    out = {}
+    for k in sorted(por):
+        d = por[k]
+        r = np.concatenate(d["res"])
+        fila = {"n_px": d["px"],
+                "neg_collagen_pct": 100 * d["neg_col"] / d["px"],
+                "neg_cytoplasm_pct": 100 * d["neg_cyt"] / d["px"],
+                "residual_median": float(np.median(r)),
+                "residual_p95": float(np.percentile(r, 95))}
+        out[k] = fila
+        print(f"  {k:12}{d['px']:12,}{fila['neg_collagen_pct']:14.2f}%"
+              f"{fila['neg_cytoplasm_pct']:15.2f}%"
+              f"{fila['residual_median']:14.3f} /{fila['residual_p95']:6.3f}")
+    todos = np.concatenate([np.concatenate(d["res"]) for d in por.values()])
+    tpx = sum(d["px"] for d in por.values())
+    print(f"  {'pooled':12}{tpx:12,}"
+          f"{100 * sum(d['neg_col'] for d in por.values()) / tpx:14.2f}%"
+          f"{100 * sum(d['neg_cyt'] for d in por.values()) / tpx:15.2f}%"
+          f"{np.median(todos):14.3f} /{np.percentile(todos, 95):6.3f}")
+    return out
+
+
+def table_per_slide(n, seed, manifest, n_boot=5000, by_slide=True,
+                    no_overlap=False):
+    """Table 2 with the slide, rather than the patch, as the unit of analysis.
+
+    One median per slide, the collections compared through those medians, and
+    the interval from resampling slides.
+    """
+    print("\n" + "=" * 74)
+    print("Table 2b  Separation with the slide as the unit of analysis.")
+    print(f"          Patches per slide drawn {'equally' if by_slide else 'from the pooled set'}"
+          f", seed {seed}, {n_boot} bootstrap resamples.")
+    print("=" * 74)
+
+    pares = (("trichrome", lambda: angles_kpmp("TRI", n, seed, manifest),
+                           lambda: angles_anhir("MAS", n, seed, by_slide,
+                                                no_overlap)),
+             ("H&E",       lambda: angles_kpmp("HE", n, seed, manifest),
+                           lambda: angles_anhir("HE", n, seed, by_slide,
+                                                no_overlap)))
+    out = {}
+    for nombre, f_ref, f_anhir in pares:
+        try:
+            ref, anh = f_ref(), f_anhir()
+        except SystemExit as e:
+            print(f"\n  {nombre}: SKIPPED: {e}")
+            continue
+        pr, pa = _por_lamina(ref), _por_lamina(anh)
+        if not pr or not pa:
+            print(f"\n  {nombre}: no valid patches")
+            continue
+        print(f"\n  {nombre}: ANHIR, one row per slide")
+        for k, (med, cnt) in pa.items():
+            print(f"    {k:28} {med:6.2f} deg   {cnt:4d} valid patches")
+        mr = [v[0] for v in pr.values()]
+        ma = [v[0] for v in pa.values()]
+        print(f"    {'KPMP reference':28} {np.median(mr):6.2f} deg   "
+              f"{len(mr)} slides, {sum(v[1] for v in pr.values())} valid patches")
+        dif, ic = _boot_diff(ma, mr, n_boot, seed)
+        print(f"    difference (reference - ANHIR): {dif:+.2f} deg, "
+              f"95% CI {ic[0]:+.2f} to {ic[1]:+.2f}")
+        if ic[0] <= 0 <= ic[1]:
+            print("    The interval includes zero.")
+        out[nombre] = {"anhir": pa, "ref": pr, "diff": dif, "ci": list(ic)}
+    print("\n  Patch-level medians are in Table 2; these are per slide.")
+    return out
+
+
 def table_separation(n, seed, manifest):
     print("\n" + "=" * 74)
     print("Table 2  Angular separation between the two principal stain")
     print(f"         directions, per {PATCH} px patch.  alpha={ALPHA}, beta={BETA}, "
           f"downsample {DOWNSAMPLE:g}")
     print("=" * 74)
-    rows = []
+    rows, reparto = [], []
     for label, fn in (
             ("KPMP trichrome (reference)", lambda: angles_kpmp("TRI", n, seed, manifest)),
             ("ANHIR MAS",                    lambda: angles_anhir("MAS", n, seed)),
@@ -260,6 +477,7 @@ def table_separation(n, seed, manifest):
         if a.size == 0:
             print(f"  {label:30}  no valid patches")
             continue
+        reparto.append((label, datos))
         rows.append((label, a.size, np.median(a),
                       np.percentile(a, 25), np.percentile(a, 75),
                       np.median([d[1] for d in datos])))
@@ -272,6 +490,13 @@ def table_separation(n, seed, manifest):
     print("  dispersion rather than separation, and because the IQRs overlap")
     print("  substantially between collections - reporting only the median")
     print("  hides that.")
+    print(f"\n  seed {seed}, target n {n} per collection. Valid patches per slide:")
+    for e, datos in reparto:
+        cuenta = _por_lamina(datos)
+        detalle = ", ".join(f"{k}: {v[1]}" for k, v in cuenta.items())
+        print(f"    {e}: {detalle}")
+    print("  These counts are the sampling weights of each row. Use")
+    print("  --table per-slide to weight every slide alike instead.")
     return rows
 
 
@@ -530,11 +755,6 @@ def table_quantification():
              else float("nan"))
         print(f"    {p:10} {len(chosen):7,d} {b:9.3f} {r:12.3f}")
 
-    # --- Validity, not consistency: the anticorrelation with cellularity ---
-    # Everything above says the measurement is well built and stable, which is
-    # consistency. None of it says it measures fibrosis, which is validity, and
-    # the two are independent: the discarded HSV window gave a stable,
-    # impeccable-looking gradient that might have been measuring cytoplasm.
     if "nuclei_frac" not in rows[0]:
         print("\n  (no nuclei_frac column: validity cannot be checked)")
         return
@@ -559,14 +779,13 @@ def table_quantification():
 # ---------------------------------------------------------------------------
 # Table 6: nuclei against cytoplasm
 # ---------------------------------------------------------------------------
-# The definition, applied here and - by importing the function from
-# 02_reference_kpmp.py rather than reimplementing it - to the 30 KPMP
-# trichromes too, so both collections are measured by the same rule:
+# By importing the function from 02_reference_kpmp.py 
+# to the 30 KPMP trichromes too, so both collections 
+# are measured by the same rule:
 #
 #   nuclei = the densest 2 % of stained-tissue pixels by |OD| (percentile 98),
 #            with no component filter. Selecting them by the cytoplasm
-#            component would pick pixels that load on cytoplasm and then
-#            conclude that they do.
+#            component would pick pixels that load on cytoplasm.
 #   angle  = between that mean direction and the cytoplasm vector.
 #   ratio  = median |OD| of those pixels over median |OD| of all stained
 #            tissue.
@@ -732,9 +951,9 @@ def main():
     global KPMP_SVS
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--table", choices=("separation", "resolution",
+    ap.add_argument("--table", choices=("separation", "per-slide", "resolution",
                                         "quantification", "nuclei",
-                                        "crossing", "all"),
+                                        "crossing", "fit", "all"),
                     default="all",
                     help="which table to compute (default: all)")
     ap.add_argument("--n", type=int, default=300,
@@ -754,6 +973,16 @@ def main():
                     help=f"tissue coverage required of a patch (default {MIN_TISSUE})")
     ap.add_argument("--nuclei-patches", type=int, default=200,
                     help="patches pooled per slide for Table 6 (default 200)")
+    ap.add_argument("--boot", type=int, default=5000,
+                    help="bootstrap resamples for the slide-level table "
+                         "(default 5000)")
+    ap.add_argument("--no-overlap", action="store_true",
+                    help="use only ANHIR patches that cannot overlap: the "
+                         "subset whose y and x are multiples of the patch size")
+    ap.add_argument("--pooled-anhir", dest="by_slide", action="store_false",
+                    default=True,
+                    help="in the slide-level table, draw ANHIR patches from "
+                         "the pooled set instead of equally per slide")
     ap.add_argument("--json", help="also dump the results to this JSON file")
     args = ap.parse_args()
 
@@ -767,6 +996,13 @@ def main():
         globals()["MIN_TISSUE"] = args.min_tissue
         res["separation"] = table_separation(args.n, args.seed,
                                              args.manifest)
+    if args.table in ("per-slide", "all"):
+        globals()["MIN_TISSUE"] = args.min_tissue
+        res["per_slide"] = table_per_slide(args.n, args.seed, args.manifest,
+                                           args.boot, args.by_slide,
+                                           args.no_overlap)
+    if args.table in ("fit", "all"):
+        res["fit"] = table_fit(args.n, args.seed, args.no_overlap)
     if args.table in ("resolution", "all"):
         res["resolution"] = table_resolution(args.manifest, args.slide)
     if args.table in ("crossing", "all"):

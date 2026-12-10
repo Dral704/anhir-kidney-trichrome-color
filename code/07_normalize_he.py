@@ -287,8 +287,7 @@ def main():
     # KPMP, because its concentrations are expressed in its own vector basis
     # and are not comparable with ANHIR's. What does make sense is to equalize
     # magnitude between ANHIR's slides, which is where the batch effect shows.
-    # With an internal reference the earlier behavior is preserved: the
-    # magnitude is that slide's.
+    # With an internal reference the earlier behavior is preserved.
     pc_ref = None
     if args.rescale:
         pcs = {}

@@ -27,8 +27,7 @@ is the magnitude half of a full Macenko normalization. --no-rescale skips it.
 Reading the output
 ------------------
 Quantify from the concentration map, the collagen_mean column of the CSV, and
-never from the recolored image: the recoloring is a change of color space
-and measuring it would measure the choice of target.
+never from the recolored image.
 
 The recoloring adds no information. Where the separation fails, the error is
 shown in a different color and looks more certain than it is, so reviewing
@@ -123,6 +122,30 @@ def cargar_referencia_kpmp(ruta=REF_KPMP):
 def to_od(bgr):
     rgb = bgr[:, :, ::-1].astype(np.float64)
     return -np.log10(np.clip(rgb, 1, 255) / 255.0)
+
+
+def spread_od(files, n_patches=200, seed=0):
+    """Singular value ratios of a slide's tissue OD cloud, after centring.
+
+    Returns (sigma2/sigma1, sigma3/sigma1, pixels used), or (None, None, 0)
+    when no patch could be read.
+    """
+    rng = np.random.default_rng(seed)
+    idx = rng.choice(len(files), min(len(files), n_patches), replace=False)
+    px = []
+    for i in sorted(idx):
+        im = cv2.imread(str(files[i]), cv2.IMREAD_COLOR)
+        if im is None:
+            continue
+        o = to_od(im)
+        px.append(o[o.sum(axis=2) > TISSUE_OD].reshape(-1, 3))
+    if not px:
+        return None, None, 0
+    X = np.concatenate(px)
+    if len(X) < 3:
+        return None, None, len(X)
+    s = np.linalg.svd(X - X.mean(axis=0), compute_uv=False)
+    return float(s[1] / s[0]), float(s[2] / s[0]), int(len(X))
 
 
 def concentrations(od, v1, v2):
@@ -301,6 +324,13 @@ def main():
         print(f"{pat}: {len(files):,} patches")
         v_col, v_cyt, ratio = V_COLLAGEN, V_CYTO, None
 
+        # Measured from the OD cloud, so it does not depend on which basis the
+        # deconvolution below uses.
+        s_ratio, s3_ratio, n_px = spread_od(files)
+        if s_ratio is not None:
+            print(f"  OD cloud: sigma2/sigma1 {s_ratio:.4f}, "
+                  f"sigma3/sigma1 {s3_ratio:.4f}, over {n_px:,} tissue pixels")
+
         if args.estimate_vectors:
             rng = np.random.default_rng(0)
             idx = rng.choice(len(files), min(len(files), 200), replace=False)
@@ -362,6 +392,10 @@ def main():
             "v_cytoplasm": list(map(float, v_cyt)),
             "angle_deg": angle(v_col, v_cyt),
             "sigma_ratio": ratio,
+            # from spread_od, not from the deconvolution basis
+            "sigma2_sigma1": s_ratio,
+            "sigma3_sigma1": s3_ratio,
+            "n_px_cloud": n_px,
             "nuclei_threshold": thr,
             "nuclei_percentile": nuc_pct,
             "target_collagen": list(map(float, t_col)),

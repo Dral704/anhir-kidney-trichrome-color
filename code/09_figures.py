@@ -30,17 +30,8 @@
                          Caption: "Some of the anchors used to measure
                          spectral directions."
 
-Figures 3 to 6 import the estimation code of 07_normalize_he.py rather than
-reimplementing it, so a figure cannot drift from the measurement it shows. The
-angle may differ by a tenth of a degree from the one 06_correct_mas.py prints,
-which rounds its vectors to three decimals.
-
-Palette validated for color blindness (dE 21.5 protan, 22.8 normal vision),
-with distinct markers as a secondary encoding.
-
-Editing the drawn text means replacing the PNGs staged for the article in the
-same pass; Docs/figuras_tex/LEEME.md maps these names to the fig1..fig5 the
-.tex asks for.
+Figures 3 to 6 import the estimation code of 07_normalize_he.py.
+Figure 2 reads its two vectors from data/measurements/vectors_mas.json.
 
 Usage:  python 09_figures.py --anhir /where/ANHIR/is
         python 09_figures.py --help
@@ -49,6 +40,8 @@ fig6 needs the corrected patches, so 06_correct_mas.py has to have run or
 their shipped copy has to be in place; it is skipped with a message if not.
 """
 import argparse
+import json
+import math
 import numpy as np, cv2, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -57,9 +50,6 @@ from collections import defaultdict
 
 from pathlib import Path
 # --- default paths: this repository's own layout -------------------------
-# Resolved from where this file sits, so a clone works wherever it is put and
-# nothing outside the repository is searched for. ANHIR's slides are not part
-# of the repository: --anhir points at wherever they were downloaded.
 _HERE = Path(__file__).resolve().parent
 _ROOT = _HERE.parent
 _ap = argparse.ArgumentParser(description=__doc__,
@@ -74,13 +64,15 @@ _ap.add_argument("--corrected", default=str(_ROOT / "patches" / "corrected"),
                       "(default: %(default)s)")
 _ap.add_argument("--out", default=str(_ROOT / "figures"),
                  help="where to write the PNGs (default: %(default)s)")
+_ap.add_argument("--scale-um", type=float, default=None,
+                 help="pixel size in micrometres of the medium-size release. "
+                      "Given, the scale bars read 50 um; omitted, 50 px")
 _args = _ap.parse_args()
+ARGS = _args
 REGIONS_CSV = _ROOT / "data" / "anchors" / "regions.csv"
 CONCENTRATIONS_CSV = _ROOT / "data" / "measurements" / "collagen_concentration.csv"
 ANHIR = Path(_args.anhir)
 if not ANHIR.exists():
-    # Better than failing on the first imread, and much better than carrying on
-    # and drawing a figure from an empty folder.
     raise SystemExit(f"Cannot find ANHIR's slides at {ANHIR}\n"
                      f"Download the medium-size release from "
                      f"https://anhir.grand-challenge.org/ or pass --anhir.")
@@ -95,11 +87,8 @@ INK="#1c1c1c"; MUTED="#6b6b6b"; GRID="#e2e2e0"; SURF="#fcfcfb"
 def to_od(rgb): return -np.log10(np.clip(rgb.astype(float),1,255)/255.0)
 
 def imread(ruta):
-    """cv2.imread that says which file it could not read.
-
-    imread returns None for a file that is missing or not an image, and the
-    failure then surfaces much later as an error about None having no shape.
-    Naming the file here costs one line and saves the hunt.
+    """
+    cv2.imread that says which file it could not read.
     """
     im = cv2.imread(str(ruta))
     if im is None:
@@ -134,9 +123,38 @@ def muestra(lab,n=2500):
     a=np.concatenate(px[lab]); return a[rng.choice(len(a),min(n,len(a)),replace=False)]
 rgb_col, rgb_cyt = muestra("colageno"), muestra("citoplasma")
 od_col,  od_cyt  = to_od(rgb_col), to_od(rgb_cyt)
-def vdir(od): v=od.mean(axis=0); return v/np.linalg.norm(v)
-v_col, v_cyt = vdir(od_col), vdir(od_cyt)
-ang=np.degrees(np.arccos(np.clip(v_col@v_cyt,-1,1)))
+def vdir(od) -> np.ndarray: v=od.mean(axis=0); return v/np.linalg.norm(v)
+
+# The arrows are the published vectors, read from vectors_mas.json.
+VECTORS_MAS_JSON = _ROOT / "data" / "measurements" / "vectors_mas.json"
+def _vectors_from_json() -> tuple[np.ndarray, np.ndarray, float | None] | None:
+    """(v_collagen, v_cytoplasm, stored angle or None), or None if absent."""
+    if not VECTORS_MAS_JSON.exists():
+        return None
+    with open(VECTORS_MAS_JSON, encoding="utf-8") as fh:
+        vm = json.load(fh)
+    for k in sorted(vm):
+        d = vm[k]
+        if isinstance(d, dict) and "v_collagen" in d and "v_cytoplasm" in d:
+            vc = np.asarray(d["v_collagen"], float)
+            vy = np.asarray(d["v_cytoplasm"], float)
+            # The stored angle, not one recomputed from the rounded vectors.
+            a = d.get("angle_deg")
+            return (vc / np.linalg.norm(vc), vy / np.linalg.norm(vy),
+                    None if a is None else float(a))
+    return None
+
+_from_json = _vectors_from_json()
+_ang: float | None
+if _from_json is None:
+    print(f"  note: {VECTORS_MAS_JSON.name} is missing; the figure falls back "
+          f"to re-estimating the vectors, and its angle can differ from the "
+          f"one the article quotes")
+    v_col, v_cyt, _ang = vdir(od_col), vdir(od_cyt), None
+else:
+    v_col, v_cyt, _ang = _from_json
+ang: float = (_ang if _ang is not None
+              else math.degrees(math.acos(float(np.clip(v_col @ v_cyt, -1, 1)))))
 
 def base_ax(ax):
     ax.set_facecolor(SURF)
@@ -212,8 +230,8 @@ for v,c,_nm in ((v_col,C_COL,"collagen"),(v_cyt,C_CYT,"cytoplasm")):
     ax.annotate("",xy=(x*L,y*L),xytext=(0,0),
                 arrowprops=dict(arrowstyle="-|>",color=c,lw=2.6,mutation_scale=20),zorder=6)
 ax.add_patch(Arc((0,0),.62,.62,angle=0,theta1=0,theta2=ang,color=INK,lw=1.6,zorder=6))
-am=np.radians(ang/2)
-ax.text(.40*np.cos(am),.40*np.sin(am),f"{ang:.1f}°",fontsize=15,color=INK,fontweight="bold",ha="center")
+am=math.radians(ang/2)
+ax.text(.40*math.cos(am),.40*math.sin(am),f"{ang:.1f}°",fontsize=15,color=INK,fontweight="bold",ha="center")
 x,y=P(v_col); ax.text(x*1.03,y-.055,f"collagen (brown)\n[{v_col[0]:.3f}, {v_col[1]:.3f}, {v_col[2]:.3f}]",
                       color=C_COL,fontsize=10.5,fontweight="bold",va="top",ha="left")
 x,y=P(v_cyt); ax.text(x*1.02,y*1.06,f"cytoplasm (purple)\n[{v_cyt[0]:.3f}, {v_cyt[1]:.3f}, {v_cyt[2]:.3f}]",
@@ -241,7 +259,7 @@ print(f"fig2 -> {OUT}/fig2_angulo_vectores.png   angle = {ang:.1f}")
 
 
 # =============================================================================
-# H&E figures (the input domain)
+# H&E figures
 # =============================================================================
 # There are no hand-marked anchors in H&E, so the vectors are estimated from the
 # patches using the functions of 07_normalize_he.py, including its component
@@ -324,7 +342,7 @@ print(f"fig3 -> {OUT}/fig3_he_angulo_vectores.png   angle = {ang_he:.1f}")
 
 # ===== Figure 4: the shift, slide by slide ==================================
 # The measurement behind Section 4.3: what departs is the eosin, not the
-# hematoxylin, so the color basis is rotated rather than collapsed.
+# hematoxylin, so the color basis is rotated instead of collapsed.
 orden = ["kidney_1", "kidney_2", "kidney_3", "kidney_4", "kidney_5"]
 dh = [np.degrees(np.arccos(np.clip(vec_he[p][0] @ h_ref, -1, 1))) for p in orden]
 de = [np.degrees(np.arccos(np.clip(vec_he[p][1] @ e_ref, -1, 1))) for p in orden]
@@ -365,7 +383,7 @@ ALTO = 1000                      # height of each thumbnail, in px
 def _mide(img):
     """Median hue and color of the tissue, plus the background color.
 
-    The background is measured over the whole slide, never inside a crop: in a
+    The background is measured over the whole slide, never inside a crop, in a
     tissue-filled crop the light pixels are tubular lumina and the estimate
     comes out false.
     """
@@ -421,10 +439,8 @@ for pat, hue, c_tej, c_fon in datos:
 
 
 # ===== Figure 6: ten MAS patches, original above and corrected below =======
-# The ten are listed rather than computed. They were picked by hand, spanning
-# the collagen range (percentiles 2 to 99 of the 11,532 patches), and no
-# quantile rule reproduces that choice, so computing one here would draw a
-# different figure from the article's. Everything downstream of the list is
+# The ten were picked by hand, spanning the collagen range (percentiles 2 
+# to 99 of the 11,532 patches). Everything downstream of the list is
 # measured, and the labels come from collagen_concentration.csv. Replace the
 # list to show other patches.
 DEMO = [
@@ -499,27 +515,85 @@ def _banda(texto, ancho, alto=BANDA, escala=0.6, grosor=1, color=(25, 25, 25)):
                 color, grosor, cv2.LINE_AA)
     return b
 
+def _barra_escala(panel, px_bar, etiqueta):
+    """Draws a scale bar in the lower right corner, in place."""
+    h, w = panel.shape[:2]
+    m, alto = max(5, w // 22), max(3, h // 45)
+    x1, y1 = w - m, h - m
+    x0 = max(m, x1 - int(px_bar))
+    cv2.rectangle(panel, (x0 - 2, y1 - alto - 2), (x1 + 2, y1 + 2),
+                  (255, 255, 255), -1)
+    cv2.rectangle(panel, (x0, y1 - alto), (x1, y1), (20, 20, 20), -1)
+    (tw, th), _ = cv2.getTextSize(etiqueta, cv2.FONT_HERSHEY_SIMPLEX, 0.42, 1)
+    tx = max(2, min(w - tw - 2, (x0 + x1) // 2 - tw // 2))
+    cv2.rectangle(panel, (tx - 2, y1 - alto - th - 8),
+                  (tx + tw + 2, y1 - alto - 3), (255, 255, 255), -1)
+    cv2.putText(panel, etiqueta, (tx, y1 - alto - 6),
+                cv2.FONT_HERSHEY_SIMPLEX, 0.42, (20, 20, 20), 1, cv2.LINE_AA)
+
+
+# 50 px of the patch, or 50 um when --scale-um gives the pixel size of the
+# medium-size release. No pixel size is assumed, ANHIR does not publish one.
+BAR_PX = 50.0
+if ARGS.scale_um:
+    BAR_PX, BAR_TXT = 50.0 / ARGS.scale_um, "50 um"
+else:
+    BAR_TXT = "50 px"
+
 ANCHO = COLS * VENTANA
-bloques = []
+bloques, seleccion = [], []
 for lab, titulo in (("colageno", "Collagen"), ("citoplasma", "Cytoplasm")):
     grupo = [a for a in anclas if a[1] == lab]
     grupo.sort(key=lambda a: (a[0], a[2]))          # by slide, then by y
-    bloques.append(_banda(f"{titulo}  --  {len(grupo)} anchors, "
-                          f"{VENTANA}x{VENTANA} px window, marked region in green",
-                          ANCHO))
+    bloques.append(_banda(f"{titulo}  --  {len(grupo)} anchors on Masson "
+                          f"trichrome, {VENTANA}x{VENTANA} px window at 25% of "
+                          f"the ANHIR release, marked region in green, "
+                          f"bar {BAR_TXT}", ANCHO))
     for i0 in range(0, len(grupo), COLS):
         fila = np.full((CAB + VENTANA, ANCHO, 3), 255, np.uint8)
         for j, (pat, _l, y, x, crop, (dx, dy, w, h)) in enumerate(grupo[i0:i0 + COLS]):
             x0 = j * VENTANA
             panel = crop.copy()
             cv2.rectangle(panel, (dx, dy), (dx + w, dy + h), VERDE, 2)
+            _barra_escala(panel, BAR_PX, BAR_TXT)
             fila[CAB:CAB + VENTANA, x0:x0 + VENTANA] = panel
             cv2.putText(fila, f"{pat.replace('kidney_', 'k')}  y{y} x{x}",
                         (x0 + 4, 13), cv2.FONT_HERSHEY_SIMPLEX, 0.36,
                         (60, 60, 60), 1, cv2.LINE_AA)
         bloques.append(fila)
+    # One anchor per slide, for the enlarged figure written below.
+    vistos = set()
+    for a in grupo:
+        if a[0] not in vistos:
+            vistos.add(a[0])
+            seleccion.append((titulo, a))
 
 cv2.imwrite(f"{OUT}/anchors_examples.png", np.vstack(bloques))
 print(f"anchors -> {OUT}/anchors_examples.png   {len(anclas)} anchors "
       f"({sum(a[1] == 'colageno' for a in anclas)} collagen, "
       f"{sum(a[1] == 'citoplasma' for a in anclas)} cytoplasm)")
+
+# ------------------------------------------------- seleccion ampliada
+if seleccion:
+    ESC, CAB2 = 3, 26
+    por_fila = max(1, len(seleccion) // 2)
+    V2 = VENTANA * ESC
+    filas = []
+    for i0 in range(0, len(seleccion), por_fila):
+        trozo = seleccion[i0:i0 + por_fila]
+        fila = np.full((CAB2 + V2, por_fila * V2, 3), 255, np.uint8)
+        for j, (titulo, (pat, _l, y, x, crop, (dx, dy, w, h))) in enumerate(trozo):
+            panel = cv2.resize(crop, (V2, V2), interpolation=cv2.INTER_NEAREST)
+            cv2.rectangle(panel, (dx * ESC, dy * ESC),
+                          ((dx + w) * ESC, (dy + h) * ESC), VERDE, 2 * ESC)
+            _barra_escala(panel, BAR_PX * ESC, BAR_TXT)
+            x0 = j * V2
+            fila[CAB2:, x0:x0 + V2] = panel
+            cv2.putText(fila, f"{titulo}  --  {pat.replace('kidney_', 'k')} "
+                              f"y{y} x{x}  (MAS)",
+                        (x0 + 6, 18), cv2.FONT_HERSHEY_SIMPLEX, 0.52,
+                        (40, 40, 40), 1, cv2.LINE_AA)
+        filas.append(fila)
+    cv2.imwrite(f"{OUT}/anchors_selection.png", np.vstack(filas))
+    print(f"anchors (selection) -> {OUT}/anchors_selection.png   "
+          f"{len(seleccion)} panels at {ESC}x, bar {BAR_TXT}")

@@ -12,9 +12,7 @@ One CSV row per slide:
 Hue is used because it is independent of how saturated or how light a slide
 is, so it compares tone without staining intensity getting in the way.
 
-The background is measured over the whole slide, never inside a crop: in a
-tissue-filled crop the light pixels are tubular lumina, not background, and
-the estimate comes out wrong.
+The background is measured over the whole slide, never inside a crop. 
 
 Reading the output
 ------------------
@@ -124,7 +122,7 @@ def main():
     # ANHIR's tissues do not share a scale folder: COAD and kidney are in
     # scale-25pc, breast in scale-20pc, gastric in scale-15pc, and there are
     # 50 and 100 pc ones. Fixing a single scale drops whole tissue collections
-    # and breaks the cross-provider control - in particular the breast, which
+    # and breaks the cross-provider control; in particular the breast, which
     # is the control from the same provider as the kidney. By default all are
     # walked and the one used is recorded per slide.
     ap.add_argument("--scale", default="*",
