@@ -316,7 +316,7 @@ def main():
     # ---- PASS 1: vectors, threshold and magnitude of each slide -------------
     # All slides must be seen before any is written, because the target
     # magnitude ('pooled') depends on the whole set.
-    prep = {}
+    prep, nube = {}, {}
     for pat, files in groups.items():
         print(f"{pat}: {len(files):,} patches")
         v_col, v_cyt, ratio = V_COLLAGEN, V_CYTO, None
@@ -359,6 +359,7 @@ def main():
         if pc is not None:
             print(f"  concentration percentile {args.pct:g}: collagen {pc[0]:.3f} | cytoplasm {pc[1]:.3f}")
         prep[pat] = (files, v_col, v_cyt, ratio, thr, pc)
+        nube[pat] = (s_ratio, s3_ratio, n_px)
 
     # ---- target magnitude ---------------------------------------------------
     pc_ref = None
@@ -389,10 +390,10 @@ def main():
             "v_cytoplasm": list(map(float, v_cyt)),
             "angle_deg": angle(v_col, v_cyt),
             "sigma_ratio": ratio,
-            # from spread_od, not from the deconvolution basis
-            "sigma2_sigma1": s_ratio,
-            "sigma3_sigma1": s3_ratio,
-            "n_px_cloud": n_px,
+            # from spread_od in pass 1, per slide
+            "sigma2_sigma1": nube[pat][0],
+            "sigma3_sigma1": nube[pat][1],
+            "n_px_cloud": nube[pat][2],
             "nuclei_threshold": thr,
             "nuclei_percentile": nuc_pct,
             "target_collagen": list(map(float, t_col)),
