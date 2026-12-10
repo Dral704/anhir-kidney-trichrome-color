@@ -12,7 +12,7 @@ One CSV row per slide:
 Hue is used because it is independent of how saturated or how light a slide
 is, so it compares tone without staining intensity getting in the way.
 
-The background is measured over the whole slide, never inside a crop. 
+The background is measured over the whole slide, never inside a crop.
 
 Reading the output
 ------------------

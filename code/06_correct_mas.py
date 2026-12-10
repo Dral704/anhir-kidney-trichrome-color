@@ -65,9 +65,6 @@ import cv2
 import numpy as np
 
 # --- default paths: this repository's own layout -------------------------
-# Resolved from where this file sits, so a clone works wherever it is put
-# and nothing outside the repository is searched for. Every one of them is
-# also a flag: point the script anywhere else without editing it.
 _ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SRC = _ROOT / "patches" / "original"
 DEFAULT_DST = _ROOT / "patches" / "corrected"

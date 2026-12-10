@@ -12,6 +12,9 @@
     ],
     "angle_deg": 27.010160770801818,
     "sigma_ratio": null,
+    "sigma2_sigma1": 0.221936171201373,
+    "sigma3_sigma1": 0.1020356904440567,
+    "n_px_cloud": 11926634,
     "nuclei_threshold": 1.2553431987762451,
     "nuclei_percentile": 88.0,
     "target_collagen": [
@@ -53,6 +56,9 @@
     ],
     "angle_deg": 27.010160770801818,
     "sigma_ratio": null,
+    "sigma2_sigma1": 0.221936171201373,
+    "sigma3_sigma1": 0.1020356904440567,
+    "n_px_cloud": 11926634,
     "nuclei_threshold": 1.030687928199768,
     "nuclei_percentile": 88.0,
     "target_collagen": [
@@ -94,6 +100,9 @@
     ],
     "angle_deg": 27.010160770801818,
     "sigma_ratio": null,
+    "sigma2_sigma1": 0.221936171201373,
+    "sigma3_sigma1": 0.1020356904440567,
+    "n_px_cloud": 11926634,
     "nuclei_threshold": 1.2573360204696655,
     "nuclei_percentile": 88.0,
     "target_collagen": [
@@ -135,6 +144,9 @@
     ],
     "angle_deg": 27.010160770801818,
     "sigma_ratio": null,
+    "sigma2_sigma1": 0.221936171201373,
+    "sigma3_sigma1": 0.1020356904440567,
+    "n_px_cloud": 11926634,
     "nuclei_threshold": 1.0581536293029785,
     "nuclei_percentile": 88.0,
     "target_collagen": [
@@ -176,6 +188,9 @@
     ],
     "angle_deg": 27.010160770801818,
     "sigma_ratio": null,
+    "sigma2_sigma1": 0.221936171201373,
+    "sigma3_sigma1": 0.1020356904440567,
+    "n_px_cloud": 11926634,
     "nuclei_threshold": 1.3323891162872314,
     "nuclei_percentile": 88.0,
     "target_collagen": [

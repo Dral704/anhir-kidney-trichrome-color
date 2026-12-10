@@ -282,9 +282,7 @@ ref_files = grupos["kidney_1"]
 od_ref = nh.muestrear_od(ref_files)
 e1v, e2v, _ = nh.macenko(od_ref)
 # The nuclei decide which component is hematoxylin, by the same function
-# 07_normalize_he.py uses. It used to be labeled by proximity to the tabulated
-# vectors and then flipped if the nuclei disagreed, which is the same answer
-# reached in two steps; the two-step version was a leftover.
+# 07_normalize_he.py uses.
 h_ref, e_ref, en, _ = nh.asignar_por_nucleos(ref_files, e1v, e2v)
 M_ref = np.stack([h_ref, e_ref], axis=1)
 vec_he = {"kidney_1": (h_ref, e_ref)}
@@ -439,7 +437,7 @@ for pat, hue, c_tej, c_fon in datos:
 
 
 # ===== Figure 6: ten MAS patches, original above and corrected below =======
-# The ten were picked by hand, spanning the collagen range (percentiles 2 
+# The ten were picked by hand, spanning the collagen range (percentiles 2
 # to 99 of the 11,532 patches). Everything downstream of the list is
 # measured, and the labels come from collagen_concentration.csv. Replace the
 # list to show other patches.

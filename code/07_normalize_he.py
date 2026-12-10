@@ -261,11 +261,7 @@ def main():
         sys.exit(f"No {args.stain} patches found in {args.src}")
 
     # --- the reference ---
-    # It is always the external one. Normalizing to an ANHIR slide was the
-    # earlier behavior and it is gone: the best slide of the batch still
-    # carries the batch's defects, and it was also what made the assignment
-    # fail, since matching by angle against a reference that shares the defect
-    # cannot detect a crossed assignment. The article normalizes to KPMP.
+    # Always the external one. An ANHIR slide carries the batch's defects.
     h_ref, e_ref, b = cargar_referencia_kpmp(args.reference_json)
     M_ref = np.stack([h_ref, e_ref], axis=1)
     ah, ae = angle(h_ref, REF_HEMA), angle(e_ref, REF_EOSI)
@@ -287,7 +283,7 @@ def main():
     # KPMP, because its concentrations are expressed in its own vector basis
     # and are not comparable with ANHIR's. What does make sense is to equalize
     # magnitude between ANHIR's slides, which is where the batch effect shows.
-    # With an internal reference the earlier behavior is preserved.
+    # With an internal reference, magnitude is equalized between ANHIR slides.
     pc_ref = None
     if args.rescale:
         pcs = {}

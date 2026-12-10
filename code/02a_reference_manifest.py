@@ -84,7 +84,7 @@ def read_subsample():
         rows = list(csv.DictReader(fh))
     if not rows:
         sys.exit(f"{REFERENCE_SLIDES_CSV} is empty")
-    # Already converted to the long English format by a previous run: pass through.
+    # Long format carries a filename column; wide format does not.
     if "filename" in rows[0]:
         return rows, "long"
     return rows, "wide"
@@ -94,8 +94,8 @@ def read_cohort():
     """The 417-participant sampling frame, one row per file.
 
     Returns (None, None) when the frame is not present instead of exiting.
-    The frame is derived from two KPMP files that this repository does not
-    redistribute.
+    It is built from the repository listing, which ships here, and KPMP's
+    descriptor table, which does not.
     """
     if not COHORT_417_CSV.exists():
         return None, None

@@ -61,7 +61,7 @@ RATIO_MIN = 0.03     # below this the cloud is essentially a line
 
 
 def tissue_pixels(img_bgr, sample=SAMPLE, seed=0):
-    
+
     gray = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY)
     h, w = gray.shape
     small = cv2.resize(gray, (max(w // OTSU_DOWNSCALE, 1), max(h // OTSU_DOWNSCALE, 1)),
@@ -119,9 +119,9 @@ def macenko(od, beta=BETA, alpha=ALPHA):
     v1 /= np.linalg.norm(v1)
     v2 /= np.linalg.norm(v2)
 
-    # The order is anchored by blue absorption: the interstitial 
-    # component (brown-orange on screen)
-    # absorbs blue, while the magenta cytoplasm absorbs green.
+    # The order is anchored by blue absorption: the interstitial component
+    # (brown-orange on screen) absorbs blue, while the magenta cytoplasm
+    # absorbs green.
     if v1[2] < v2[2]:
         v1, v2 = v2, v1
     return v1, v2, ratio, var_plano, int(od.shape[0])
@@ -155,7 +155,7 @@ def deconvolve(img_bgr, v1, v2):
 
 
 def pick_crop(img_bgr, size=CROP):
-    
+
     gray = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY)
     h, w = gray.shape
     small = cv2.resize(gray, (max(w // OTSU_DOWNSCALE, 1), max(h // OTSU_DOWNSCALE, 1)),

@@ -339,8 +339,8 @@ def analyze_patient(img, patient, regs, out_dir, save):
     pos = np.concatenate(px_by_label[POS])
     neg = np.concatenate(px_by_label[NEG])
 
-    # Guard against regions onbackground. 
-    # Background = optical density near 0.
+    # Guard against regions that fall on background, which is optical
+    # density near 0.
     sospechosas = []
     for etiqueta, px in ((POS, pos), (NEG, neg)):
         od_media = float(to_od(px[:, ::-1]).mean())

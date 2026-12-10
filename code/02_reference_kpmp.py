@@ -76,7 +76,7 @@ NUC_PCT_OP = 88.0      # concentration percentile that 06_correct_mas.py conside
 #   1. The thumbnail: the entire slide at a downsampled pyramid level, cheap to
 #      read, used only to find where the tissue is. Otsu on it gives a tissue
 #      mask, and an integral image over that mask gives the tissue fraction of
-#      every candidate. The squares clearing MIN_TISSUE are the candidates; 
+#      every candidate. The squares clearing MIN_TISSUE are the candidates;
 #      the rest is background or empty glass.
 #
 #   2. The tiles: up to MAX_TILES of those candidates, drawn at random with a

@@ -455,7 +455,7 @@ def table_per_slide(n, seed, manifest, n_boot=5000, by_slide=True,
     return out
 
 
-def table_separation(n, seed, manifest):
+def table_separation(n, seed, manifest, no_overlap=False):
     print("\n" + "=" * 74)
     print("Table 2  Angular separation between the two principal stain")
     print(f"         directions, per {PATCH} px patch.  alpha={ALPHA}, beta={BETA}, "
@@ -464,9 +464,11 @@ def table_separation(n, seed, manifest):
     rows, reparto = [], []
     for label, fn in (
             ("KPMP trichrome (reference)", lambda: angles_kpmp("TRI", n, seed, manifest)),
-            ("ANHIR MAS",                    lambda: angles_anhir("MAS", n, seed)),
+            ("ANHIR MAS",                    lambda: angles_anhir("MAS", n, seed,
+                                                                 False, no_overlap)),
             ("KPMP H&E (reference)",         lambda: angles_kpmp("HE", n, seed, manifest)),
-            ("ANHIR H&E",                    lambda: angles_anhir("HE", n, seed)),
+            ("ANHIR H&E",                    lambda: angles_anhir("HE", n, seed,
+                                                                 False, no_overlap)),
     ):
         try:
             datos = fn()
@@ -531,11 +533,8 @@ def table_resolution(manifest, lamina=None):
             print(f"  downsample {ds:4g}  not enough tissue")
             continue
         v1, v2, ratio, var, npx = r
-        # The resolution is read from the slide, not assumed. It used to be a
-        # hardcoded 0.2527 um/px, which is the nominal scanner pitch; this
-        # slide reports 0.2628, and the article's table was written from the
-        # real value. A constant here would have had the script contradict the
-        # article by 4 % for no reason the reader could see.
+        # Read from the slide. The nominal scanner pitch is
+        # 0.2527 um/px and this slide reports 0.2628, a 4 % difference.
         base = info.get("mpp")
         mpp = float(base) * ds if base else float("nan")
         rows.append((ds, mpp, angle(v1, v2), ratio, npx))
@@ -720,9 +719,8 @@ def table_quantification():
         r = (_variance_explained([float(f[col]) for f in subset], slide_ids_s)
              if has_rescaled else float("nan"))
         print(f"    {label:44} {len(subset):7,d} {b:8.3f} {r:11.3f}")
-    print("\n    The first draft reported 0.454 -> 0.066, which is the")
-    print("    severity-axis row. With n = 11,532 declared, as the article")
-    print("    states, the figures are 0.441 -> 0.061.")
+    print("\n    With n = 11,532, as the article declares, the figures are")
+    print("    0.441 -> 0.061; the severity-axis row gives 0.454 -> 0.066.")
 
     # The floor of the procedure. See _permutation_floor: without this the
     # drop cannot be told apart from an arithmetic consequence of rescaling.
@@ -779,9 +777,9 @@ def table_quantification():
 # ---------------------------------------------------------------------------
 # Table 6: nuclei against cytoplasm
 # ---------------------------------------------------------------------------
-# By importing the function from 02_reference_kpmp.py 
-# to the 30 KPMP trichromes too, so both collections 
-# are measured by the same rule:
+# The measurement function is imported from 02_reference_kpmp.py and applied
+# to the 30 KPMP trichromes too, so both collections are measured by the same
+# rule:
 #
 #   nuclei = the densest 2 % of stained-tissue pixels by |OD| (percentile 98),
 #            with no component filter. Selecting them by the cytoplasm
@@ -995,7 +993,7 @@ def main():
     if args.table in ("separation", "all"):
         globals()["MIN_TISSUE"] = args.min_tissue
         res["separation"] = table_separation(args.n, args.seed,
-                                             args.manifest)
+                                             args.manifest, args.no_overlap)
     if args.table in ("per-slide", "all"):
         globals()["MIN_TISSUE"] = args.min_tissue
         res["per_slide"] = table_per_slide(args.n, args.seed, args.manifest,
