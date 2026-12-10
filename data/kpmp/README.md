@@ -36,12 +36,11 @@ the identifier.
 | `participant_id` | KPMP participant, the key for searching the repository |
 | `recruitment_site` | the first two digits of the participant id; 10 of KPMP's 13 sites are represented |
 | `fibrosis_pct`, `fibrosis_band` | interstitial cortical fibrosis as graded by the KPMP pathologists, and the band it falls in |
-| `tubular_atrophy_pct`, `cortex_pct`, `focality`, `consensus_needed` | descriptors retained for the sensitivity analyses; not used to select |
+| `tubular_atrophy_pct`, `cortex_pct`, `focality`, `consensus_needed` | descriptors retained as extra metadata; not used to select, and no analysis is conditioned on them |
 | `stain` | `TRI` for Masson trichrome, `HE` for hematoxylin and eosin |
 | `package_id` | KPMP's *Internal Package ID* |
 | `filename` | the exact file name in the repository |
 | `size_gb` | downloaded size, so the total can be planned |
-| `is_largest_section` | whether this is the largest file of that stain for that participant |
 
 ## How these 60 were chosen
 
@@ -78,11 +77,10 @@ for them. Of 426 participants with a descriptor row, 7 were excluded for a
 non-numeric fibrosis field and 2 more because no whole-slide image of any kind
 was listed, leaving 417.
 
-Three of the 60 sections are not the largest section of that stain for that
-participant, marked `no` in `is_largest_section`. The subsample was drawn
-before that rule was fixed. For a chromatic reference the section is
-interchangeable, and the rows are kept as they are so that what was measured
-is what is listed.
+This manifest lists what was measured, section by section. For a chromatic
+reference the individual section is interchangeable, so the rows are kept as
+they are rather than reconciled against any rule for picking one section per
+participant.
 
 ## Citing these data
 

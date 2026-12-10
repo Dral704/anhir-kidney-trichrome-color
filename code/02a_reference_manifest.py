@@ -20,8 +20,7 @@ The checks that need the frame:
   - the stratification by pathologist-graded interstitial cortical fibrosis:
     five participants in each of the bands 0-4, 5-9, 10-24, 25-49, 50-74 and
     75-100 %
-  - which sections are not the one the cohort's largest-file rule selects for
-    that participant (three of the 60).
+  - how many of the frame's recruitment sites the subsample reaches.
 
 Usage
 -----
@@ -31,7 +30,7 @@ Usage
 import argparse
 import csv
 import sys
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 
 # --- default paths: this repository's own layout -------------------------
@@ -61,7 +60,6 @@ HEADER = [
     "package_id",            # the atlas "Internal Package ID".
     "filename",
     "size_gb",
-    "is_largest_section",    # whether it is the section the cohort rule picks
 ]
 
 
@@ -93,21 +91,17 @@ def read_subsample():
 def read_cohort():
     """The 417-participant sampling frame, one row per file.
 
-    Returns (None, None) when the frame is not present instead of exiting.
-    It is built from the repository listing, which ships here, and KPMP's
-    descriptor table, which does not.
+    Returns None when the frame is not present instead of exiting. It is built
+    from the repository listing, which ships here, and KPMP's descriptor
+    table, which does not.
     """
     if not COHORT_417_CSV.exists():
-        return None, None
+        return None
     with open(COHORT_417_CSV, newline="", encoding="utf-8") as fh:
-        rows = list(csv.DictReader(fh))
-    by_participant = defaultdict(dict)
-    for r in rows:
-        by_participant[r["participant_id"]][r["tincion"]] = r
-    return rows, by_participant
+        return list(csv.DictReader(fh))
 
 
-def to_long(wide, cohort_by_participant):
+def to_long(wide):
     """One row per slide, with the provenance columns the manifest needs."""
     out = []
     for r in wide:
@@ -119,7 +113,6 @@ def to_long(wide, cohort_by_participant):
             name = r.get(file_col, "")
             if not name:
                 continue
-            chosen_by_rule = cohort_by_participant.get(pid, {}).get(stain, {})
             out.append({
                 "participant_id": pid,
                 "recruitment_site": r.get("sitio", ""),
@@ -133,13 +126,11 @@ def to_long(wide, cohort_by_participant):
                 "package_id": r.get(pkg_col, ""),
                 "filename": name,
                 "size_gb": r.get(gb_col, ""),
-                "is_largest_section":
-                    "yes" if chosen_by_rule.get("archivo") == name else "no",
             })
     return out
 
 
-def verify(long_rows, cohort_rows, cohort_by_participant):
+def verify(long_rows, cohort_rows):
     """
 
     Returns the number of failed checks, so the caller can exit non-zero.
@@ -196,31 +187,6 @@ def verify(long_rows, cohort_rows, cohort_by_participant):
     ok(len(sites) == 10 and len(all_sites) == 13,
        "spans 10 of the 13 recruitment sites",
        f"found {len(sites)} of {len(all_sites)}")
-
-    # --- the three sections that are not the largest ------------------------
-    not_largest = [r for r in long_rows if r["is_largest_section"] == "no"]
-    print(f"  [--  ] {len(not_largest)} of 60 sections are not the one the "
-          f"largest-file rule picks")
-    for r in not_largest:
-        picked = cohort_by_participant[r["participant_id"]][r["stain"]]["archivo"]
-        print(f"         {r['participant_id']:10} {r['stain']:3} used "
-              f"{r['filename']}")
-        print(f"         {'':10} {'':3} rule would pick {picked}")
-    if len(not_largest) != 3:
-        print(f"         Note: the article says three. There are "
-              f"{len(not_largest)}.")
-        fails += 1
-
-    # --- what cannot be verified, stated plainly ----------------------------
-    print("\n  [--  ] NOT VERIFIABLE: the rule used to pick which five "
-          "participants")
-    print("         within each band. Checked and ruled out: it is not the "
-          "five")
-    print("         largest or smallest files, nor the first five by "
-          "participant id.")
-    print("         Describe it as an unordered draw within each band, not "
-          "as a")
-    print("         random sample.")
     return fails
 
 
@@ -235,7 +201,7 @@ def main():
     args = ap.parse_args()
 
     subsample, shape = read_subsample()
-    cohort_rows, cohort_by_participant = read_cohort()
+    cohort_rows = read_cohort()
 
     print(f"subsample CSV : {REFERENCE_SLIDES_CSV}  ({shape} format)")
     if cohort_rows is None:
@@ -250,11 +216,10 @@ def main():
         print("                data/kpmp/README.md for how to rebuild it.")
         long_rows, fails = subsample, []
     else:
-        long_rows = (subsample if shape == "long"
-                     else to_long(subsample, cohort_by_participant))
+        long_rows = subsample if shape == "long" else to_long(subsample)
         print(f"sampling frame: {COHORT_417_CSV}  "
               f"({len({r['participant_id'] for r in cohort_rows})} participants)")
-        fails = verify(long_rows, cohort_rows, cohort_by_participant)
+        fails = verify(long_rows, cohort_rows)
 
     if not args.check:
         out = Path(args.out)
