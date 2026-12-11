@@ -582,10 +582,10 @@ def table_resolution(manifest, lamina=None):
 # ---------------------------------------------------------------------------
 BANDS = [(0, 4), (5, 9), (10, 24), (25, 49), (50, 74), (75, 100)]
 KPMP_COHORT_CSV = _ROOT / "data" / "kpmp" / "kpmp_cohort.csv"
-REFERENCE_DIRECTIONS = {"TRI": (("collagen", "colágeno"),
-                                ("cytoplasm", "citoplasma")),
-                        "HE": (("hematoxylin", "hematoxilina"),
-                               ("eosin", "eosina"))}
+# Column prefixes of reference_kpmp_per_slide.csv, as 02_reference_kpmp.py
+# writes them.
+REFERENCE_DIRECTIONS = {"TRI": ("collagen", "cytoplasm"),
+                        "HE": ("hematoxylin", "eosin")}
 
 
 def _band(pct):
@@ -660,8 +660,8 @@ def table_reference(n_boot=5000, seed=0):
               f"slides {min(allv):.1f}-{max(allv):.1f}")
 
         w = np.array([freq[b] / band.count(b) for b in band])
-        for name, key in REFERENCE_DIRECTIONS[stain]:
-            V = _unit_rows([[float(r[f"{key}_{c}"]) for c in "rgb"] for r in s])
+        for name in REFERENCE_DIRECTIONS[stain]:
+            V = _unit_rows([[float(r[f"{name}_{c}"]) for c in "rgb"] for r in s])
             m = _unit_rows(V.mean(0))
             dev = _deg(V, m)
             boot = np.array([_deg(V[rng.integers(0, len(V), len(V))].mean(0), m)
