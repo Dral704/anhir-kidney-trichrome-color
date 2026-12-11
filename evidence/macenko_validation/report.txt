@@ -1,0 +1,55 @@
+Spectral separability in MAS - Macenko's method
+No anatomical anchor: decided from the shape of the OD cloud
+
+
+========================================================================
+Per-slide detail
+========================================================================
+
+kidney_1   (tissue 15,235,779 px | used 379,379 | otsu 167)
+  stain 1, absorbs blue  (interstitium) [0.331, 0.564, 0.757]
+  stain 2, absorbs green (cytoplasm)    [0.456, 0.859, 0.234]
+  angle between vectors       35.7 deg
+  sigma2/sigma1              0.116   <- the cloud's real width
+  variance in the plane      0.998
+
+kidney_2   (tissue 13,868,065 px | used 362,672 | otsu 177)
+  stain 1, absorbs blue  (interstitium) [0.369, 0.561, 0.741]
+  stain 2, absorbs green (cytoplasm)    [0.454, 0.863, 0.221]
+  angle between vectors       35.3 deg
+  sigma2/sigma1              0.110   <- the cloud's real width
+  variance in the plane      0.999
+
+kidney_3   (tissue 9,201,750 px | used 374,581 | otsu 169)
+  stain 1, absorbs blue  (interstitium) [0.419, 0.617, 0.666]
+  stain 2, absorbs green (cytoplasm)    [0.439, 0.869, 0.226]
+  angle between vectors       29.4 deg
+  sigma2/sigma1              0.088   <- the cloud's real width
+  variance in the plane      0.999
+
+kidney_4   (tissue 7,799,437 px | used 372,546 | otsu 172)
+  stain 1, absorbs blue  (interstitium) [0.299, 0.561, 0.772]
+  stain 2, absorbs green (cytoplasm)    [0.468, 0.844, 0.263]
+  angle between vectors       35.2 deg
+  sigma2/sigma1              0.131   <- the cloud's real width
+  variance in the plane      0.999
+
+kidney_5   (tissue 9,065,994 px | used 388,069 | otsu 159)
+  stain 1, absorbs blue  (interstitium) [0.429, 0.599, 0.676]
+  stain 2, absorbs green (cytoplasm)    [0.419, 0.872, 0.254]
+  angle between vectors       29.1 deg
+  sigma2/sigma1              0.093   <- the cloud's real width
+  variance in the plane      0.998
+
+========================================================================
+VERDICT:  hypothesis A  -  SEPARABLE
+========================================================================
+  Median angle    35.2 deg  (range 29.1-35.7)
+  Median ratio   0.110  (range 0.088-0.131)
+
+  Two clearly distinct spectral directions.
+  Collagen is separable by color: use the vectors below to deconvolve, and confirm in the channel images which of the two marks the interstitium.
+
+  The angle alone is not enough: the angular percentiles always
+  return two distinct vectors, even over a line with noise. That is
+  why sigma2/sigma1 decides, and why the channels must be looked at.
