@@ -1,23 +1,31 @@
 #!/usr/bin/env python3
 """
-The article's tables, recomputed from the data. (Sec. 3.4, 4.1, 4.6, 4.8)
+The article's tables.
 
-    --table separation    Table 2: angular separation per 256 px patch, across
+    --table reference     Sec. 3.1 and Table 2: the reference collection by
+                          fibrosis band, by recruitment site and against
+                          fibrosis; slide-to-slide spread of its directions,
+                          resampling error of their mean, and the shift from
+                          reweighting to the frame's band frequencies.
+    --table fit           Table 3: negative least-squares coefficients and
+                          reconstruction residuals of the two-stain model.
+    --table separation    Table 4: angular separation per 256 px patch, across
                           the four collections.
-    --table per-slide     Table 2b: the same comparison with the slide, not the
+    --table per-slide     Table 5: the same comparison with the slide, not the
                           patch, as the unit of analysis, with a bootstrap
                           interval clustered by slide.
-    --table fit           Table 7: negative least-squares coefficients and
-                          reconstruction residuals of the two-stain model.
     --table resolution    Sec. 3.4: one slide measured at three resolutions.
+    --table crossing      Sec. 4.4: the anchor collagen direction against the
+                          KPMP directions.
+    --table nuclei        Table 8: nuclei-to-cytoplasm angle and concentration
+                          ratio, on the five ANHIR slides and the 30 KPMP
+                          trichromes.
     --table quantification
                           Sec. 4.8: variance explained by slide identity before
                           and after magnitude rescaling, per-slide medians, and
-                          the Spearman correlation with nuclear fraction.
-    --table nuclei        Table 6: nuclei-to-cytoplasm angle and concentration
-                          ratio, on the five ANHIR slides and the 30 KPMP
-                          trichromes.
-    --table all           all four.
+                          the Spearman correlation with nuclear fraction, raw
+                          and adjusted for tissue content.
+    --table all           all of the above.
 
 `macenko()` and `angle()` are imported from 03_separability_macenko.py rather
 than copied, so these tables cannot drift from the estimator the rest of the
@@ -99,7 +107,7 @@ MIN_PX = 1000          # minimum tissue pixels to estimate (macenko requires it)
 
 
 # ---------------------------------------------------------------------------
-# Table 2: separation per patch
+# Table 4: separation per patch
 # ---------------------------------------------------------------------------
 def angles_anhir(stain, n, seed, by_slide=False, no_overlap=False):
     """Per-patch separation over the patches already extracted from ANHIR.
@@ -359,7 +367,7 @@ def table_fit(n, seed, no_overlap=False):
     Both per slide and pooled.
     """
     print("\n" + "=" * 74)
-    print("Table 7  Fit of the two-stain model, Masson trichrome patches.")
+    print("Table 3  Fit of the two-stain model, Masson trichrome patches.")
     print("=" * 74)
     try:
         m6 = _load_numbered("corr", "06_correct_mas.py")
@@ -432,13 +440,13 @@ def table_fit(n, seed, no_overlap=False):
 
 def table_per_slide(n, seed, manifest, n_boot=5000, by_slide=True,
                     no_overlap=False, all_slides=False):
-    """Table 2 with the slide as the unit of analysis.
+    """Table 4 with the slide as the unit of analysis.
 
     One median per slide, the collections compared through those medians, and
     the interval from resampling slides.
     """
     print("\n" + "=" * 74)
-    print("Table 2b  Separation with the slide as the unit of analysis.")
+    print("Table 5  Separation with the slide as the unit of analysis.")
     print(f"          Patches per slide drawn {'equally' if by_slide else 'from the pooled set'}"
           f", seed {seed}, {n_boot} bootstrap resamples.")
     print("=" * 74)
@@ -475,13 +483,13 @@ def table_per_slide(n, seed, manifest, n_boot=5000, by_slide=True,
         if ic[0] <= 0 <= ic[1]:
             print("    The interval includes zero.")
         out[nombre] = {"anhir": pa, "ref": pr, "diff": dif, "ci": list(ic)}
-    print("\n  Patch-level medians are in Table 2; these are per slide.")
+    print("\n  Patch-level medians are in Table 4; these are per slide.")
     return out
 
 
 def table_separation(n, seed, manifest, no_overlap=False, all_slides=False):
     print("\n" + "=" * 74)
-    print("Table 2  Angular separation between the two principal stain")
+    print("Table 4  Angular separation between the two principal stain")
     print(f"         directions, per {PATCH} px patch.  alpha={ALPHA}, beta={BETA}, "
           f"downsample {DOWNSAMPLE:g}")
     print("=" * 74)
@@ -509,15 +517,9 @@ def table_separation(n, seed, manifest, no_overlap=False, all_slides=False):
         rows.append((label, a.size, np.median(a),
                       np.percentile(a, 25), np.percentile(a, 75),
                       np.median([d[1] for d in datos])))
-    print(f"\n  {'collection':30} {'n':>5} {'median':>9} {'IQR':>15} "
-          f"{'sigma2/sigma1':>14}")
-    for e, nn, med, q1, q3, ratio in rows:
-        print(f"  {e:30} {nn:5d} {med:8.1f}   {q1:7.1f}-{q3:.1f} {ratio:13.3f}")
-    print("\n  The IQR and sigma2/sigma1 are not in the article. They are")
-    print("  printed because a wide angle with a tiny ratio would be")
-    print("  dispersion rather than separation, and because the IQRs overlap")
-    print("  substantially between collections - reporting only the median")
-    print("  hides that.")
+    print(f"\n  {'collection':30} {'n':>5} {'median':>9} {'IQR':>15}")
+    for e, nn, med, q1, q3, _ in rows:
+        print(f"  {e:30} {nn:5d} {med:8.1f}   {q1:7.1f}-{q3:.1f}")
     print(f"\n  seed {seed}, target n {n} per collection. Valid patches per slide:")
     for e, datos in reparto:
         cuenta = _por_lamina(datos)
@@ -576,6 +578,106 @@ def table_resolution(manifest, lamina=None):
 
 
 # ---------------------------------------------------------------------------
+# Sec. 3.1 and Table 2: the reference collection
+# ---------------------------------------------------------------------------
+BANDS = [(0, 4), (5, 9), (10, 24), (25, 49), (50, 74), (75, 100)]
+KPMP_COHORT_CSV = _ROOT / "data" / "kpmp" / "kpmp_cohort.csv"
+REFERENCE_DIRECTIONS = {"TRI": (("collagen", "colágeno"),
+                                ("cytoplasm", "citoplasma")),
+                        "HE": (("hematoxylin", "hematoxilina"),
+                               ("eosin", "eosina"))}
+
+
+def _band(pct):
+    for lo, hi in BANDS:
+        if lo <= pct <= hi:
+            return f"{lo}-{hi}"
+    return None
+
+
+def _unit_rows(m):
+    m = np.asarray(m, float)
+    return m / np.linalg.norm(m, axis=-1, keepdims=True)
+
+
+def _deg(a, b):
+    return np.degrees(np.arccos(np.clip((_unit_rows(a) * _unit_rows(b)).sum(-1),
+                                        -1.0, 1.0)))
+
+
+def table_reference(n_boot=5000, seed=0):
+    """Whole-slide separation of the reference slides, one value per slide.
+
+    Reads the per-slide output of 02_reference_kpmp.py and the manifest; no
+    slide image is needed. Only slides that supplied a reference direction
+    (30 trichrome, 26 H&E) are used.
+    """
+    from scipy.stats import spearmanr
+    print("\n" + "=" * 74)
+    print("Sec. 3.1 / Table 2  The reference collection, one value per slide.")
+    print("=" * 74)
+    for p in (REFERENCE_PER_SLIDE_CSV, REFERENCE_SLIDES_CSV, KPMP_COHORT_CSV):
+        if not p.exists():
+            print(f"  SKIPPED: {p} is missing")
+            return None
+    with open(REFERENCE_SLIDES_CSV, newline="", encoding="utf-8") as fh:
+        man = {r["filename"]: r for r in csv.DictReader(fh)}
+    with open(REFERENCE_PER_SLIDE_CSV, newline="", encoding="utf-8") as fh:
+        slides = [r for r in csv.DictReader(fh) if r["estado"] == "ok"]
+    with open(KPMP_COHORT_CSV, newline="", encoding="utf-8") as fh:
+        frame = {r["participant_id"]: float(r["fibrosis_pct"])
+                 for r in csv.DictReader(fh)}
+    freq = {}
+    for pct in frame.values():
+        freq[_band(pct)] = freq.get(_band(pct), 0) + 1
+    freq = {k: v / len(frame) for k, v in freq.items()}
+
+    out = {}
+    rng = np.random.default_rng(seed)    # one stream, all four directions
+    for stain, label in (("TRI", "Trichrome"), ("HE", "H&E")):
+        s = [r for r in slides if r["tincion"] == stain]
+        sep = np.array([float(r["separacion_grados"]) for r in s])
+        fib = np.array([float(man[r["lamina"]]["fibrosis_pct"]) for r in s])
+        band = [_band(x) for x in fib]
+        site = [man[r["lamina"]]["recruitment_site"] for r in s]
+        print(f"\n  {label}: {len(s)} slides")
+        print(f"    {'band':8} {'n':>3} {'median':>8} {'range':>14}")
+        for lo, hi in BANDS + [(None, None)]:
+            k = f"{lo}-{hi}" if lo is not None else None
+            sel = sep if k is None else sep[[b == k for b in band]]
+            print(f"    {k or 'All':8} {sel.size:3d} {np.median(sel):8.1f} "
+                  f"{sel.min():7.1f}-{sel.max():.1f}")
+        rho, pv = spearmanr(sep, fib)
+        print(f"    against fibrosis: Spearman rho = {rho:.2f}, p = {pv:.2f}")
+        by_site = {}
+        for x, g in zip(sep, site):
+            by_site.setdefault(g, []).append(x)
+        big = {g: v for g, v in by_site.items() if len(v) >= 4}
+        meds = [np.median(v) for v in big.values()]
+        allv = [x for v in big.values() for x in v]
+        print(f"    sites with 4 or more slides: {len(big)} of {len(by_site)}; "
+              f"medians {min(meds):.1f}-{max(meds):.1f}, "
+              f"slides {min(allv):.1f}-{max(allv):.1f}")
+
+        w = np.array([freq[b] / band.count(b) for b in band])
+        for name, key in REFERENCE_DIRECTIONS[stain]:
+            V = _unit_rows([[float(r[f"{key}_{c}"]) for c in "rgb"] for r in s])
+            m = _unit_rows(V.mean(0))
+            dev = _deg(V, m)
+            boot = np.array([_deg(V[rng.integers(0, len(V), len(V))].mean(0), m)
+                             for _ in range(n_boot)])
+            shift = float(_deg((V * w[:, None]).sum(0), m))
+            print(f"    {name:12} slide spread mean {dev.mean():.2f}, "
+                  f"max {dev.max():.2f} deg; mean direction resampled "
+                  f"{n_boot}x: mean {boot.mean():.2f}, p95 "
+                  f"{np.percentile(boot, 95):.2f} deg; reweighted to the "
+                  f"frame's bands: {shift:.2f} deg")
+        out[stain] = {"n": len(s), "median": float(np.median(sep)),
+                      "spearman": [float(rho), float(pv)]}
+    return out
+
+
+# ---------------------------------------------------------------------------
 # Sec. 4.8: the effect of the correction on quantification
 # ---------------------------------------------------------------------------
 def _variance_explained(valores, grupos):
@@ -614,9 +716,9 @@ def _axis_excluded_patches():
 
 
 def _rescale_by_percentile(v, groups, pct=99.0):
-    """The rescaling of 06_correct_mas.py: one scalar per group, so that the
-    percentile `pct` of every group lands on the pooled median of those
-    percentiles. Returns a copy; the input is not touched."""
+    """One scalar per group, so that the percentile `pct` of every group lands
+    on the pooled median of those percentiles. 06_correct_mas.py does the same
+    on pixel concentrations; here it acts on patch means. Returns a copy; the input is not touched."""
     keys = sorted(set(groups))
     p = {k: float(np.percentile(v[groups == k], pct)) for k in keys}
     dest = float(np.median([p[k] for k in keys]))
@@ -636,7 +738,7 @@ def _permutation_floor(values, groups, pct=99.0, n_perm=200, seed=0):
     between-slide component by construction, so of course it falls. This
     measures the floor of that construction. Slide labels are permuted, which
     destroys any genuine between-slide structure while preserving the pooled
-    distribution, and the identical rescaling is applied. What comes out is
+    distribution, and the same rescaling is applied to patch means. What comes out is
     what the procedure yields on data with no slide effect at all.
 
     The observed value is meaningful to the extent that it sits above this.
@@ -654,9 +756,8 @@ def _permutation_floor(values, groups, pct=99.0, n_perm=200, seed=0):
 def table_crossing():
     """Sec. 4.4: the angle between ANHIR's anchor collagen and KPMP's vectors.
 
-    Both vectors ship with the repository and the article quotes the angle
-    between them in the abstract, in Section 4.4 and in the conclusion, but
-    until now no script computed it: it was crossed by hand. This anchors it.
+    Both vectors ship with the repository; the article quotes the angle
+    between them in the abstract, in Section 4.4 and in the conclusion.
     """
     print("\n" + "=" * 74)
     print("Sec. 4.4  ANHIR's brown against the KPMP reference directions.")
@@ -788,12 +889,25 @@ def table_quantification():
     print("    consistency: more collagen with fewer cells is the histological")
     print("    signature of interstitial fibrosis with tubular atrophy, so the")
     print("    prediction comes from the pathology and not from the pipeline.")
-    print(f"    {'slide':10} {'rho':>8}")
+    print("    Adjusted: both variables are regressed linearly on the patch's")
+    print("    tissue pixel count and the Spearman correlation is taken between")
+    print("    the residuals.")
+    has_tissue = "tissue_px" in rows[0]
+    print(f"    {'slide':10} {'rho':>8} {'adjusted':>10}")
     for p in sorted(set(slide_ids)):
         chosen = [f for f in rows if f["patient"] == p]
-        rho, _ = spearmanr([float(f["collagen_mean"]) for f in chosen],
-                           [float(f["nuclei_frac"]) for f in chosen])
-        print(f"    {p:10} {rho:8.3f}")
+        col_v = np.array([float(f["collagen_mean"]) for f in chosen])
+        nuc_v = np.array([float(f["nuclei_frac"]) for f in chosen])
+        rho, _ = spearmanr(col_v, nuc_v)
+        adj = float("nan")
+        if has_tissue:
+            t = np.array([float(f["tissue_px"]) for f in chosen])
+            X = np.column_stack([np.ones_like(t), t])
+
+            def resid(y):
+                return y - X @ np.linalg.lstsq(X, y, rcond=None)[0]
+            adj, _ = spearmanr(resid(col_v), resid(nuc_v))
+        print(f"    {p:10} {rho:8.3f} {adj:10.3f}")
     print("\n  p-values are omitted on purpose: with 75 % overlap between")
     print("  neighboring patches the effective n is far below the nominal one")
     print("  and everything comes out significant. The evidence is the")
@@ -801,7 +915,7 @@ def table_quantification():
 
 
 # ---------------------------------------------------------------------------
-# Table 6: nuclei against cytoplasm
+# Table 8: nuclei against cytoplasm
 # ---------------------------------------------------------------------------
 # The measurement function is imported from 02_reference_kpmp.py and applied
 # to the 30 KPMP trichromes too, so both collections are measured by the same
@@ -858,7 +972,7 @@ def _kpmp_nuclei_rows():
 
 def table_nuclei(n, seed):
     print("\n" + "=" * 74)
-    print("Sec. 4.6 / Table 6  Nuclei against cytoplasm, on all five slides.")
+    print("Sec. 4.6 / Table 8  Nuclei against cytoplasm, on all five slides.")
     print("          Definition: densest 2 % of stained pixels by |OD|, no")
     print("          component filter. The same function 02_reference_kpmp.py")
     print("          applies to the 30 KPMP trichromes, imported from there.")
@@ -975,13 +1089,14 @@ def main():
     global KPMP_SVS
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--table", choices=("separation", "per-slide", "resolution",
+    ap.add_argument("--table", choices=("reference", "separation", "per-slide",
+                                        "resolution",
                                         "quantification", "nuclei",
                                         "crossing", "fit", "all"),
                     default="all",
                     help="which table to compute (default: all)")
     ap.add_argument("--n", type=int, default=300,
-                    help="patches per collection in Table 2 (default 300)")
+                    help="patches per collection in Tables 4 and 5 (default 300)")
     ap.add_argument("--seed", type=int, default=0,
                     help="sampling seed; fixing it makes the table reproducible")
     ap.add_argument("--manifest", default=str(REFERENCE_SLIDES_CSV),
@@ -996,7 +1111,7 @@ def main():
     ap.add_argument("--min-tissue", type=float, default=MIN_TISSUE,
                     help=f"tissue coverage required of a patch (default {MIN_TISSUE})")
     ap.add_argument("--nuclei-patches", type=int, default=200,
-                    help="patches pooled per slide for Table 6 (default 200)")
+                    help="patches pooled per slide for Table 8 (default 200)")
     ap.add_argument("--boot", type=int, default=5000,
                     help="bootstrap resamples for the slide-level table "
                          "(default 5000)")
@@ -1020,6 +1135,8 @@ def main():
     print(f"manifest      : {args.manifest or 'DISABLED'}")
 
     res = {}
+    if args.table in ("reference", "all"):
+        res["reference"] = table_reference(args.boot, args.seed)
     if args.table in ("separation", "all"):
         globals()["MIN_TISSUE"] = args.min_tissue
         res["separation"] = table_separation(args.n, args.seed, args.manifest,

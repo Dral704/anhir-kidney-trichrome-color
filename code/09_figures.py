@@ -13,9 +13,6 @@
                          pixel clouds.
                          Caption: "Spectral separation."
 
-  fig3_he_angulo_vectores.png  The same for H&E on the reference slide.
-  fig4_he_viraje.png     Per-slide angle of each H&E component to the
-                         reference. Not in the current draft.
   fig5_he_comparacion_laminas.png  The five H&E slides with their measured
                          tissue hue.
                          Caption: "Color comparison between H&E slides."
@@ -23,15 +20,16 @@
   fig6_mas_original_vs_corregido.png  Ten MAS patches spanning the collagen
                          range, original above and corrected below.
                          Caption: "Top row: Original MAS patches. Bottom row:
-                         recolored."
+                         Same patches recolored and normalized."
+
+  anchors_selection.png  One anchor of each class from each slide, at three
+                         times their size (Section 3.5).
 
   anchors_examples.png   The 46 anchors, each in a window of its slide with
-                         the marked region boxed in green.
-                         Caption: "Some of the anchors used to measure
-                         spectral directions."
+                         the marked region boxed in green. Supplementary
+                         Figure S1.
 
-Figures 3 to 6 import the estimation code of 07_normalize_he.py.
-Figure 2 reads its two vectors from data/measurements/vectors_mas.json.
+fig2 reads its two vectors from data/measurements/vectors_mas.json.
 
 Usage:  python 09_figures.py --anhir /where/ANHIR/is
         python 09_figures.py --help
@@ -258,117 +256,6 @@ fig.text(.02,.015,"Measured over the 46 anchors of kidney_1..5 (ANHIR's MAS). "
          fontsize=8.5,color=MUTED)
 fig.tight_layout(rect=(0,.045,1,1)); fig.savefig(f"{OUT}/fig2_angulo_vectores.png",dpi=200,facecolor=SURF)
 print(f"fig2 -> {OUT}/fig2_angulo_vectores.png   angle = {ang:.1f}")
-
-
-# =============================================================================
-# H&E figures
-# =============================================================================
-# There are no hand-marked anchors in H&E, so the vectors are estimated from the
-# patches using the functions of 07_normalize_he.py, including its component
-# assignment verified by nuclear enrichment. Importing that module rather than
-# reimplementing the estimate is deliberate: the figure cannot then drift away
-# from the measurement it illustrates.
-import importlib.util as _ilu
-_ruta_nh = _HERE / "07_normalize_he.py"
-_spec = _ilu.spec_from_file_location("nh", _ruta_nh)
-if _spec is None or _spec.loader is None:
-    raise SystemExit(f"Cannot load {_ruta_nh}; it must sit next to this script.")
-nh = _ilu.module_from_spec(_spec)
-_spec.loader.exec_module(nh)
-
-C_HEM = "#3F4FA0"     # hematoxylin (validated: dE 8.9 protan, 23.8 normal vision)
-C_EOS = "#C23B78"     # eosin
-
-grupos = nh.collect(str(PATCHES), "HE")
-ref_files = grupos["kidney_1"]
-od_ref = nh.muestrear_od(ref_files)
-e1v, e2v, _ = nh.macenko(od_ref)
-# The nuclei decide which component is hematoxylin, by the same function
-# 07_normalize_he.py uses.
-h_ref, e_ref, en, _ = nh.asignar_por_nucleos(ref_files, e1v, e2v)
-M_ref = np.stack([h_ref, e_ref], axis=1)
-vec_he = {"kidney_1": (h_ref, e_ref)}
-for pat, fs in grupos.items():
-    if pat == "kidney_1":
-        continue
-    a, b, _ = nh.macenko(nh.muestrear_od(fs))
-    h, e, *_ = nh.asignar_a_ref(a, b, h_ref, e_ref)
-    vec_he[pat] = (h, e)
-
-# ===== Figure 3: hematoxylin and eosin on the reference slide ==============
-ang_he = np.degrees(np.arccos(np.clip(h_ref @ e_ref, -1, 1)))
-b1 = h_ref.copy()
-b2 = e_ref - (e_ref @ b1) * b1; b2 /= np.linalg.norm(b2)
-Q = lambda a: (a @ b1, a @ b2)
-rng3 = np.random.default_rng(3)
-od = od_ref[(od_ref > 0.15).any(axis=1)]
-od = od[rng3.choice(len(od), min(6000, len(od)), replace=False)]
-Cc = np.clip(np.linalg.pinv(M_ref) @ od.T, 0, None)
-dom_h = Cc[0] >= Cc[1]
-pq = np.stack([od @ b1, od @ b2], axis=1)
-
-fig, ax = plt.subplots(figsize=(8.2, 6.2), facecolor=SURF); base_ax(ax)
-ax.scatter(pq[dom_h, 0], pq[dom_h, 1], s=4, c=C_HEM, alpha=.16, marker="o", lw=0, zorder=2)
-ax.scatter(pq[~dom_h, 0], pq[~dom_h, 1], s=4, c=C_EOS, alpha=.16, marker="^", lw=0, zorder=2)
-for v, c in ((h_ref, C_HEM), (e_ref, C_EOS)):
-    x, y = Q(v)
-    ax.annotate("", xy=(x, y), xytext=(0, 0),
-                arrowprops=dict(arrowstyle="-|>", color=c, lw=2.6, mutation_scale=20), zorder=6)
-ax.add_patch(Arc((0, 0), .62, .62, angle=0, theta1=0, theta2=ang_he, color=INK, lw=1.6, zorder=6))
-am = np.radians(ang_he / 2)
-ax.text(.42 * np.cos(am), .42 * np.sin(am), f"{ang_he:.1f}°", fontsize=15, color=INK,
-        fontweight="bold", ha="center")
-x, y = Q(h_ref); ax.text(x * 1.03, y - .055, f"hematoxylin (nuclei)\n[{h_ref[0]:.3f}, {h_ref[1]:.3f}, {h_ref[2]:.3f}]",
-                         color=C_HEM, fontsize=10.5, fontweight="bold", va="top", ha="left")
-x, y = Q(e_ref); ax.text(x * 1.02, y * 1.06, f"eosin (cytoplasm)\n[{e_ref[0]:.3f}, {e_ref[1]:.3f}, {e_ref[2]:.3f}]",
-                         color=C_EOS, fontsize=10.5, fontweight="bold", va="bottom")
-ax.scatter([0], [0], s=60, facecolor="none", edgecolor=INK, lw=1.6, zorder=7)
-ax.set_aspect("equal")
-ax.set_xlim(-.12, 1.45); ax.set_ylim(-.22, .78)
-ax.set_xlabel("plane spanned by the two vectors  →", color=MUTED, fontsize=9)
-ax.set_ylabel("(perpendicular component)", color=MUTED, fontsize=9)
-ax.set_title("Reference H&E (kidney_1): the angle between its stains",
-             color=INK, fontsize=13, pad=14, loc="left")
-ax.text(.03, .97, "Normalized optical-density vectors, estimated by\n"
-                  "Macenko over the patches of kidney_1.\n\n"
-                  "Assignment verified with the nuclei: hematoxylin\n"
-                  f"concentrates in them (×{en.max():.1f}), eosin does not.",
-        transform=ax.transAxes, fontsize=9.5, color=INK, ha="left", va="top", linespacing=1.5)
-fig.text(.02, .015, "Pixels of kidney_1 (ANHIR's H&E) projected onto the plane of the two vectors,\n"
-                    "colored by the stain that dominates their concentration.",
-         fontsize=8.5, color=MUTED)
-fig.tight_layout(rect=(0, .07, 1, 1)); fig.savefig(f"{OUT}/fig3_he_angulo_vectores.png", dpi=200, facecolor=SURF)
-print(f"fig3 -> {OUT}/fig3_he_angulo_vectores.png   angle = {ang_he:.1f}")
-
-# ===== Figure 4: the shift, slide by slide ==================================
-# The measurement behind Section 4.3: what departs is the eosin, not the
-# hematoxylin, so the color basis is rotated instead of collapsed.
-orden = ["kidney_1", "kidney_2", "kidney_3", "kidney_4", "kidney_5"]
-dh = [np.degrees(np.arccos(np.clip(vec_he[p][0] @ h_ref, -1, 1))) for p in orden]
-de = [np.degrees(np.arccos(np.clip(vec_he[p][1] @ e_ref, -1, 1))) for p in orden]
-fig, ax = plt.subplots(figsize=(9.4, 5.2), facecolor=SURF); base_ax(ax)
-ys = np.arange(len(orden))[::-1]
-for y, a, b in zip(ys, dh, de):
-    ax.plot([a, b], [y, y], color=GRID, lw=2, zorder=1)
-ax.scatter(dh, ys, s=90, c=C_HEM, marker="o", edgecolor=SURF, lw=2, zorder=3, label="hematoxylin")
-ax.scatter(de, ys, s=90, c=C_EOS, marker="^", edgecolor=SURF, lw=2, zorder=3, label="eosin")
-for y, a, b in zip(ys, dh, de):
-    ax.text(b + 1.2, y, f"{b:.1f}°", va="center", fontsize=9.5, color=INK)
-    if a > .05:
-        ax.text(a + 1.2, y + .22, f"{a:.1f}°", va="center", fontsize=8.5, color=MUTED)
-ax.set_yticks(ys); ax.set_yticklabels([p + ("  (reference)" if p == "kidney_1" else "") for p in orden],
-                                      color=INK, fontsize=10)
-ax.set_xlim(-1, max(de) * 1.18)
-ax.set_xlabel("angle to the same stain in kidney_1 (degrees)", color=INK, fontsize=10)
-ax.set_title("The lavender shift: eosin departs, hematoxylin does not",
-             color=INK, fontsize=13, pad=12, loc="left")
-leg = ax.legend(loc="upper right", frameon=False, fontsize=9.5, ncol=2)
-for t in leg.get_texts(): t.set_color(INK)
-fig.text(.012, .02, "Hematoxylin in all five slides agrees with the reference to within ~1–2°; eosin in "
-                    "kidney_2..5 departs by ~38°.\nThat departure is what 07_normalize_he.py corrects.",
-         fontsize=8.8, color=MUTED)
-fig.tight_layout(rect=(0, .09, 1, 1)); fig.savefig(f"{OUT}/fig4_he_viraje.png", dpi=200, facecolor=SURF)
-print(f"fig4 -> {OUT}/fig4_he_viraje.png   haem {[round(float(x),1) for x in dh]}  eosin {[round(float(x),1) for x in de]}")
 
 
 # =============================================================================
