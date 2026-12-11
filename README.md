@@ -30,7 +30,7 @@ code/
   06_correct_mas.py             the correction, and the measurement
   07_normalize_he.py            the eosin diagnosis
   08_article_tables.py          data tables
-  09_figures.py                 the article's seven figures
+  09_figures.py                 the article's figures
 
 data/anchors/       the 46 hand-marked anchors, the capsule masks, and the two
                     scripts that proposed the candidate regions
@@ -59,6 +59,34 @@ Every script takes its paths as flags, prints what it is about to read before
 reading it, and answers `--help`. The defaults are the layout of this
 repository, resolved from where each script sits, so a clone runs wherever it
 is put.
+
+## Reproducing the article
+
+Every number and figure in the article comes from one of these commands. The
+seed is 0 unless stated. "Needs" says which source images must be in place
+(see below); rows that need neither run on the data committed here.
+
+| Article | Command | Needs |
+|---|---|---|
+| Sec. 3.1, cohort and Table 1 | `python code/02a_reference_manifest.py --check` | – |
+| Sec. 3.1, reference statistics and Table 2 | `python code/08_article_tables.py --table reference` | – |
+| Reference directions (`data/kpmp/reference_kpmp*.{json,csv}`) | `python code/02_reference_kpmp.py` | KPMP |
+| ANHIR patches | `python code/01_patch_anhir.py` | ANHIR |
+| Sec. 3.3, sigma ratios; Sec. 3.6, correction; Sec. 4.8 data | `python code/06_correct_mas.py` | ANHIR patches |
+| Table 3 | `python code/08_article_tables.py --table fit` | ANHIR patches |
+| Sec. 3.4, resolution | `python code/08_article_tables.py --table resolution` | KPMP |
+| Table 4 | `python code/08_article_tables.py --table separation` | both |
+| Table 5 | `python code/08_article_tables.py --table per-slide` | both |
+| Sec. 4.2, robustness | the two rows above with `--no-overlap` and with `--seed 1` | both |
+| Sec. 4.2, whole-slide separation | `python code/03_separability_macenko.py` | ANHIR |
+| Table 6, Sec. 4.3 metadata | `python code/00_image_metadata.py --csv data/measurements/anhir_metadata.csv` and `python code/05_hue_by_provider.py --stains HE --out data/measurements/hue_anhir_he.csv` | ANHIR |
+| Sec. 4.3, H&E directions | `python code/07_normalize_he.py` | ANHIR patches |
+| Sec. 4.4 | `python code/08_article_tables.py --table crossing` | – |
+| Table 7 | `python code/05_hue_by_provider.py --out data/measurements/hue_anhir_all.csv` | ANHIR |
+| Table 8 | `python code/08_article_tables.py --table nuclei` | ANHIR patches |
+| Table 9, anchor vectors | `python code/04_collagen_anchors.py --regions data/anchors/regions.csv` | ANHIR |
+| Sec. 4.8 | `python code/08_article_tables.py --table quantification` | – |
+| Figures | `python code/09_figures.py` | ANHIR, patches |
 
 ## Source images not included
 
