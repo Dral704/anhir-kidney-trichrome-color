@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """
 The collagen direction in MAS, measured over anatomical anchors.
-(Sec. 3.6, Sec. 4.7)
+(Sec. 3.5, Sec. 4.7)
 
 Macenko returns two spectral directions but does not say which is collagen.
 This script measures the direction over regions of known identity, marked by
 hand in data/anchors/regions.csv:
 
-  - arterial and arteriolar walls (media and adventitia): dense collagen
-  - Bowman's capsule around the glomeruli: collagen
-  - tubular cytoplasm, as the negative reference
+  - collagen: vessel walls and Bowman's capsule, wide interstitial septa, and
+    the dense connective tissue of the renal capsule
+  - cytoplasm: the interior of tubular epithelium, as the negative reference
 
 and reports, for each slide, the OD angle between the two classes and which of
 Macenko's channels the collagen anchors load on.
@@ -18,7 +18,8 @@ An OD angle below 5 degrees is reported as not separable regardless of how the
 color AUC looks, since an AUC can be driven by intensity alone.
 
 Candidates were located by morphology, not color, with
-data/anchors/find_anchors.py, and verified by eye.
+data/anchors/find_structures.py and find_anchors.py, or chosen by eye, and
+every one was verified by eye.
 
 Workflow (written for SSH, with no interactive viewer)
 ------------------------------------------------------

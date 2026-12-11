@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Chromatic rendition of every ANHIR slide, by tissue and provider. (Sec. 4.5)
+Chromatic rendition of every ANHIR slide, by tissue and provider. (Sec. 3.7, Sec. 4.5)
 
 One CSV row per slide:
 

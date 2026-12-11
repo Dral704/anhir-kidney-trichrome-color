@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Declares and checks which KPMP slides the chromatic reference was measured on.
-(Sec. 3.2)
+(Sec. 3.1)
 
 The whole-slide images are not redistributed here, so this CSV is what
 identifies them: 30 participants, one trichrome and one H&E section each.
@@ -41,7 +41,7 @@ COHORT_417_CSV = _ROOT / "data" / "kpmp" / "kpmp_cohort.csv"
 # The six fibrosis bands of the stratification, as percentages, inclusive.
 BANDS = [(0, 4), (5, 9), (10, 24), (25, 49), (50, 74), (75, 100)]
 
-# The median fibrosis the article quotes for the subsample, Sec. 3.2. It is
+# The median fibrosis the article quotes for the subsample, Sec. 3.1. It is
 # here so that a change in the text and a change in the data cannot drift
 # apart unnoticed: the check below compares this against the manifest.
 MEDIAN_IN_ARTICLE = 22.5

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Angular separation of the two stain directions in MAS, by Macenko. (Sec. 3.5)
+Angular separation of the two stain directions in MAS, by Macenko. (Sec. 3.3, Sec. 4.2)
 
 In optical density a stain is a fixed direction and concentration only moves
 the pixel along it, so one stain gives a line in OD space and two give a

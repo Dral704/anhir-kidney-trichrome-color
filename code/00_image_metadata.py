@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reports what the ANHIR image files declare about their color.
+"""Reports what the ANHIR image files declare about their color. (Sec. 4.3)
 
 Per image: embedded ICC profile, EXIF maker, model and software, JPEG chroma
 subsampling and quality, and pixel dimensions. Then a summary of how many

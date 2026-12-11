@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-The chromatic reference, measured on KPMP slides. (Sec. 3.4, Sec. 4.2)
+The chromatic reference, measured on KPMP slides. (Sec. 3.1, Sec. 3.4, Sec. 4.1)
 
 KPMP (Kidney Precision Medicine Project) publishes renal biopsies scanned at
 40x, with Masson trichrome and H&E prepared in clinical pathology

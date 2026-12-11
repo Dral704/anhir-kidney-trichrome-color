@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 ANHIR's MAS patches re-expressed as a conventional Masson trichrome, and the
-collagen concentration measured. (Sec. 3.7, Sec. 4.8)
+collagen concentration measured. (Sec. 3.3, Sec. 3.6, Sec. 4.8)
 
 Each patch is deconvolved with the measured slide directions and recomposed
 with conventional trichrome targets:
