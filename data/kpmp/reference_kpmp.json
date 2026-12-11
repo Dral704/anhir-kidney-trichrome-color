@@ -1,8 +1,8 @@
 {
-  "procedencia": "KPMP (Kidney Precision Medicine Project), biopsias renales a 40x",
-  "medido": "2026-11-04",
-  "metodo": "Macenko alpha=1.0 beta=0.15 sobre nivel ~4.0x (~1 um/px), mosaicos de 512px con >=50% de tejido; promedio de direcciones unitarias, una lámina un voto",
-  "orden": "RGB, densidad óptica, norma 1",
+  "procedencia": "KPMP (Kidney Precision Medicine Project), renal biopsies at 40x",
+  "medido": "2026-12-11",
+  "metodo": "Macenko alpha=1.0 beta=0.15 at level ~4.0x (~1 um/px), 512px tiles with >=50% tissue; mean of unit directions, one slide one vote",
+  "orden": "RGB, optical density, unit norm",
   "referencia": {
     "TRI": {
       "n_laminas": 30,
@@ -34,7 +34,7 @@
           0.7081,
           0.5914
         ],
-        "definicion": "percentil 88 de concentración del canal rojo, la misma regla que aplica recolorear_MAS.py",
+        "definicion": "percentile 88 of red-channel concentration, the rule 06_correct_mas.py applies",
         "desv_media_grados": 3.56,
         "desv_max_grados": 9.79,
         "vs_rojo_grados": 5.82
@@ -45,7 +45,7 @@
           0.6882,
           0.5614
         ],
-        "nota": "percentil 98 de |OD| sin filtro de componente; sirve para comprobar que los núcleos no tienen dirección propia, NO es un color de destino",
+        "nota": "percentile 98 of |OD| with no component filter; checks that nuclei have no direction of their own. Not a target color",
         "desv_media_grados": 4.41,
         "vs_azul_grados": 23.93,
         "vs_rojo_grados": 10.48
@@ -81,7 +81,7 @@
           0.8077,
           0.4895
         ],
-        "definicion": "percentil 88 de concentración del canal rojo, la misma regla que aplica recolorear_MAS.py",
+        "definicion": "percentile 88 of red-channel concentration, the rule 06_correct_mas.py applies",
         "desv_media_grados": 3.45,
         "desv_max_grados": 6.03,
         "vs_rojo_grados": 4.75
@@ -92,7 +92,7 @@
           0.719,
           0.4532
         ],
-        "nota": "percentil 98 de |OD| sin filtro de componente; sirve para comprobar que los núcleos no tienen dirección propia, NO es un color de destino",
+        "nota": "percentile 98 of |OD| with no component filter; checks that nuclei have no direction of their own. Not a target color",
         "desv_media_grados": 2.47,
         "vs_azul_grados": 2.82,
         "vs_rojo_grados": 17.38
