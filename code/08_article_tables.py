@@ -874,10 +874,12 @@ def table_quantification():
         print(f"    {p:10} {len(chosen):7,d} {b:9.3f} {r:12.3f}")
 
     if "nuclei_frac" not in rows[0]:
-        print("\n  (no nuclei_frac column: validity cannot be checked)")
+        print("\n  (no nuclei_frac column: the correlation cannot be computed)")
         return
     from scipy.stats import spearmanr
     has_tissue = "tissue_px" in rows[0]
+    print("\n  collagen against nuclear fraction, per slide (Spearman);")
+    print("  adjusted: both regressed on tissue pixels, Spearman of residuals")
     print(f"    {'slide':10} {'rho':>8} {'adjusted':>10}")
     for p in sorted(set(slide_ids)):
         chosen = [f for f in rows if f["patient"] == p]
@@ -893,10 +895,6 @@ def table_quantification():
                 return y - X @ np.linalg.lstsq(X, y, rcond=None)[0]
             adj, _ = spearmanr(resid(col_v), resid(nuc_v))
         print(f"    {p:10} {rho:8.3f} {adj:10.3f}")
-    print("\n  p-values are omitted on purpose: with 75 % overlap between")
-    print("  neighboring patches the effective n is far below the nominal one")
-    print("  and everything comes out significant. The evidence is the")
-    print("  magnitude, and that it repeats across five independent slides.")
 
 
 # ---------------------------------------------------------------------------
