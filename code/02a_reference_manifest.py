@@ -171,6 +171,16 @@ def verify(long_rows, cohort_rows):
     ok(not outside, "every participant is in the 417-participant frame",
        f"outside the frame: {outside}" if outside else "")
 
+    # --- the section measured is the frame's section ------------------------
+    frame_file = {(r["tincion"], r["participant_id"]): r["archivo"]
+                  for r in cohort_rows}
+    other = [f"{r['participant_id']} {r['stain']}: {r['filename']} "
+             f"(frame: {frame_file.get((r['stain'], r['participant_id']))})"
+             for r in long_rows
+             if frame_file.get((r["stain"], r["participant_id"])) != r["filename"]]
+    ok(not other, "every section is the frame's, the largest of the participant",
+       "\n         ".join(other))
+
     # --- the range the article quotes ---------------------------------------
     fib = sorted(float(r["fibrosis_pct"]) for r in tri)
     median = (fib[14] + fib[15]) / 2

@@ -4,7 +4,7 @@
 work through, grouped by participant and ordered by fibrosis grade.
 `reference_slides.csv` lists the **60 whole-slide images** that the chromatic
 reference of the article was measured on: 30 participants, one Masson
-trichrome and one H&E section each, 31.3 GB in total.
+trichrome and one H&E section each, 32.0 GB in total.
 
 The images themselves are not in this repository. They are open access and
 need no application, but they have to be downloaded from KPMP, and this file

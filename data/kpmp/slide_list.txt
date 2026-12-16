@@ -3,7 +3,7 @@ THE 60 KPMP WHOLE-SLIDE IMAGES USED AS THE CHROMATIC REFERENCE
 
 30 participants from the Kidney Precision Medicine Project, one Masson
 trichrome (TRI) and one hematoxylin and eosin (HE) section each. They
-are open access and need no application. Total download: 31.3 GB.
+are open access and need no application. Total download: 32.0 GB.
 
 To fetch one: go to https://atlas.kpmp.org/repository , search the
 Participant ID, and download the file whose name matches exactly. The
@@ -110,8 +110,8 @@ Listed by increasing interstitial cortical fibrosis.
       Masson trichrome   0.43 GB
         file    1955d5ce-dc10-42ef-80d4-7406ed54656e_S-2006-002394_TRI_2of2.svs
         package 0cac726b-c797-43f7-9913-d0d1e96b2115
-      H and E            1.43 GB
-        file    503007b5-c827-4c90-9eb3-d68dd1fa7666_S-2006-002377_HE_2of3.svs
+      H and E            1.52 GB
+        file    3f2448d5-8b3a-4af6-9356-d6ec2632f08d_S-2006-002376_HE_1of3.svs
         package 0cac726b-c797-43f7-9913-d0d1e96b2115
         note    not the largest section of this stain for this participant
 ----------------------------------------------------------------------
@@ -228,12 +228,12 @@ Listed by increasing interstitial cortical fibrosis.
         package 2e919522-daf7-421f-940b-4f29255859af
 ----------------------------------------------------------------------
 27. PARTICIPANT 29-10407        site 29        fibrosis 75 %  (band 75-100)
-      Masson trichrome   1.17 GB
-        file    696a84c9-18bf-422d-b9a8-87116fd311cd_S-2104-001093_TRI_2of2.svs
+      Masson trichrome   1.65 GB
+        file    78ea7f38-0875-46fe-b7f3-2a7c8a11d9c4_S-2104-001094_TRI_1of2.svs
         package c2c54d0e-40ec-4524-9690-28ef9fa9f9bf
         note    not the largest section of this stain for this participant
-      H and E            1.40 GB
-        file    5fc21f00-f3c0-436f-ac9c-56ae8520599b_S-2104-001075_HE_1of2.svs
+      H and E            1.55 GB
+        file    a54e8623-c9d2-4306-b49d-9c809a727563_S-2104-001076_HE_2of2.svs
         package c2c54d0e-40ec-4524-9690-28ef9fa9f9bf
         note    not the largest section of this stain for this participant
 ----------------------------------------------------------------------
@@ -262,7 +262,9 @@ Listed by increasing interstitial cortical fibrosis.
         package f4518dec-b91f-4e6f-92d8-eec1b65a283f
 ----------------------------------------------------------------------
 
-60 files, 31.3 GB, generated 2026-12-03.
+60 files, 32.0 GB, generated 2026-12-03, corrected 2026-12-16: three
+sections replaced by the largest section of the participant, as the selection
+rule requires (two H&E, one trichrome).
 
 Anyone reusing these slides should include the acknowledgement that
 KPMP asks for, at https://www.kpmp.org/help-docs/citing-kpmp-data ,
