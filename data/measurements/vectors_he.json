@@ -4,14 +4,14 @@
   "pct": 99.0,
   "rescale": true,
   "hematoxilina_ref": [
-    0.5678239371226147,
-    0.6938292489884996,
-    0.4429186716301622
+    0.5684982660829325,
+    0.6930978860546713,
+    0.44319864824618416
   ],
   "eosina_ref": [
-    0.250002090026209,
-    0.8338069706554121,
-    0.4922041148436002
+    0.25049316037763253,
+    0.8343772176411042,
+    0.4909865937940821
   ],
   "percentiles_ref": [
     0.9384229183197021,
@@ -30,8 +30,8 @@
         0.8025601843881561,
         0.5833902983696131
       ],
-      "ang_hematoxilina_a_ref": 7.696627027767859,
-      "ang_eosina_a_ref": 9.066733289625795,
+      "ang_hematoxilina_a_ref": 7.744826460818805,
+      "ang_eosina_a_ref": 9.136057585519632,
       "orden_invertido": false,
       "enriquecimiento_nuclear": [
         2.978555030218862,
@@ -56,8 +56,8 @@
         0.7999627382618849,
         0.12118190113110704
       ],
-      "ang_hematoxilina_a_ref": 6.442325647411606,
-      "ang_eosina_a_ref": 29.12223671495802,
+      "ang_hematoxilina_a_ref": 6.491495580008013,
+      "ang_eosina_a_ref": 29.051847708618975,
       "orden_invertido": false,
       "enriquecimiento_nuclear": [
         3.4606499164880935,
@@ -82,8 +82,8 @@
         0.8038713369254585,
         0.11410115438639001
       ],
-      "ang_hematoxilina_a_ref": 6.530230761889283,
-      "ang_eosina_a_ref": 29.26419098431591,
+      "ang_hematoxilina_a_ref": 6.583718053579883,
+      "ang_eosina_a_ref": 29.193066362576676,
       "orden_invertido": false,
       "enriquecimiento_nuclear": [
         3.3732384929655974,
@@ -108,8 +108,8 @@
         0.796819236912916,
         0.12732781683699088
       ],
-      "ang_hematoxilina_a_ref": 7.114283259478995,
-      "ang_eosina_a_ref": 28.98716397238109,
+      "ang_hematoxilina_a_ref": 7.15929160053955,
+      "ang_eosina_a_ref": 28.91740147890522,
       "orden_invertido": false,
       "enriquecimiento_nuclear": [
         4.0119277197067245,
@@ -134,8 +134,8 @@
         0.8039328969915561,
         0.11193586752546843
       ],
-      "ang_hematoxilina_a_ref": 8.088701228938922,
-      "ang_eosina_a_ref": 29.37310940119702,
+      "ang_hematoxilina_a_ref": 8.131120765974527,
+      "ang_eosina_a_ref": 29.30189377832867,
       "orden_invertido": false,
       "enriquecimiento_nuclear": [
         3.891702361620567,

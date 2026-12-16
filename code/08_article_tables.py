@@ -570,10 +570,6 @@ def table_resolution(manifest, lamina=None):
           f"{'sigma2/sigma1':>14} {'px':>12}")
     for ds, mpp, ang, ratio, npx in rows:
         print(f"  {ds:11g} {mpp:8.2f} {ang:11.1f}   {ratio:13.3f} {npx:12,d}")
-    print("\n  Separation falling with resolution means that averaging")
-    print("  neighboring compartments brings the two directions together.")
-    print("  Comparing two collections measured at different resolutions")
-    print("  compares sampling scales, not stainings.")
     return rows
 
 
@@ -807,9 +803,6 @@ def table_crossing():
         out[key] = a
         print(f"  against {name:16} {np.round(unit(ref[key]['od']), 4)}"
               f"   {a:6.2f} deg")
-    print("\n  The brown compartment is correctly identified by the")
-    print("  decomposition; what it carries is the color that in a correctly")
-    print("  differentiated trichrome belongs to Biebrich scarlet.")
     return out
 
 
@@ -884,14 +877,6 @@ def table_quantification():
         print("\n  (no nuclei_frac column: validity cannot be checked)")
         return
     from scipy.stats import spearmanr
-    print("\n  collagen against nuclear fraction, per slide (Spearman)")
-    print("    This is the article's only evidence of validity as opposed to")
-    print("    consistency: more collagen with fewer cells is the histological")
-    print("    signature of interstitial fibrosis with tubular atrophy, so the")
-    print("    prediction comes from the pathology and not from the pipeline.")
-    print("    Adjusted: both variables are regressed linearly on the patch's")
-    print("    tissue pixel count and the Spearman correlation is taken between")
-    print("    the residuals.")
     has_tissue = "tissue_px" in rows[0]
     print(f"    {'slide':10} {'rho':>8} {'adjusted':>10}")
     for p in sorted(set(slide_ids)):
@@ -1054,11 +1039,6 @@ def table_nuclei(n, seed):
         print("  adding the nuclear direction as a third vector takes the")
         print(f"  condition number from {filas[0]['cond_two_vectors']:.1f} to "
               f"{min(k3):.0f}-{max(k3):.0f}.")
-        print("  Do not quote those three-vector figures as measurements: they")
-        print("  move by hundreds between seeds, because the matrix is nearly")
-        print("  singular and the smallest singular value is then noise. That")
-        print("  instability is the result. It is why the correction separates")
-        print("  nuclei by concentration and not as a third stain.")
 
     kp = _kpmp_nuclei_rows()
     if kp:
@@ -1071,16 +1051,6 @@ def table_nuclei(n, seed):
               f"  range {a.min():.1f}-{a.max():.1f}")
         print(f"    ratio  median {np.median(r):4.2f}  IQR {qr[0]:.2f}-{qr[1]:.2f}"
               f"  range {r.min():.2f}-{r.max():.2f}")
-        print("  Median and IQR, not the range, are what belongs in the text.")
-        print(f"  The tail to {a.max():.0f} degrees is explained and not noise: in 7 of")
-        print("  the 30 the densest material loads on collagen, i.e. it is")
-        print("  compact collagen and not nuclei, which 02_reference_kpmp.py")
-        print("  reports per slide in nucleos_carga_en.")
-        print("\n  This is the point that is easy to miss: the finding is not a")
-        print("  defect of ANHIR. Clinical trichromes put the nuclei about")
-        print(f"  {np.median(a):.0f} degrees from cytoplasm, still far below the 34 that")
-        print("  separates the two stains; ANHIR is the extreme of the same")
-        print("  phenomenon. Three visible compartments, two color directions.")
     return filas
 
 
