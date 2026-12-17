@@ -13,7 +13,12 @@ The article's tables.
                           the four collections.
     --table per-slide     Table 5: the same comparison with the slide, not the
                           patch, as the unit of analysis, with a bootstrap
-                          interval clustered by slide.
+                          interval clustered by slide, the Hodges-Lehmann shift
+                          with its exact interval, and the difference leaving
+                          one slide out at a time. --per-slide-csv writes the
+                          slide medians (Supplementary Table S2).
+    --table seeds         Table 5 repeated over seeds 0 to --seeds - 1. Not
+                          part of "all".
     --table resolution    Sec. 3.4: one slide measured at three resolutions.
     --table crossing      Sec. 4.4: the anchor collagen direction against the
                           KPMP directions.
@@ -48,6 +53,8 @@ Usage
     python 08_article_tables.py --table all
     python 08_article_tables.py --table separation --n 300 --seed 0
     python 08_article_tables.py --table nuclei --svs /where/the/kpmp/svs/are
+    python 08_article_tables.py --table per-slide --per-slide-csv s2.csv
+    python 08_article_tables.py --table seeds --seeds 10
 """
 import argparse
 import csv
@@ -57,6 +64,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from typing import cast
 
 import numpy as np
 
@@ -354,6 +362,49 @@ def _boot_diff(a, b, n_boot, seed):
     return float(np.median(b) - np.median(a)), np.percentile(d, [2.5, 97.5])
 
 
+def _u_null(m, n):
+    """Exact null distribution of the Mann-Whitney count U for sizes m and n."""
+    from functools import lru_cache
+
+    @lru_cache(None)
+    def f(m, n):
+        if m == 0 or n == 0:
+            return np.ones(1)
+        c = np.zeros(m * n + 1)
+        x = f(m - 1, n)          # the largest value belongs to the first sample
+        c[n:n + len(x)] += x
+        y = f(m, n - 1)          # or to the second
+        c[:len(y)] += y
+        return c
+    c = f(m, n)
+    return c / c.sum()
+
+
+def _hodges_lehmann(a, b, level=0.95):
+    """Shift b - a as the median of all pairwise differences, with the exact
+    distribution-free interval from the Mann-Whitney null.
+
+    Returns the shift, the interval and its achieved coverage.
+    """
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    d = np.sort((b[:, None] - a[None, :]).ravel())
+    cdf = np.cumsum(_u_null(len(a), len(b)))
+    k = int(np.sum(cdf <= (1 - level) / 2))     # P(U <= k - 1) <= alpha / 2
+    k = max(k, 1)
+    cobertura = 1 - 2 * cdf[k - 1]
+    return float(np.median(d)), [float(d[k - 1]), float(d[len(d) - k])], float(cobertura)
+
+
+def _manifest_rows(path):
+    """filename -> (participant, fibrosis band) from the reference manifest."""
+    if not path or not Path(path).exists():
+        return {}
+    with open(path, newline="", encoding="utf-8") as fh:
+        return {r["filename"]: (r.get("participant_id", ""),
+                                r.get("fibrosis_band", ""))
+                for r in csv.DictReader(fh) if r.get("filename")}
+
+
 def table_fit(n, seed, no_overlap=False):
     """Two measures of how well a two-stain model fits the measured OD.
 
@@ -439,17 +490,19 @@ def table_fit(n, seed, no_overlap=False):
 
 
 def table_per_slide(n, seed, manifest, n_boot=5000, by_slide=True,
-                    no_overlap=False, all_slides=False):
+                    no_overlap=False, all_slides=False, csv_out=None,
+                    quiet=False):
     """Table 4 with the slide as the unit of analysis.
 
     One median per slide, the collections compared through those medians, and
-    the interval from resampling slides.
+    the interval from resampling slides. The difference is reference - ANHIR.
     """
-    print("\n" + "=" * 74)
-    print("Table 5  Separation with the slide as the unit of analysis.")
-    print(f"          Patches per slide drawn {'equally' if by_slide else 'from the pooled set'}"
-          f", seed {seed}, {n_boot} bootstrap resamples.")
-    print("=" * 74)
+    print_ = (lambda *a, **k: None) if quiet else print
+    print_("\n" + "=" * 74)
+    print_("Table 5  Separation with the slide as the unit of analysis.")
+    print_(f"          Patches per slide drawn {'equally' if by_slide else 'from the pooled set'}"
+           f", seed {seed}, {n_boot} bootstrap resamples.")
+    print_("=" * 74)
 
     pares = (("trichrome", lambda: angles_kpmp("TRI", n, seed, manifest,
                                                all_slides),
@@ -459,7 +512,8 @@ def table_per_slide(n, seed, manifest, n_boot=5000, by_slide=True,
                                                all_slides),
                            lambda: angles_anhir("HE", n, seed, by_slide,
                                                 no_overlap)))
-    out = {}
+    out, filas = {}, []
+    meta = _manifest_rows(manifest)
     for nombre, f_ref, f_anhir in pares:
         try:
             ref, anh = f_ref(), f_anhir()
@@ -470,21 +524,81 @@ def table_per_slide(n, seed, manifest, n_boot=5000, by_slide=True,
         if not pr or not pa:
             print(f"\n  {nombre}: no valid patches")
             continue
-        print(f"\n  {nombre}: ANHIR, one row per slide")
+        print_(f"\n  {nombre}: ANHIR, one row per slide")
         for k, (med, cnt) in pa.items():
-            print(f"    {k:28} {med:6.2f} deg   {cnt:4d} valid patches")
+            print_(f"    {k:28} {med:6.2f} deg   {cnt:4d} valid patches")
         mr = [v[0] for v in pr.values()]
         ma = [v[0] for v in pa.values()]
-        print(f"    {'KPMP reference':28} {np.median(mr):6.2f} deg   "
-              f"{len(mr)} slides, {sum(v[1] for v in pr.values())} valid patches")
+        print_(f"    {'KPMP reference':28} {np.median(mr):6.2f} deg   "
+               f"{len(mr)} slides, {sum(v[1] for v in pr.values())} valid patches")
         dif, ic = _boot_diff(ma, mr, n_boot, seed)
-        print(f"    difference (reference - ANHIR): {dif:+.2f} deg, "
-              f"95% CI {ic[0]:+.2f} to {ic[1]:+.2f}")
+        print_(f"    difference (reference - ANHIR): {dif:+.2f} deg, "
+               f"95% CI {ic[0]:+.2f} to {ic[1]:+.2f} (slide bootstrap)")
         if ic[0] <= 0 <= ic[1]:
-            print("    The interval includes zero.")
-        out[nombre] = {"anhir": pa, "ref": pr, "diff": dif, "ci": list(ic)}
-    print("\n  Patch-level medians are in Table 4; these are per slide.")
+            print_("    The interval includes zero.")
+        hl, hl_ic, cob = _hodges_lehmann(ma, mr)
+        print_(f"    Hodges-Lehmann shift: {hl:+.2f} deg, exact "
+               f"{100 * cob:.1f}% CI {hl_ic[0]:+.2f} to {hl_ic[1]:+.2f}")
+        sin_a = {k: float(np.median(mr) - np.median([v[0] for j, v in pa.items()
+                                                      if j != k]))
+                 for k in pa}
+        sin_r = [float(np.median(np.delete(mr, i)) - np.median(ma))
+                 for i in range(len(mr))]
+        print_(f"    leaving one ANHIR slide out: {min(sin_a.values()):+.2f} to "
+               f"{max(sin_a.values()):+.2f} deg")
+        for k, d in sin_a.items():
+            print_(f"      without {k:24} {d:+.2f}")
+        print_(f"    leaving one reference slide out: {min(sin_r):+.2f} to "
+               f"{max(sin_r):+.2f} deg")
+        out[nombre] = {"anhir": pa, "ref": pr, "diff": dif, "ci": list(ic),
+                       "hl": hl, "hl_ci": hl_ic, "hl_coverage": cob,
+                       "loo_anhir": sin_a, "loo_ref": [min(sin_r), max(sin_r)]}
+        for k, (med, cnt) in pa.items():
+            filas.append((nombre, "ANHIR", k, "", "", med, cnt))
+        for k, (med, cnt) in pr.items():
+            part, banda = meta.get(k, ("", ""))
+            filas.append((nombre, "KPMP", k, part, banda, med, cnt))
+    print_("\n  Patch-level medians are in Table 4; these are per slide.")
+    if csv_out and filas:
+        with open(csv_out, "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(("stain", "collection", "slide", "participant_id",
+                        "fibrosis_band", "median_deg", "patches"))
+            for r in filas:
+                w.writerow(r[:5] + (f"{r[5]:.2f}", r[6]))
+        print_(f"  wrote {csv_out}")
     return out
+
+
+def table_seeds(n, seeds, manifest, n_boot, by_slide, no_overlap, all_slides):
+    """Table 5 over seeds 0 to seeds - 1: how much the slide-level difference
+    and its intervals depend on which patches were drawn."""
+    print("\n" + "=" * 74)
+    print(f"Table 5 over {seeds} seeds"
+          f"{', non-overlapping ANHIR patches' if no_overlap else ''}.")
+    print("=" * 74)
+    por = {}
+    for s in range(seeds):
+        r = table_per_slide(n, s, manifest, n_boot, by_slide, no_overlap,
+                            all_slides, quiet=True)
+        for nombre, v in r.items():
+            por.setdefault(nombre, []).append((s, v))
+    for nombre, filas in por.items():
+        print(f"\n  {nombre}: reference - ANHIR, deg")
+        print(f"    {'seed':>4} {'diff':>7} {'bootstrap 95% CI':>18} "
+              f"{'HL':>7} {'exact CI':>16}")
+        for s, v in filas:
+            print(f"    {s:4d} {v['diff']:+7.2f} {v['ci'][0]:+8.2f} {v['ci'][1]:+8.2f} "
+                  f"{v['hl']:+7.2f} {v['hl_ci'][0]:+7.2f} {v['hl_ci'][1]:+7.2f}")
+        d = [v["diff"] for _, v in filas]
+        fuera = lambda ic: ic[0] > 0 or ic[1] < 0
+        nb = sum(fuera(v["ci"]) for _, v in filas)
+        nh = sum(fuera(v["hl_ci"]) for _, v in filas)
+        print(f"    difference: median {np.median(d):+.2f}, range "
+              f"{min(d):+.2f} to {max(d):+.2f}")
+        print(f"    interval excludes zero: bootstrap {nb} of {len(filas)}, "
+              f"Hodges-Lehmann {nh} of {len(filas)}")
+    return {k: [v for _, v in f] for k, f in por.items()}
 
 
 def table_separation(n, seed, manifest, no_overlap=False, all_slides=False):
@@ -643,7 +757,7 @@ def table_reference(n_boot=5000, seed=0):
             sel = sep if k is None else sep[[b == k for b in band]]
             print(f"    {k or 'All':8} {sel.size:3d} {np.median(sel):8.1f} "
                   f"{sel.min():7.1f}-{sel.max():.1f}")
-        rho, pv = spearmanr(sep, fib)
+        rho, pv = cast(tuple[float, float], spearmanr(sep, fib))
         print(f"    against fibrosis: Spearman rho = {rho:.2f}, p = {pv:.2f}")
         by_site = {}
         for x, g in zip(sep, site):
@@ -1058,7 +1172,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--table", choices=("reference", "separation", "per-slide",
-                                        "resolution",
+                                        "seeds", "resolution",
                                         "quantification", "nuclei",
                                         "crossing", "fit", "all"),
                     default="all",
@@ -1094,6 +1208,10 @@ def main():
                     default=True,
                     help="in the slide-level table, draw ANHIR patches from "
                          "the pooled set instead of equally per slide")
+    ap.add_argument("--seeds", type=int, default=10,
+                    help="seeds for --table seeds, 0 to N - 1 (default 10)")
+    ap.add_argument("--per-slide-csv",
+                    help="write the slide medians of --table per-slide here")
     ap.add_argument("--json", help="also dump the results to this JSON file")
     args = ap.parse_args()
 
@@ -1115,7 +1233,13 @@ def main():
         res["per_slide"] = table_per_slide(args.n, args.seed, args.manifest,
                                            args.boot, args.by_slide,
                                            args.no_overlap,
-                                           args.all_reference_slides)
+                                           args.all_reference_slides,
+                                           args.per_slide_csv)
+    if args.table == "seeds":
+        globals()["MIN_TISSUE"] = args.min_tissue
+        res["seeds"] = table_seeds(args.n, args.seeds, args.manifest, args.boot,
+                                   args.by_slide, args.no_overlap,
+                                   args.all_reference_slides)
     if args.table in ("fit", "all"):
         res["fit"] = table_fit(args.n, args.seed, args.no_overlap)
     if args.table in ("resolution", "all"):
