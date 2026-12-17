@@ -18,16 +18,15 @@
                          Caption: "Color comparison between H&E slides."
 
   fig6_mas_original_vs_corregido.png  Ten MAS patches spanning the collagen
-                         range, original above and corrected below.
-                         Caption: "Top row: Original MAS patches. Bottom row:
-                         Same patches recolored and normalized."
+                         range and four difficult ones, original above and
+                         recolored below, with slide and a scale bar.
 
   anchors_selection.png  One anchor of each class from each slide, at three
                          times their size (Section 3.5).
 
   anchors_examples.png   The 46 anchors, each in a window of its slide with
-                         the marked region boxed in green. Supplementary
-                         Figure S1.
+                         the marked region boxed in green, grouped by
+                         anatomical type. Supplementary Figure S1.
 
 fig2 reads its two vectors from data/measurements/vectors_mas.json.
 
@@ -71,6 +70,7 @@ _args = _ap.parse_args()
 ARGS = _args
 REGIONS_CSV = _ROOT / "data" / "anchors" / "regions.csv"
 CONCENTRATIONS_CSV = _ROOT / "data" / "measurements" / "collagen_concentration.csv"
+SEVERITY_CSV = _ROOT / "data" / "measurements" / "severity_fibrosis.csv"
 ANHIR = Path(_args.anhir)
 if not ANHIR.exists():
     raise SystemExit(f"Cannot find ANHIR's slides at {ANHIR}\n"
@@ -97,9 +97,12 @@ def imread(ruta):
 
 # --- load the anchor pixels -------------------------------------------------
 regs=defaultdict(list)
+tipo={}                          # (patient, y, x) -> anatomical type
 for ln in open(REGIONS_CSV):
     if ln.startswith(("#","patient")) or not ln.strip(): continue
-    p,l,y,x,h,w=ln.strip().split(","); regs[(p,l)].append((int(y),int(x),int(h),int(w)))
+    campos=ln.strip().split(",")
+    p,l,y,x,h,w=campos[:6]; regs[(p,l)].append((int(y),int(x),int(h),int(w)))
+    tipo[(p,int(y),int(x))]=campos[6] if len(campos)>6 else ""
 px=defaultdict(list)
 # A window around every anchor is kept while the slide is open, for the anchor
 # mosaic at the end. Cropping here costs nothing; reopening five slides of
@@ -314,93 +317,16 @@ for i, (sm, (pat, hue, c_tej, _c_fon)) in enumerate(zip(paneles, datos)):
                 (60, 60, 60) if ok else (120, 120, 120), 1 if not ok else 2)
 
 barra = np.full((76, fig_w, 3), 255, np.uint8)
-cv2.putText(barra, "H&E of the five kidney slides (ANHIR): only kidney_1 is correctly stained",
+cv2.putText(barra, "H&E of the five kidney slides (ANHIR): kidney_2-5 depart in hue from kidney_1",
             (14, 34), cv2.FONT_HERSHEY_SIMPLEX, 0.95, (25, 25, 25), 2)
-cv2.putText(barra, "Median tissue hue in OpenCV units (0-179). The background is neutral in all five, "
-                   "and all were scanned on the same equipment: the shift is from the preparation.",
+cv2.putText(barra, "Median tissue hue in OpenCV units (0-179). The background is neutral in all five; "
+                   "the cause of the shift is unknown.",
             (14, 62), cv2.FONT_HERSHEY_SIMPLEX, 0.58, (110, 110, 110), 1)
 cv2.imwrite(f"{OUT}/fig5_he_comparacion_laminas.png", np.vstack([barra, lienzo]))
 print(f"fig5 -> {OUT}/fig5_he_comparacion_laminas.png")
 for pat, hue, c_tej, c_fon in datos:
     print(f"   {pat}: hue {hue:5.1f} | tissue BGR {c_tej.round(0)} | background BGR {c_fon.round(0)}")
 
-
-# ===== Figure 6: ten MAS patches, original above and corrected below =======
-# The ten were picked by hand, spanning the collagen range (percentiles 2
-# to 99 of the 11,532 patches). Everything downstream of the list is
-# measured, and the labels come from collagen_concentration.csv. Replace the
-# list to show other patches.
-DEMO = [
-    "kidney_2_MAS_y006592_x004224_1.png",   # col 0.059
-    "kidney_2_MAS_y008128_x004800_1.png",   # col 0.080
-    "kidney_1_MAS_y002112_x004288_1.png",   # col 0.093
-    "kidney_3_MAS_y012992_x001664_1.png",   # col 0.108
-    "kidney_2_MAS_y007872_x003136_1.png",   # col 0.124
-    "kidney_3_MAS_y006912_x002112_1.png",   # col 0.142
-    "kidney_4_MAS_y005696_x001728_1.png",   # col 0.165
-    "kidney_5_MAS_y007296_x001024_1.png",   # col 0.196
-    "kidney_5_MAS_y007040_x000960_1.png",   # col 0.233
-    "kidney_4_MAS_y001024_x001856_1.png",   # col 0.292
-]
-LADO = 190          # side of each panel on the figure, in px
-CABEZA, MEDIO = 34, 30     # height of the label band and of the middle caption
-
-import csv as _csv
-_conc = {}
-for _r in _csv.DictReader(open(CONCENTRATIONS_CSV, encoding="utf-8")):
-    _conc[_r["patch"]] = (float(_r["collagen_mean"]), float(_r["nuclei_frac"]))
-
-_falta = [n for n in DEMO
-          if not (CORRECTED / n.split("_MAS_")[0] / "MAS" / n).exists()]
-if _falta:
-    print(f"fig6 -> SKIPPED: {len(_falta)} corrected patches are missing under "
-          f"{CORRECTED}\n        run 06_correct_mas.py first, or pass --corrected")
-else:
-    W = LADO * len(DEMO)
-    tira = np.full((CABEZA + LADO + MEDIO + LADO, W, 3), 255, np.uint8)
-    y_sup = CABEZA
-    y_inf = CABEZA + LADO + MEDIO
-    for i, nombre in enumerate(DEMO):
-        lam = nombre.split("_MAS_")[0]
-        orig = imread(PATCHES / lam / "MAS" / nombre)
-        corr = imread(CORRECTED / lam / "MAS" / nombre)
-        x0 = i * LADO
-        for y, im in ((y_sup, orig), (y_inf, corr)):
-            tira[y:y + LADO, x0:x0 + LADO] = cv2.resize(
-                im, (LADO, LADO), interpolation=cv2.INTER_AREA)
-        col, nuc = _conc[nombre]
-        cv2.putText(tira, f"{lam}  col={col:.3f}", (x0 + 4, 14),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.37, (25, 25, 25), 1, cv2.LINE_AA)
-        cv2.putText(tira, f"nuclei={nuc * 100:.0f}%", (x0 + 4, 28),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.37, (110, 110, 110), 1, cv2.LINE_AA)
-    cv2.putText(tira, "Below: recolored to conventional Masson "
-                      "(collagen blue, cytoplasm red, nuclei violet)",
-                (4, CABEZA + LADO + 21), cv2.FONT_HERSHEY_SIMPLEX, 0.58,
-                (25, 25, 25), 1, cv2.LINE_AA)
-    cv2.imwrite(f"{OUT}/fig6_mas_original_vs_corregido.png", tira)
-    print(f"fig6 -> {OUT}/fig6_mas_original_vs_corregido.png   "
-          f"{len(DEMO)} patches, collagen {_conc[DEMO[0]][0]:.3f}..{_conc[DEMO[-1]][0]:.3f}, "
-          f"{tira.shape[1]}x{tira.shape[0]} px")
-
-
-# ===== Figure 7: the 46 anchors ============================================
-# One window per anchor, read from data/anchors/regions.csv, with the marked
-# region boxed in green and its surroundings left in as context.
-#
-# No hue is printed under each panel: OpenCV's hue wraps at 180, so the same
-# collagen brown reads as 6 on one anchor and 171 on the next.
-#
-# Twelve columns because the figure spans both columns of the article: at
-# \textwidth each panel is ~1.45 cm, against ~0.93 cm in one column.
-COLS = 12
-CAB, BANDA = 19, 34        # label band above each panel, section title band
-VERDE = (60, 200, 60)
-
-def _banda(texto, ancho, alto=BANDA, escala=0.6, grosor=1, color=(25, 25, 25)):
-    b = np.full((alto, ancho, 3), 255, np.uint8)
-    cv2.putText(b, texto, (6, alto - 11), cv2.FONT_HERSHEY_SIMPLEX, escala,
-                color, grosor, cv2.LINE_AA)
-    return b
 
 def _barra_escala(panel, px_bar, etiqueta):
     """Draws a scale bar in the lower right corner, in place."""
@@ -429,10 +355,138 @@ else:
     BAR_TXT = "50 px"
 print(f"scale bar: {BAR_TXT} = {BAR_PX:.1f} px of the patch")
 
+
+# ===== Figure 6: ten MAS patches, original above and corrected below =======
+# The ten were picked by hand, spanning the collagen range (percentiles 2
+# to 99 of the 11,532 patches). Everything downstream of the list is
+# measured, and the labels come from collagen_concentration.csv. Replace the
+# list to show other patches.
+DEMO = [
+    "kidney_2_MAS_y006592_x004224_1.png",   # col 0.059
+    "kidney_2_MAS_y008128_x004800_1.png",   # col 0.080
+    "kidney_1_MAS_y002112_x004288_1.png",   # col 0.093
+    "kidney_3_MAS_y012992_x001664_1.png",   # col 0.108
+    "kidney_2_MAS_y007872_x003136_1.png",   # col 0.124
+    "kidney_3_MAS_y006912_x002112_1.png",   # col 0.142
+    "kidney_4_MAS_y005696_x001728_1.png",   # col 0.165
+    "kidney_5_MAS_y007296_x001024_1.png",   # col 0.196
+    "kidney_5_MAS_y007040_x000960_1.png",   # col 0.233
+    "kidney_4_MAS_y001024_x001856_1.png",   # col 0.292
+]
+# Four difficult cases: the two patches with the highest
+# nuclear fraction, where dense nuclei sit next to the brown, and the two
+# with the most capsule among those left out of the severity axis.
+DIFICILES = []
+LADO = 190          # side of each panel on the figure, in px
+PATCH_PX = 256      # side of a patch, in px at 25% of the release
+CABEZA, MEDIO = 34, 30     # height of the label band and of the middle caption
+
+import csv as _csv
+_conc = {}
+for _r in _csv.DictReader(open(CONCENTRATIONS_CSV, encoding="utf-8")):
+    _conc[_r["patch"]] = (float(_r["collagen_mean"]), float(_r["nuclei_frac"]))
+
+def _existe(n):
+    return (CORRECTED / n.split("_MAS_")[0] / "MAS" / n).exists()
+
+if not DIFICILES and SEVERITY_CSV.exists():
+    _sev = [r for r in _csv.DictReader(open(SEVERITY_CSV, encoding="utf-8"))
+            if _existe(r["patch"])]
+    _nuc = sorted(_sev, key=lambda r: -float(r["nuclei_frac"]))[:2]
+    _cap = sorted([r for r in _sev
+                   if r["excluir_severidad"].strip().lower() == "true"],
+                  key=lambda r: -float(r["capsula_solape"] or 0))[:2]
+    DIFICILES = [r["patch"] for r in _nuc + _cap]
+    print("fig6: difficult cases picked by rule (pin them in DIFICILES):")
+    for n in DIFICILES:
+        print(f"        \"{n}\",")
+
+def _tira(nombres, ancho, titulo):
+    """Labels, originals, caption and recolored, one column per patch."""
+    tira = np.full((CABEZA + LADO + MEDIO + LADO, ancho, 3), 255, np.uint8)
+    y_sup = CABEZA
+    y_inf = CABEZA + LADO + MEDIO
+    for i, nombre in enumerate(nombres):
+        lam = nombre.split("_MAS_")[0]
+        orig = imread(PATCHES / lam / "MAS" / nombre)
+        corr = imread(CORRECTED / lam / "MAS" / nombre)
+        x0 = i * LADO
+        for y, im in ((y_sup, orig), (y_inf, corr)):
+            panel = cv2.resize(im, (LADO, LADO), interpolation=cv2.INTER_AREA)
+            if i == 0:
+                _barra_escala(panel, BAR_PX * LADO / PATCH_PX, BAR_TXT)
+            tira[y:y + LADO, x0:x0 + LADO] = panel
+        col, nuc = _conc[nombre]
+        cv2.putText(tira, f"{lam}  col={col:.3f}", (x0 + 4, 14),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.37, (25, 25, 25), 1, cv2.LINE_AA)
+        cv2.putText(tira, f"nuclei={nuc * 100:.0f}%", (x0 + 4, 28),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.37, (110, 110, 110), 1, cv2.LINE_AA)
+    cv2.putText(tira, titulo, (4, CABEZA + LADO + 21), cv2.FONT_HERSHEY_SIMPLEX,
+                0.52, (25, 25, 25), 1, cv2.LINE_AA)
+    return tira
+
+_falta = [n for n in DEMO + DIFICILES if not _existe(n)]
+if _falta:
+    print(f"fig6 -> SKIPPED: {len(_falta)} corrected patches are missing under "
+          f"{CORRECTED}\n        run 06_correct_mas.py first, or pass --corrected")
+else:
+    W = LADO * len(DEMO)
+    partes: list[np.ndarray] = [_tira(DEMO, W,"Above: original. Below: recolored output, target "
+                             "vectors from the KPMP reference. Across the "
+                             "collagen range.")]
+    if DIFICILES:
+        partes.append(np.full((12, W, 3), 255, np.uint8))
+        partes.append(_tira(DIFICILES, W, "Difficult cases: highest nuclear "
+                                          "fraction (left), capsule remnant "
+                                          "(right)."))
+    tira = np.vstack(partes)
+    cv2.imwrite(f"{OUT}/fig6_mas_original_vs_corregido.png", tira)
+    print(f"fig6 -> {OUT}/fig6_mas_original_vs_corregido.png   "
+          f"{len(DEMO)} + {len(DIFICILES)} patches, bar {BAR_TXT}, "
+          f"{tira.shape[1]}x{tira.shape[0]} px")
+
+
+# ===== Figure 7: the 46 anchors ============================================
+# One window per anchor, read from data/anchors/regions.csv, with the marked
+# region boxed in green and its surroundings left in as context.
+#
+# No hue is printed under each panel: OpenCV's hue wraps at 180, so the same
+# collagen brown reads as 6 on one anchor and 171 on the next.
+#
+# Twelve columns because the figure spans both columns of the article: at
+# \textwidth each panel is ~1.45 cm, against ~0.93 cm in one column.
+COLS = 12
+CAB, BANDA = 19, 34        # label band above each panel, section title band
+VERDE = (60, 200, 60)
+
+def _banda(texto, ancho, alto=BANDA, escala=0.6, grosor=1, color=(25, 25, 25)):
+    b = np.full((alto, ancho, 3), 255, np.uint8)
+    cv2.putText(b, texto, (6, alto - 11), cv2.FONT_HERSHEY_SIMPLEX, escala,
+                color, grosor, cv2.LINE_AA)
+    return b
+
+
+
 ANCHO = COLS * VENTANA
 bloques, seleccion = [], []
-for lab, titulo in (("colageno", "Collagen"), ("citoplasma", "Cytoplasm")):
-    grupo = [a for a in anclas if a[1] == lab]
+# Grouped by anatomical type, from the type column of regions.csv.
+GRUPOS = (("colageno", "capsule", "Collagen, renal capsule"),
+          ("colageno", "septum", "Collagen, interstitial septa"),
+          ("colageno", "vessel_bowman", "Collagen, vessel wall or Bowman's capsule"),
+          ("citoplasma", "tubule", "Cytoplasm, tubular epithelium"))
+_conocidos = {(lab, tp) for lab, tp, _ in GRUPOS}
+_sin = [a for a in anclas
+        if (a[1], tipo.get((a[0], a[2], a[3]), "")) not in _conocidos]
+if _sin:
+    GRUPOS += tuple((lab, None, f"{t}, no type")
+                    for lab, t in (("colageno", "Collagen"),
+                                   ("citoplasma", "Cytoplasm"))
+                    if any(a[1] == lab for a in _sin))
+for lab, tp, titulo in GRUPOS:
+    grupo = [a for a in anclas if a[1] == lab and
+             (tipo.get((a[0], a[2], a[3]), "") == tp if tp else a in _sin)]
+    if not grupo:
+        continue
     grupo.sort(key=lambda a: (a[0], a[2]))          # by slide, then by y
     bloques.append(_banda(f"{titulo}  --  {len(grupo)} anchors on Masson "
                           f"trichrome, {VENTANA}x{VENTANA} px window at 25% of "
@@ -450,7 +504,10 @@ for lab, titulo in (("colageno", "Collagen"), ("citoplasma", "Cytoplasm")):
                         (x0 + 4, 13), cv2.FONT_HERSHEY_SIMPLEX, 0.36,
                         (60, 60, 60), 1, cv2.LINE_AA)
         bloques.append(fila)
-    # One anchor per slide, for the enlarged figure written below.
+
+# One anchor of each class per slide, for the enlarged figure written below.
+for lab, titulo in (("colageno", "Collagen"), ("citoplasma", "Cytoplasm")):
+    grupo = sorted((a for a in anclas if a[1] == lab), key=lambda a: (a[0], a[2]))
     vistos = set()
     for a in grupo:
         if a[0] not in vistos:

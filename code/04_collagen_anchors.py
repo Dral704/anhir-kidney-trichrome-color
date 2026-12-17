@@ -49,6 +49,12 @@ Workflow (written for SSH, with no interactive viewer)
 
        python 04_collagen_anchors.py --regions ../data/anchors/regions.csv
 
+5. The anchor basis by anatomical type, and how much it moves when the
+   anchors are resampled (Sec. 4.4 and 4.7):
+
+       python 04_collagen_anchors.py --regions ../data/anchors/regions.csv \
+           --by-type
+
 Output
 ------
   data/anchors/overview_<patient>.png            overview with grid
@@ -71,6 +77,11 @@ import numpy as np
 _ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SRC = _ROOT / "ANHIR" / "dataset_medium"   # not shipped; see README
 DEFAULT_OUT = _ROOT / "data" / "anchors"
+REF_KPMP = _ROOT / "data" / "kpmp" / "reference_kpmp.json"
+# The basis 06_correct_mas.py deconvolves with: the mean optical density of
+# the pixels of all the anchors of each class, pooled over the five slides.
+V_COLLAGEN = np.array([0.307, 0.645, 0.700])
+V_CYTO = np.array([0.488, 0.818, 0.305])
 SCALE_DIR = "scale-25pc"
 
 PATIENTS = ["kidney_1", "kidney_2", "kidney_3", "kidney_4", "kidney_5"]
@@ -293,7 +304,8 @@ def read_regions(path):
             rows.append({"patient": r["patient"].strip(),
                          "label": r["label"].strip().lower(),
                          "y": int(r["y"]), "x": int(r["x"]),
-                         "h": int(r["h"]), "w": int(r["w"])})
+                         "h": int(r["h"]), "w": int(r["w"]),
+                         "type": (r.get("type") or "").strip()})
         except ValueError:
             print(f"  [warning] row {n} has non-numeric values, skipped",
                   file=sys.stderr)
@@ -392,6 +404,95 @@ def analyze_patient(img, patient, regs, out_dir, save):
     return res
 
 
+def by_type(regions, src, stain, n_boot=2000, seed=0):
+    """The anchor directions by anatomical type, and the basis resampled.
+
+    Each anchor is reduced to the sum of its pixels' optical density and its
+    pixel count, the direction of any set of anchors is the normalized sum,
+    the same pooled mean that gives the basis of 06_correct_mas.py. Three
+    angles are then recomputed with the anchors resampled within each class,
+    and leaving out the anchors of one slide at a time: collagen against
+    cytoplasm, and collagen against the KPMP cytoplasm and collagen.
+    """
+    import json
+    if not REF_KPMP.exists():
+        sys.exit(f"Missing {REF_KPMP}; run 02_reference_kpmp.py")
+    with open(REF_KPMP, encoding="utf-8") as fh:
+        ref = json.load(fh)["referencia"]["TRI"]
+    k_cyt = np.asarray(ref["citoplasma"]["od"], float)
+    k_col = np.asarray(ref["colageno"]["od"], float)
+
+    anclas = []                    # (patient, label, type, OD sum, px)
+    by_pat = defaultdict(list)
+    for r in regions:
+        by_pat[r["patient"]].append(r)
+    for pat, regs in by_pat.items():
+        img = load(src, pat, stain)
+        if img is None:
+            continue
+        for r in regs:
+            crop = img[r["y"]:r["y"] + r["h"], r["x"]:r["x"] + r["w"]]
+            if crop.size == 0:
+                continue
+            od = to_od(crop.reshape(-1, 3)[:, ::-1])
+            anclas.append((pat, r["label"], r["type"] or "?", od.sum(axis=0),
+                           od.shape[0]))
+        del img
+    if not anclas:
+        sys.exit("No anchor could be read.")
+
+    def unit(v):
+        return v / np.linalg.norm(v)
+
+    def direc(sel):
+        return unit(np.sum([a[3] for a in sel], axis=0))
+
+    col = [a for a in anclas if a[1] == POS]
+    cyt = [a for a in anclas if a[1] == NEG]
+    v_col, v_cyt = direc(col), direc(cyt)
+    print("\n" + "=" * 72)
+    print("Anchor basis by anatomical type")
+    print("=" * 72)
+    print(f"  pooled collagen {fmt(v_col)}, {angle(v_col, V_COLLAGEN):.2f} deg "
+          f"from the basis of 06_correct_mas.py")
+    print(f"  pooled cytoplasm {fmt(v_cyt)}, {angle(v_cyt, V_CYTO):.2f} deg "
+          f"from the basis of 06_correct_mas.py")
+    print(f"\n  {'type':14} {'anchors':>7} {'px':>7}  {'vs pooled':>9} "
+          f"{'vs KPMP cyt':>11} {'vs KPMP col':>11}")
+    tipos = sorted({a[2] for a in anclas},
+                   key=lambda s: (s == "tubule", s))
+    for tp in tipos:
+        sel = [a for a in anclas if a[2] == tp]
+        v = direc(sel)
+        base = v_cyt if sel[0][1] == NEG else v_col
+        print(f"  {tp:14} {len(sel):7d} {sum(a[4] for a in sel):7d}  "
+              f"{angle(v, base):8.1f}d {angle(v, k_cyt):10.1f}d "
+              f"{angle(v, k_col):10.1f}d")
+
+    def tres(c, y):
+        a, b = direc(c), direc(y)
+        return angle(a, b), angle(a, k_cyt), angle(a, k_col)
+
+    nombres = ("collagen vs cytoplasm", "collagen vs KPMP cytoplasm",
+               "collagen vs KPMP collagen")
+    obs = tres(col, cyt)
+    rng = np.random.default_rng(seed)
+    boot = np.array([tres([col[i] for i in rng.integers(0, len(col), len(col))],
+                          [cyt[i] for i in rng.integers(0, len(cyt), len(cyt))])
+                     for _ in range(n_boot)])
+    pats = sorted({a[0] for a in anclas})
+    loo = np.array([tres([a for a in col if a[0] != p] or col,
+                         [a for a in cyt if a[0] != p] or cyt) for p in pats])
+    print(f"\n  resampling the anchors within each class, {n_boot} times, "
+          f"and leaving out one slide's anchors")
+    print(f"  {'angle':28} {'observed':>9} {'95% interval':>16} {'one slide out':>16}")
+    for j, nm in enumerate(nombres):
+        lo, hi = np.percentile(boot[:, j], [2.5, 97.5])
+        print(f"  {nm:28} {obs[j]:8.1f}d {lo:7.1f} - {hi:5.1f}d "
+              f"{loo[:, j].min():7.1f} - {loo[:, j].max():5.1f}d")
+    return {"obs": obs, "boot": boot, "loo": dict(zip(pats, loo.tolist()))}
+
+
 def verdict(od_angle, auc_color, auc_channel):
     if od_angle < 5:
         return ("B", "NOT SEPARABLE",
@@ -449,6 +550,11 @@ def main():
     ap.add_argument("--make-template", action="store_true",
                     help="write a template regions CSV and exit")
     ap.add_argument("--no-crops", dest="save", action="store_false", default=True)
+    ap.add_argument("--by-type", action="store_true",
+                    help="with --regions: the anchor directions by anatomical "
+                         "type, and the basis with the anchors resampled")
+    ap.add_argument("--boot", type=int, default=2000,
+                    help="resamples for --by-type (default 2000)")
     args = ap.parse_args()
 
     out_dir = Path(args.out)
@@ -482,6 +588,11 @@ def main():
     regions = read_regions(args.regions)
     if not regions:
         sys.exit(f"{args.regions} has no valid regions.")
+
+    if args.by_type:
+        by_type([r for r in regions if r["patient"] in args.patients],
+                args.src, args.stain, args.boot)
+        return
 
     by_pat = defaultdict(list)
     for r in regions:
