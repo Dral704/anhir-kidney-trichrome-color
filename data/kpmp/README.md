@@ -36,7 +36,8 @@ the identifier.
 | `participant_id` | KPMP participant, the key for searching the repository |
 | `recruitment_site` | the first two digits of the participant id; 10 of KPMP's 13 sites are represented |
 | `fibrosis_pct`, `fibrosis_band` | interstitial cortical fibrosis as graded by the KPMP pathologists, and the band it falls in |
-| `tubular_atrophy_pct`, `cortex_pct`, `focality`, `consensus_needed` | descriptors retained as extra metadata; not used to select, and no analysis is conditioned on them |
+| `cortex_pct` | share of the biopsy that is cortex; the five of each band were drawn from participants with at least 50 % |
+| `tubular_atrophy_pct`, `focality`, `consensus_needed` | descriptors retained as extra metadata; not used to select, and no analysis is conditioned on them |
 | `stain` | `TRI` for Masson trichrome, `HE` for hematoxylin and eosin |
 | `package_id` | KPMP's *Internal Package ID* |
 | `filename` | the exact file name in the repository |
@@ -46,7 +47,8 @@ the identifier.
 
 They are a subsample of a 417-participant frame, stratified by fibrosis grade:
 **five participants in each of six bands** (0--4, 5--9, 10--24, 25--49, 50--74
-and 75--100 %). The realized subsample spans 10 of the 13 recruitment sites
+and 75--100 %), drawn at random within each band from the participants whose
+biopsy is at least half cortex. The realized subsample spans 10 of the 13 recruitment sites
 and fibrosis grades from 0 to 90 %, median 22.5 %.
 
 The frame itself is `kpmp_cohort.csv`, here, so the selection can be audited

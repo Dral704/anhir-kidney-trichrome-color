@@ -165,6 +165,10 @@ def verify(long_rows, cohort_rows):
        "  ".join(f"{b}:{per_band.get(b, 0)}" for b in
                  (f"{lo}-{hi}" for lo, hi in BANDS)))
 
+    low = [r["participant_id"] for r in tri if float(r["cortex_pct"]) < 50]
+    ok(not low, "every participant has cortex in at least half of the biopsy",
+       f"below 50 %: {low}" if low else "")
+
     # --- drawn from the frame, not from outside it --------------------------
     frame = {r["participant_id"] for r in cohort_rows}
     outside = [p for p in participants if p not in frame]

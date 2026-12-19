@@ -21,6 +21,7 @@ predicts.
 
 ```
 code/
+  00_image_metadata.py          EXIF, ICC and chroma subsampling of the ANHIR files
   01_patch_anhir.py             ANHIR -> 256 px patches
   02_reference_kpmp.py          60 KPMP slides -> the chromatic reference
   02a_reference_manifest.py     declares and checks the 60 reference images
@@ -76,8 +77,10 @@ seed is 0 unless stated. "Needs" says which source images must be in place
 | Table 3 | `python code/08_article_tables.py --table fit` | ANHIR patches |
 | Sec. 3.4, resolution | `python code/08_article_tables.py --table resolution` | KPMP |
 | Table 4 | `python code/08_article_tables.py --table separation` | both |
-| Table 5 | `python code/08_article_tables.py --table per-slide` | both |
-| Sec. 4.2, robustness | the two rows above with `--no-overlap` and with `--seed 1` | both |
+| Table 5, Sec. 4.2 slide level, Supplementary Table S2 | `python code/08_article_tables.py --table per-slide --per-slide-csv data/kpmp/per_slide_medians.csv` | both |
+| Sec. 4.2, robustness over 20 draws | `python code/08_article_tables.py --table seeds`, with and without `--no-overlap` | both |
+| Sec. 4.2, 60 patches per reference slide | `python code/08_article_tables.py --table per-slide --n 1800` | both |
+| Sec. 4.2, patch level under other draws | `python code/08_article_tables.py --table separation`, with `--seed 1` and with `--no-overlap` | both |
 | Sec. 4.2, whole-slide separation | `python code/03_separability_macenko.py` | ANHIR |
 | Table 6, Sec. 4.3 metadata | `python code/00_image_metadata.py --csv data/measurements/anhir_metadata.csv` and `python code/05_hue_by_provider.py --stains HE --out data/measurements/hue_anhir_he.csv` | ANHIR |
 | Sec. 4.3, H&E directions | `python code/07_normalize_he.py` | ANHIR patches |
@@ -85,8 +88,9 @@ seed is 0 unless stated. "Needs" says which source images must be in place
 | Table 7 | `python code/05_hue_by_provider.py --out data/measurements/hue_anhir_all.csv` | ANHIR |
 | Table 8 | `python code/08_article_tables.py --table nuclei` | ANHIR patches |
 | Table 9, anchor vectors | `python code/04_collagen_anchors.py --regions data/anchors/regions.csv` | ANHIR |
+| Sec. 4.4 and 4.7, anchors by type and resampled basis | the row above with `--by-type` | ANHIR |
 | Sec. 4.8 | `python code/08_article_tables.py --table quantification` | – |
-| Figures | `python code/09_figures.py` | ANHIR, patches |
+| Figures and Supplementary Figure S1 | `python code/09_figures.py` | ANHIR, patches |
 
 ## Source images not included
 
