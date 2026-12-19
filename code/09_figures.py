@@ -376,7 +376,12 @@ DEMO = [
 # Four difficult cases: the two patches with the highest
 # nuclear fraction, where dense nuclei sit next to the brown, and the two
 # with the most capsule among those left out of the severity axis.
-DIFICILES = []
+DIFICILES = [
+    "kidney_5_MAS_y002304_x001408_1.png",   # nuclei 44%
+    "kidney_4_MAS_y012288_x002240_1.png",   # nuclei 43%
+    "kidney_1_MAS_y011264_x001984_1.png",   # capsule remnant
+    "kidney_1_MAS_y013184_x001856_1.png",   # capsule remnant
+]
 LADO = 190          # side of each panel on the figure, in px
 PATCH_PX = 256      # side of a patch, in px at 25% of the release
 CABEZA, MEDIO = 34, 30     # height of the label band and of the middle caption
