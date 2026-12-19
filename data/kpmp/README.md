@@ -77,10 +77,9 @@ for them. Of 426 participants with a descriptor row, 7 were excluded for a
 non-numeric fibrosis field and 2 more because no whole-slide image of any kind
 was listed, leaving 417.
 
-This manifest lists what was measured, section by section. For a chromatic
-reference the individual section is interchangeable, so the rows are kept as
-they are rather than reconciled against any rule for picking one section per
-participant.
+This manifest lists what was measured, section by section. Each participant
+contributes the largest section of each stain, the same rule as in the frame,
+and `02a_reference_manifest.py` checks it.
 
 ## Citing these data
 
