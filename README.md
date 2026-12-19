@@ -111,8 +111,10 @@ Python 3.14 with `numpy`, `opencv-python-headless`, `matplotlib`, `scipy` and
 scripts already set `Image.MAX_IMAGE_PIXELS = None`.
 
 Reading KPMP's `.svs` slides additionally needs `openslide-python`, and that
-wheel is a binding to the OpenSlide C library, which pip does not install
-(`apt-get install openslide-tools`, or `brew install openslide`). Only
+wheel is a binding to the OpenSlide C library. `pip install -r requirements.txt`
+installs it from `openslide-bin`, a self-contained build for Linux, macOS and
+Windows that `openslide-python` 1.4 or later finds by itself. Without pip, use
+`apt-get install openslide-tools` or `brew install openslide`. Only
 `02_reference_kpmp.py` and the KPMP rows of `08_article_tables.py` use it.
 Without it they say so and skip those rows, and everything that runs on the
 data committed here keeps working.
