@@ -825,44 +825,6 @@ def _axis_excluded_patches():
                 in ("true", "1", "yes")}
 
 
-def _rescale_by_percentile(v, groups, pct=99.0):
-    """One scalar per group, so that the percentile `pct` of every group lands
-    on the pooled median of those percentiles. 06_correct_mas.py does the same
-    on pixel concentrations; here it acts on patch means. Returns a copy; the input is not touched."""
-    keys = sorted(set(groups))
-    p = {k: float(np.percentile(v[groups == k], pct)) for k in keys}
-    dest = float(np.median([p[k] for k in keys]))
-    out = v.astype(float).copy()
-    for k in keys:
-        if p[k] > 0:
-            out[groups == k] *= dest / p[k]
-    return out
-
-
-def _permutation_floor(values, groups, pct=99.0, n_perm=200, seed=0):
-    """How much explained variance the rescaling leaves when there is nothing
-    real to leave.
-
-    The drop from 0.441 to 0.061 invites the obvious objection: a per-slide
-    multiplicative factor chosen to align a high percentile removes the
-    between-slide component by construction, so of course it falls. This
-    measures the floor of that construction. Slide labels are permuted, which
-    destroys any genuine between-slide structure while preserving the pooled
-    distribution, and the same rescaling is applied to patch means. What comes out is
-    what the procedure yields on data with no slide effect at all.
-
-    The observed value is meaningful to the extent that it sits above this.
-    """
-    v = np.asarray(values, float)
-    g = np.asarray(groups)
-    rng = np.random.default_rng(seed)
-    out = []
-    for _ in range(n_perm):
-        gp = rng.permutation(g)
-        out.append(_variance_explained(_rescale_by_percentile(v, gp, pct), gp))
-    return np.array(out)
-
-
 def table_crossing():
     """Sec. 4.4: the angle between ANHIR's anchor collagen and KPMP's vectors.
 
@@ -955,26 +917,6 @@ def table_quantification():
         print(f"    {label:44} {len(subset):7,d} {b:8.3f} {r:11.3f}")
     print("\n    With n = 11,532, as the article declares, the figures are")
     print("    0.441 -> 0.061; the severity-axis row gives 0.454 -> 0.066.")
-
-    # The floor of the procedure. See _permutation_floor: without this the
-    # drop cannot be told apart from an arithmetic consequence of rescaling.
-    if has_rescaled:
-        piso = _permutation_floor(
-            np.array([float(f["collagen_mean"]) for f in rows]),
-            np.array([f["patient"] for f in rows]))
-        obs = _variance_explained([float(f[col]) for f in rows],
-                                  [f["patient"] for f in rows])
-        print("\n  floor of the rescaling, from 200 permutations of the slide")
-        print("  labels: the same factor applied where no slide effect exists")
-        print(f"    permuted  {piso.mean():.4f}   "
-              f"(p5-p95 {np.percentile(piso, 5):.4f}-"
-              f"{np.percentile(piso, 95):.4f})")
-        print(f"    observed  {obs:.4f}   "
-              f"= {obs / max(piso.mean(), 1e-9):.0f}x the floor")
-        print("    What this does NOT say is that the between-slide variance")
-        print("    removed was artifactual: slides that differ in fibrosis")
-        print("    should differ in concentration, and this cannot separate")
-        print("    the two.")
 
     slide_ids = [f["patient"] for f in rows]
 

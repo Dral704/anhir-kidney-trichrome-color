@@ -458,9 +458,9 @@ else:
 # No hue is printed under each panel: OpenCV's hue wraps at 180, so the same
 # collagen brown reads as 6 on one anchor and 171 on the next.
 #
-# Twelve columns because the figure spans both columns of the article: at
-# \textwidth each panel is ~1.45 cm, against ~0.93 cm in one column.
-COLS = 12
+# Seven columns: the montage fills a supplementary page of its own, and with
+# its caption on the same page each panel is ~2.1 cm.
+COLS = 7
 CAB, BANDA = 19, 34        # label band above each panel, section title band
 VERDE = (60, 200, 60)
 
@@ -493,10 +493,7 @@ for lab, tp, titulo in GRUPOS:
     if not grupo:
         continue
     grupo.sort(key=lambda a: (a[0], a[2]))          # by slide, then by y
-    bloques.append(_banda(f"{titulo}  --  {len(grupo)} anchors on Masson "
-                          f"trichrome, {VENTANA}x{VENTANA} px window at 25% of "
-                          f"the ANHIR release, marked region in green, "
-                          f"bar {BAR_TXT}", ANCHO))
+    bloques.append(_banda(f"{titulo} ({len(grupo)})", ANCHO))
     for i0 in range(0, len(grupo), COLS):
         fila = np.full((CAB + VENTANA, ANCHO, 3), 255, np.uint8)
         for j, (pat, _l, y, x, crop, (dx, dy, w, h)) in enumerate(grupo[i0:i0 + COLS]):

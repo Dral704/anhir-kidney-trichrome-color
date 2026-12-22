@@ -3,12 +3,10 @@
 ANHIR's MAS patches re-expressed as a conventional Masson trichrome, and the
 collagen concentration measured. (Sec. 3.3, Sec. 3.6, Sec. 4.8)
 
-Each patch is deconvolved with the measured slide directions and recomposed
-with conventional trichrome targets:
-
-  collagen   -> aniline blue
-  cytoplasm  -> Biebrich scarlet
-  nuclei     -> dark violet
+Each patch is deconvolved with the anchor basis (V_COLLAGEN and V_CYTO below,
+from 04_collagen_anchors.py) and recomposed with the collagen, cytoplasm and
+nuclear target vectors measured on the KPMP reference
+(data/kpmp/reference_kpmp.json).
 
 The two compartments are separated by different mechanisms. Collagen has a
 spectral direction of its own and is separated by deconvolution. Nuclei share
