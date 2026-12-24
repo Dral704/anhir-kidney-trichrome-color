@@ -11,7 +11,9 @@ Processing steps
 1. Walks kidney_1..kidney_5 / scale-25pc / {HE,MAS}.jpg
 2. Cuts 256x256 patches with 192 px overlap (stride = 64)
 3. Discards background patches (per-slide Otsu threshold; see --filter)
-4. Names the patches with the label convention UMDST expects:
+4. Leaves out the renal-capsule patches listed in
+   data/anchors/removed_patches_*.csv (531 in MAS, 460 in H&E)
+5. Names the patches with the label convention UMDST expects:
       <base>_<label>.png   with label 0=HE, 1=MAS, 2=PAS, 3=PASM
 
 Modifications
@@ -38,10 +40,9 @@ Notes
 - At a 64 px stride, neighboring patches share about 75 % of their content:
   they are not independent samples, which is why p-values over these patches
   mean little.
-- The patch counts used later include two rounds of manual capsule-patch
-  removal (531 in MAS, 460 in H&E); the registry is in
-  data/anchors/removed_patches_*.csv. A fresh run of this script regenerates
-  those patches, so its counts come out higher.
+- The article uses 11,532 MAS and 10,880 H&E patches, the counts after the
+  capsule patches are left out. --keep-capsule keeps them, for 12,063 and
+  11,340.
 
 Usage
 -----
@@ -57,6 +58,7 @@ mask and int32 integral image; for kidney_1/HE that is about 900 MB per worker,
 """
 
 import argparse
+import csv
 import sys
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
@@ -71,6 +73,7 @@ import numpy as np
 _ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SRC = _ROOT / "ANHIR" / "dataset_medium"   # not shipped; see README
 DEFAULT_DST = _ROOT / "patches" / "original"
+ANCHORS = _ROOT / "data" / "anchors"               # capsule-patch registry
 
 PATCH = 256
 OVERLAP = 192           # -> stride = PATCH - OVERLAP = 64
@@ -128,6 +131,15 @@ def otsu_tissue_mask(img_bgr):
     return (gray < thr).astype(np.uint8), thr
 
 
+def capsule_patches(stain):
+    """Names of the capsule patches left out of a stain, from the registry."""
+    path = ANCHORS / f"removed_patches_{stain.lower()}_capsule.csv"
+    if not path.exists():
+        return frozenset()
+    with open(path, newline="", encoding="utf-8-sig") as fh:
+        return frozenset(r["parche"] for r in csv.DictReader(fh))
+
+
 def iter_patch_coords(h, w, patch=PATCH, stride=PATCH - OVERLAP):
     """(y, x) coordinates of the patch grid."""
     for y in range(0, h - patch + 1, stride):
@@ -140,16 +152,17 @@ def iter_patch_coords(h, w, patch=PATCH, stride=PATCH - OVERLAP):
 # ----------------------------------------------------------------------------
 def process_slide(args):
     (src_path, out_dir, patient, stain, label, patch, stride,
-     sat_threshold, dry_run, filter_mode, min_tissue) = args
+     sat_threshold, dry_run, filter_mode, min_tissue, capsule) = args
 
     img = cv2.imread(str(src_path), cv2.IMREAD_COLOR)
     if img is None:
         return {"slide": str(src_path), "error": "no se pudo leer", "kept": 0,
-                "total": 0, "thr": None}
+                "total": 0, "capsule": 0, "thr": None}
 
     h, w = img.shape[:2]
     kept = 0
     total = 0
+    n_capsule = 0
     thr = None
     integral = None
 
@@ -177,21 +190,27 @@ def process_slide(args):
             if not is_tissue(patch_img, sat_threshold):
                 continue
 
-        kept += 1
         name = f"{patient}_{stain}_y{y:06d}_x{x:06d}_{label}.png"
+        if name in capsule:
+            n_capsule += 1
+            if not dry_run:                # left over from an earlier run
+                (out_dir / name).unlink(missing_ok=True)
+            continue
+        kept += 1
 
         if not dry_run:
             cv2.imwrite(str(out_dir / name), patch_img)
 
     return {"slide": f"{patient}/{stain}", "error": None,
-            "kept": kept, "total": total, "thr": thr}
+            "kept": kept, "total": total, "capsule": n_capsule, "thr": thr}
 
 
 # ----------------------------------------------------------------------------
 # Main
 # ----------------------------------------------------------------------------
 def build_jobs(src, dst, patch, stride, sat_threshold, dry_run,
-               filter_mode, min_tissue, only_patients=None, only_stains=None):
+               filter_mode, min_tissue, only_patients=None, only_stains=None,
+               keep_capsule=False):
     jobs = []
     for patient in PATIENTS:
         if only_patients and patient not in only_patients:
@@ -208,7 +227,8 @@ def build_jobs(src, dst, patch, stride, sat_threshold, dry_run,
             out_dir = Path(dst) / patient / stain
             jobs.append((src_path, out_dir, patient, stain, label, patch,
                          stride, sat_threshold, dry_run,
-                         filter_mode, min_tissue))
+                         filter_mode, min_tissue,
+                         frozenset() if keep_capsule else capsule_patches(stain)))
     return jobs
 
 
@@ -237,6 +257,8 @@ def main():
                          f"--filter sat reproduces that")
     ap.add_argument("--sat-threshold", type=float, default=SAT_THRESHOLD)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--keep-capsule", action="store_true",
+                    help="keep the capsule patches the article leaves out")
     ap.add_argument("--dry-run", action="store_true",
                     help="count patches without writing any files")
     args = ap.parse_args()
@@ -255,13 +277,14 @@ def main():
 
     jobs = build_jobs(args.src, args.dst, args.patch, stride,
                       args.sat_threshold, args.dry_run,
-                      args.filter_mode, args.min_tissue, args.patients, args.stains)
+                      args.filter_mode, args.min_tissue, args.patients, args.stains,
+                      args.keep_capsule)
     if not jobs:
         sys.exit("No slides found. Check --src.")
 
     print(f"\nProcessing {len(jobs)} slides with {args.workers} workers...\n")
 
-    totals = {"kept": 0, "total": 0}
+    totals = {"kept": 0, "total": 0, "capsule": 0}
     per_stain = {}
 
     with ProcessPoolExecutor(max_workers=args.workers) as ex:
@@ -277,6 +300,7 @@ def main():
                   f"patches with tissue ({pct:.1f}%){thr}")
             totals["kept"] += r["kept"]
             totals["total"] += r["total"]
+            totals["capsule"] += r["capsule"]
             stain = r["slide"].split("/")[-1]
             per_stain[stain] = per_stain.get(stain, 0) + r["kept"]
 
@@ -284,6 +308,7 @@ def main():
     print(f"TOTAL: {totals['kept']:,} patches with tissue "
           f"out of {totals['total']:,} raw "
           f"({100.0 * totals['kept'] / max(totals['total'], 1):.1f}%)")
+    print(f"  capsule patches left out: {totals['capsule']:,}")
     for stain in STAIN_LABELS:
         if stain in per_stain:
             print(f"  {stain:>5}: {per_stain[stain]:,}")

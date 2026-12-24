@@ -1,15 +1,15 @@
 # Digital rendition of the ANHIR kidney trichrome slides
 
-Code and data for *"Digital color rendition of the kidney trichrome slides in the ANHIR dataset departs from standard Masson staining: measurement, implications, and a recoloring."*
+Code and data for *"Digital color rendition of the kidney trichrome slides in the ANHIR dataset departs from standard Masson staining: measurement, implications, and recoloring."*
 
 The Masson trichrome of the kidney subset of
 [ANHIR](https://anhir.grand-challenge.org/) does not render color the way a
-correctly differentiated trichrome does. Collagen comes out brown instead of
-blue, and in optical density space its direction turns out to be the one that in a
-proper Masson belongs to cytoplasm. This repo measures that departure, using
-30 renal trichromes from [KPMP](https://atlas.kpmp.org/) as a reference measured
-with the same estimator and at the same effective resolution, and describes a
-deconvolution-based correction for it.
+correctly differentiated trichrome does. Putative collagen-rich regions come out
+brown-orange instead of blue, and in optical density space their direction lies
+close to the cytoplasm direction of the reference. This repo measures that
+departure, using 30 renal trichromes from [KPMP](https://atlas.kpmp.org/) as a
+reference measured with the same estimator and at a matched effective
+resolution, and describes a deconvolution-based recoloring for it.
 
 If you arrived here without the article, the one thing worth knowing is that 
 everything here is a measurement of stain color, not a model, nothing trains and nothing
@@ -27,14 +27,15 @@ code/
   02a_reference_manifest.py     declares and checks the 60 reference images
   03_separability_macenko.py    are there two spectral directions?
   04_collagen_anchors.py        which one is collagen?
-  05_hue_by_provider.py         the cross-provider control
+  05_hue_by_provider.py         the cross-provider comparison
   06_correct_mas.py             the correction, and the measurement
   07_normalize_he.py            the eosin diagnosis
   08_article_tables.py          data tables
   09_figures.py                 the article's figures
 
-data/anchors/       the 46 hand-marked anchors, the capsule masks, and the two
-                    scripts that proposed the candidate regions
+data/anchors/       the 46 hand-marked anchors, the capsule masks, the lists of
+                    capsule patches left out, and the two scripts that
+                    proposed the candidate regions
 data/kpmp/          the sampling frame, the 60-slide manifest, the same list
                     written out for a person to download by hand, and the
                     measured reference (see data/kpmp/README.md)
@@ -72,7 +73,7 @@ seed is 0 unless stated. "Needs" says which source images must be in place
 | Sec. 3.1, cohort and Table 1 | `python code/02a_reference_manifest.py --check` | – |
 | Sec. 3.1, reference statistics and Table 2 | `python code/08_article_tables.py --table reference` | – |
 | Reference directions (`data/kpmp/reference_kpmp*.{json,csv}`) | `python code/02_reference_kpmp.py` | KPMP |
-| ANHIR patches | `python code/01_patch_anhir.py` | ANHIR |
+| ANHIR patches, 11,532 MAS and 10,880 H&E | `python code/01_patch_anhir.py` | ANHIR |
 | Sec. 3.3, sigma ratios; Sec. 3.6, correction; Sec. 4.8 data | `python code/06_correct_mas.py` | ANHIR patches |
 | Table 3 | `python code/08_article_tables.py --table fit` | ANHIR patches |
 | Sec. 3.4, resolution | `python code/08_article_tables.py --table resolution` | KPMP |
